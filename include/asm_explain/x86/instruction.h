@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string_view>
+#include <vector>
 
 namespace asm_explain::x86 {
 
@@ -13,5 +14,11 @@ struct InstructionSpec {
 };
 
 const InstructionSpec* findInstruction(std::string_view mnemonic);
+
+// 返回汇编器指令名（如 ".text"）对应的语义 ID；未收录时返回空。
+std::string_view directiveSemanticId(std::string_view directiveName);
+
+// 返回全部 x86 语义 ID（指令 + 汇编器指令 + 通用），用于语言包覆盖率测试。
+std::vector<std::string_view> allX86SemanticIds();
 
 }  // namespace asm_explain::x86

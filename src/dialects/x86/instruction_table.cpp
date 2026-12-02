@@ -192,4 +192,71 @@ const InstructionSpec* findInstruction(std::string_view mnemonic) {
     return nullptr;
 }
 
+namespace {
+
+struct DirEntry {
+    std::string_view name;
+    std::string_view id;
+};
+
+constexpr DirEntry kDirectives[] = {
+    {".text", "x86.directive.text"},
+    {".data", "x86.directive.data"},
+    {".bss", "x86.directive.bss"},
+    {".globl", "x86.directive.globl"},
+    {".global", "x86.directive.globl"},
+    {".type", "x86.directive.type"},
+    {".size", "x86.directive.size"},
+    {".section", "x86.directive.section"},
+    {".string", "x86.directive.string"},
+    {".asciz", "x86.directive.asciz"},
+    {".long", "x86.directive.long"},
+    {".quad", "x86.directive.quad"},
+    {".byte", "x86.directive.byte"},
+    {".align", "x86.directive.align"},
+    {".p2align", "x86.directive.align"},
+    {".balign", "x86.directive.align"},
+    {".local", "x86.directive.local"},
+    {".comm", "x86.directive.comm"},
+    {".zero", "x86.directive.zero"},
+    {".file", "x86.directive.file"},
+    {".ident", "x86.directive.ident"},
+    {".weak", "x86.directive.weak"},
+    {".hidden", "x86.directive.hidden"},
+    {".set", "x86.directive.set"},
+};
+
+}  // namespace
+
+std::string_view directiveSemanticId(std::string_view directiveName) {
+    for (const auto& d : kDirectives) {
+        if (d.name == directiveName) {
+            return d.id;
+        }
+    }
+    return {};
+}
+
+std::vector<std::string_view> allX86SemanticIds() {
+    std::vector<std::string_view> ids;
+    auto add = [&](std::string_view id) {
+        for (const auto existing : ids) {
+            if (existing == id) {
+                return;
+            }
+        }
+        ids.push_back(id);
+    };
+
+    for (const auto& entry : kInstructions) {
+        add(entry.semanticId);
+    }
+    for (const auto& entry : kDirectives) {
+        add(entry.id);
+    }
+    add("x86.directive");
+    add("x86.directive.cfi");
+    return ids;
+}
+
 }  // namespace asm_explain::x86

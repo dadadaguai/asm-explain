@@ -83,41 +83,18 @@ std::optional<Explanation> explainDirective(std::string_view code) {
 
     const std::size_t end = code.find_first_of(" \t");
     const std::string_view name = code.substr(0, end);
-
-    struct DirEntry {
-        std::string_view name;
-        std::string_view id;
-    };
-    static constexpr DirEntry kDirs[] = {
-        {".text", "x86.directive.text"},       {".data", "x86.directive.data"},
-        {".bss", "x86.directive.bss"},         {".globl", "x86.directive.globl"},
-        {".global", "x86.directive.globl"},    {".type", "x86.directive.type"},
-        {".size", "x86.directive.size"},       {".section", "x86.directive.section"},
-        {".string", "x86.directive.string"},   {".asciz", "x86.directive.asciz"},
-        {".long", "x86.directive.long"},       {".quad", "x86.directive.quad"},
-        {".byte", "x86.directive.byte"},       {".align", "x86.directive.align"},
-        {".p2align", "x86.directive.align"},   {".balign", "x86.directive.align"},
-        {".local", "x86.directive.local"},     {".comm", "x86.directive.comm"},
-        {".zero", "x86.directive.zero"},       {".file", "x86.directive.file"},
-        {".ident", "x86.directive.ident"},     {".weak", "x86.directive.weak"},
-        {".hidden", "x86.directive.hidden"},   {".set", "x86.directive.set"},
-    };
-
-    for (const auto& d : kDirs) {
-        if (d.name == name) {
-            Explanation e;
-            e.id = std::string(d.id);
-            return e;
-        }
-    }
-
-    // 其余汇编器指令：通用条目，带指令名参数。
     Explanation e;
-    e.id = "x86.directive";
-    Arg a;
-    a.kind = Arg::Kind::Text;
-    a.value = std::string(name.substr(1));
-    e.args.emplace_back("name", std::move(a));
+    const std::string_view id = directiveSemanticId(name);
+    if (!id.empty()) {
+        e.id = std::string(id);
+    } else {
+        // 其余汇编器指令：通用条目，带指令名参数。
+        e.id = "x86.directive";
+        Arg a;
+        a.kind = Arg::Kind::Text;
+        a.value = std::string(name.substr(1));
+        e.args.emplace_back("name", std::move(a));
+    }
     return e;
 }
 
