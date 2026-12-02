@@ -39,3 +39,9 @@
   - 修复: Kind 枚举作用域笔误（Result::Kind -> Kind）。
 - 测试: WSL Ubuntu-22.04 构建零警告；ctest 2/2 通过（check_self、line_scanner）。
 - 相关 commit: e599cde（feat）、58fc1c1（fix）。
+
+- 作者: dadadaguai
+- 分支: dev
+- 变更: 新增开发任务跟踪表 DEVELOPMENT.md，落实「待开发/已开发 + commit 映射」；
+  README 增加链接；记录 GitHub 上的 PR #1、#2 与 merge commit。
+- 测试: 不涉及代码。

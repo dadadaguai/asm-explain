@@ -19,4 +19,4 @@
 - feature/*：功能分支（从 dev 切出）
 - fix/*：修复分支（从 main 切出，合回 main 并同步 dev）
 
-变更记录见 change.log。
+变更记录见 change.log；任务状态与 commit 映射见 [DEVELOPMENT.md](DEVELOPMENT.md)。
