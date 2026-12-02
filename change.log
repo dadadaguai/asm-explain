@@ -19,3 +19,12 @@
     * 常见汇编器指令给简短中文解释；.cfi_* 统一简注；--no-directives 开关放后续。
     * 幂等识别 P1 不做，保持 PRD R5：行尾已有注释时在其后追加，不改动原有内容。
 - 测试: 待 WSL 测试环境建立后补充。
+
+- 作者: dadadaguai
+- 分支: feature/p1-core-skeleton
+- 变更: P1 任务 1 —— 工程骨架
+  - 新增根 CMakeLists.txt（C++17、-Wall -Wextra、MSVC /W4、CTest）。
+  - 新增 src/main.cpp（最小入口，返回 0）。
+  - 新增 tests/check.h（CHECK / CHECK_EQ 断言头）。
+  - 新增 tests/CMakeLists.txt 与 tests/unit/test_check.cpp，注册首个 CTest 用例 check_self。
+- 测试: WSL Ubuntu-22.04 内 cmake 构建成功、零警告；ctest 1/1 通过。
