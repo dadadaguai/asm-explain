@@ -53,6 +53,8 @@ x86.js = 符号位为 1（负数）则跳转（JS）：{target}
 x86.jns = 符号位为 0（非负）则跳转（JNS）：{target}
 x86.leave = 恢复栈帧（LEAVE：RSP 指向 RBP，再弹出 RBP）
 x86.nop = 空操作（NOP）
+x86.endbr64 = 间接分支追踪标记（ENDBR64，CET）
+x86.endbr32 = 间接分支追踪标记（ENDBR32，CET）
 
 # 栈
 x86.push = 将 {src} 压入栈顶（PUSH）

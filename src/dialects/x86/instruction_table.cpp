@@ -120,6 +120,8 @@ static constexpr InstructionSpec kInstructions[] = {
     E("jns", "x86.jns", "target"),
     E("leave", "x86.leave", ""),
     E("nop", "x86.nop", ""),
+    E("endbr64", "x86.endbr64", ""),
+    E("endbr32", "x86.endbr32", ""),
 
     // 栈
     E("pushq", "x86.push", "src"),
