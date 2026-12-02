@@ -13,7 +13,9 @@ endif()
 
 add_library(asm_explain_core STATIC
     src/core/annotator.cpp
+    src/core/debug_language.cpp
     src/core/line_scanner.cpp
+    src/core/registry.cpp
 )
 target_include_directories(asm_explain_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
