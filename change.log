@@ -28,3 +28,20 @@
   - 新增 tests/check.h（CHECK / CHECK_EQ 断言头）。
   - 新增 tests/CMakeLists.txt 与 tests/unit/test_check.cpp，注册首个 CTest 用例 check_self。
 - 测试: WSL Ubuntu-22.04 内 cmake 构建成功、零警告；ctest 1/1 通过。
+
+- 作者: dadadaguai
+- 分支: feature/p1-line-scanner
+- 变更: P1 任务 2 —— LineScanner
+  - 新增 include/asm_explain/line_scanner.h 与 src/core/line_scanner.cpp：
+    把一行拆成代码段/注释段，识别字符串字面量，字符串内的 #/; 不当作注释。
+  - 新增核心静态库 asm_explain_core（CMake）。
+  - 新增 tests/unit/test_line_scanner.cpp，注册 CTest 用例 line_scanner。
+  - 修复: Kind 枚举作用域笔误（Result::Kind -> Kind）。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 2/2 通过（check_self、line_scanner）。
+- 相关 commit: e599cde（feat）、58fc1c1（fix）。
+
+- 作者: dadadaguai
+- 分支: dev
+- 变更: 新增开发任务跟踪表 DEVELOPMENT.md，落实「待开发/已开发 + commit 映射」；
+  README 增加链接；记录 GitHub 上的 PR #1、#2 与 merge commit。
+- 测试: 不涉及代码。
