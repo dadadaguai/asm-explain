@@ -45,3 +45,12 @@
 - 变更: 新增开发任务跟踪表 DEVELOPMENT.md，落实「待开发/已开发 + commit 映射」；
   README 增加链接；记录 GitHub 上的 PR #1、#2 与 merge commit。
 - 测试: 不涉及代码。
+
+- 作者: dadadaguai
+- 分支: feature/p1-annotator
+- 变更: P1 任务 3 —— Annotator 空壳
+  - 新增 include/asm_explain/annotator.h 与 src/core/annotator.cpp：暂为原样输出骨架。
+  - 新增 tests/unit/test_annotator.cpp：性质测试「去掉追加注释后等于原行」。
+  - 注册 CTest 用例 annotator。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 3/3 通过（check_self、line_scanner、annotator）。
+- 相关 commit: e42eae0（feat）。
