@@ -53,7 +53,7 @@
 | T1 | CMake + CTest 骨架 + check.h | 已开发·已测试 | ad1f182（feat）、11b57a1（docs） |
 | T2 | LineScanner：拆代码/注释、识别字符串 | 已开发·已测试 | e599cde（feat）、58fc1c1（fix）、5879f65（docs） |
 | T3 | Annotator 空壳 + 「去掉注释后与原文件逐字节一致」性质测试 | 已开发·已测试 | e42eae0（feat） |
-| T4 | Registry / IDialect / ILanguage + debug 伪语言 | 待开发 | — |
+| T4 | Registry / IDialect / ILanguage + debug 伪语言 | 已开发·已测试 | 80de2a1（feat） |
 | T5 | AT&T 操作数解析 + 单元测试 | 待开发 | — |
 | T6 | x86 指令库 + AttParser + explain | 待开发 | — |
 | T7 | 中文语言包 + 渲染器 + 覆盖率测试 | 待开发 | — |

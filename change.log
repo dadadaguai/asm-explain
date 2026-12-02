@@ -54,3 +54,14 @@
   - 注册 CTest 用例 annotator。
 - 测试: WSL Ubuntu-22.04 构建零警告；ctest 3/3 通过（check_self、line_scanner、annotator）。
 - 相关 commit: e42eae0（feat）。
+
+- 作者: dadadaguai
+- 分支: feature/p1-registry
+- 变更: P1 任务 4 —— Registry / IDialect / ILanguage + debug 伪语言
+  - 新增语义层结构 Explanation / Arg（explanation.h）。
+  - 新增 IDialect、ILanguage 接口（dialect.h、language.h）。
+  - 新增 Registry（名称到工厂函数，编译期注册）。
+  - 新增 debug 伪语言：输出语义 ID 与参数，仅用于测试语言/方言解耦。
+  - 注册 CTest 用例 registry。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 4/4 通过。
+- 相关 commit: 80de2a1（feat）。
