@@ -111,3 +111,15 @@
   - 修复: Annotator 测试中的列宽期望值。
 - 测试: WSL Ubuntu-22.04 构建零警告；ctest 16/16 通过。
 - 相关 commit: b182cd9（feat）、4e953b6（fix）。
+
+- 作者: dadadaguai
+- 分支: feature/p1-fixtures
+- 变更: P1 任务 9 —— 黄金文件与性质测试；指令库补充 endbr64/endbr32
+  - 新增真实 C++ 源码编译的 .s fixtures（simple/control/float，gcc -O0）。
+  - 新增 golden 期望输出（chinese + debug）。
+  - CTest 黄金文件测试：运行 asm-explain 并与 golden 用 compare_files 比对。
+  - CTest 性质测试：每行前缀等于原文件（去掉追加注释后逐字节一致）。
+  - 指令库补充 endbr64/endbr32（现代 gcc 常见）。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 25/25 通过。
+- 相关 commit: 6337892（endbr64）、5c4f5d3（fixtures）。
+- 里程碑: P1（core + 中文 + AT&T + 插件结构）全部完成，第一个可用版本就绪。
