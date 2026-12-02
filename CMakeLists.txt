@@ -12,7 +12,9 @@ else()
 endif()
 
 add_library(asm_explain_core STATIC
+    src/dialects/x86/att_parser.cpp
     src/dialects/x86/att_operand.cpp
+    src/dialects/x86/instruction_table.cpp
     src/core/annotator.cpp
     src/core/debug_language.cpp
     src/core/line_scanner.cpp
