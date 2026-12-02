@@ -6,23 +6,23 @@ _Z8classifyi:
 .LFB0:
 	.cfi_startproc                  # 调用帧/调试信息指令（CFI），不影响程序逻辑
 	endbr64                         # 间接分支追踪标记（ENDBR64，CET）
-	pushq	%rbp                    # 将寄存器 rbp（64 位）压入栈顶（PUSH）
+	pushq	%rbp                    # 将寄存器 rbp（64 位） 压入栈顶（PUSH）
 	.cfi_def_cfa_offset 16          # 调用帧/调试信息指令（CFI），不影响程序逻辑
 	.cfi_offset 6, -16              # 调用帧/调试信息指令（CFI），不影响程序逻辑
-	movq	%rsp, %rbp              # 把寄存器 rsp（64 位）复制到寄存器 rbp（64 位）（MOV）
+	movq	%rsp, %rbp              # 把寄存器 rsp（64 位） 复制到寄存器 rbp（64 位）（MOV）
 	.cfi_def_cfa_register 6         # 调用帧/调试信息指令（CFI），不影响程序逻辑
-	movl	%edi, -4(%rbp)          # 把寄存器 edi（32 位）复制到内存 [rbp - 4]（MOV）
+	movl	%edi, -4(%rbp)          # 把寄存器 edi（32 位） 复制到内存 [rbp - 4]（MOV）
 	cmpl	$0, -4(%rbp)            # 比较内存 [rbp - 4]与立即数 0（计算内存 [rbp - 4]-立即数 0），仅影响标志位（CMP）
 	jle	.L2                     # 有符号小于等于则跳转（JLE）：.L2
-	movl	$1, %eax                # 把立即数 1复制到寄存器 eax（32 位）（MOV）
+	movl	$1, %eax                # 把立即数 1 复制到寄存器 eax（32 位）（MOV）
 	jmp	.L3                     # 无条件跳转到 .L3（JMP）
 .L2:
 	cmpl	$0, -4(%rbp)            # 比较内存 [rbp - 4]与立即数 0（计算内存 [rbp - 4]-立即数 0），仅影响标志位（CMP）
 	jns	.L4                     # 符号位为 0（非负）则跳转（JNS）：.L4
-	movl	$-1, %eax               # 把立即数 -1复制到寄存器 eax（32 位）（MOV）
+	movl	$-1, %eax               # 把立即数 -1 复制到寄存器 eax（32 位）（MOV）
 	jmp	.L3                     # 无条件跳转到 .L3（JMP）
 .L4:
-	movl	$0, %eax                # 把立即数 0复制到寄存器 eax（32 位）（MOV）
+	movl	$0, %eax                # 把立即数 0 复制到寄存器 eax（32 位）（MOV）
 .L3:
 	popq	%rbp                    # 从栈顶弹出到寄存器 rbp（64 位）（POP）
 	.cfi_def_cfa 7, 8               # 调用帧/调试信息指令（CFI），不影响程序逻辑
@@ -36,29 +36,29 @@ main:
 .LFB1:
 	.cfi_startproc                  # 调用帧/调试信息指令（CFI），不影响程序逻辑
 	endbr64                         # 间接分支追踪标记（ENDBR64，CET）
-	pushq	%rbp                    # 将寄存器 rbp（64 位）压入栈顶（PUSH）
+	pushq	%rbp                    # 将寄存器 rbp（64 位） 压入栈顶（PUSH）
 	.cfi_def_cfa_offset 16          # 调用帧/调试信息指令（CFI），不影响程序逻辑
 	.cfi_offset 6, -16              # 调用帧/调试信息指令（CFI），不影响程序逻辑
-	movq	%rsp, %rbp              # 把寄存器 rsp（64 位）复制到寄存器 rbp（64 位）（MOV）
+	movq	%rsp, %rbp              # 把寄存器 rsp（64 位） 复制到寄存器 rbp（64 位）（MOV）
 	.cfi_def_cfa_register 6         # 调用帧/调试信息指令（CFI），不影响程序逻辑
 	subq	$16, %rsp               # 寄存器 rsp（64 位） = 寄存器 rsp（64 位） - 立即数 16（减法）
-	movl	$0, -8(%rbp)            # 把立即数 0复制到内存 [rbp - 8]（MOV）
-	movl	$0, -4(%rbp)            # 把立即数 0复制到内存 [rbp - 4]（MOV）
+	movl	$0, -8(%rbp)            # 把立即数 0 复制到内存 [rbp - 8]（MOV）
+	movl	$0, -4(%rbp)            # 把立即数 0 复制到内存 [rbp - 4]（MOV）
 	jmp	.L6                     # 无条件跳转到 .L6（JMP）
 .L8:
-	movl	-4(%rbp), %eax          # 把内存 [rbp - 4]复制到寄存器 eax（32 位）（MOV）
+	movl	-4(%rbp), %eax          # 把内存 [rbp - 4] 复制到寄存器 eax（32 位）（MOV）
 	andl	$1, %eax                # 寄存器 eax（32 位） = 寄存器 eax（32 位） & 立即数 1（按位与）
 	testl	%eax, %eax              # 计算寄存器 eax（32 位）与寄存器 eax（32 位）的按位与，仅影响标志位（TEST）
 	jne	.L7                     # 不相等则跳转（JNE，ZF=0）：.L7
-	movl	-4(%rbp), %eax          # 把内存 [rbp - 4]复制到寄存器 eax（32 位）（MOV）
+	movl	-4(%rbp), %eax          # 把内存 [rbp - 4] 复制到寄存器 eax（32 位）（MOV）
 	addl	%eax, -8(%rbp)          # 内存 [rbp - 8] = 内存 [rbp - 8] + 寄存器 eax（32 位）（加法）
 .L7:
 	addl	$1, -4(%rbp)            # 内存 [rbp - 4] = 内存 [rbp - 4] + 立即数 1（加法）
 .L6:
 	cmpl	$9, -4(%rbp)            # 比较内存 [rbp - 4]与立即数 9（计算内存 [rbp - 4]-立即数 9），仅影响标志位（CMP）
 	jle	.L8                     # 有符号小于等于则跳转（JLE）：.L8
-	movl	-8(%rbp), %eax          # 把内存 [rbp - 8]复制到寄存器 eax（32 位）（MOV）
-	movl	%eax, %edi              # 把寄存器 eax（32 位）复制到寄存器 edi（32 位）（MOV）
+	movl	-8(%rbp), %eax          # 把内存 [rbp - 8] 复制到寄存器 eax（32 位）（MOV）
+	movl	%eax, %edi              # 把寄存器 eax（32 位） 复制到寄存器 edi（32 位）（MOV）
 	call	_Z8classifyi            # 调用函数 _Z8classifyi（CALL）
 	nop                             # 空操作（NOP）
 	leave                           # 恢复栈帧（LEAVE：RSP 指向 RBP，再弹出 RBP）

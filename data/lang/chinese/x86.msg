@@ -1,15 +1,15 @@
 # x86 指令与汇编器指令语义（中文，保留英文助记符作为对照）
 
 # 数据传送
-x86.mov = 把{src}复制到{dst}（MOV）
-x86.movzx = 把{src}零扩展（高位补 0）后复制到{dst}（MOVZX）
-x86.movsx = 把{src}符号扩展（按符号位填充）后复制到{dst}（MOVSX）
+x86.mov = 把{src} 复制到{dst}（MOV）
+x86.movzx = 把{src} 零扩展（高位补 0）后复制到{dst}（MOVZX）
+x86.movsx = 把{src} 符号扩展（按符号位填充）后复制到{dst}（MOVSX）
 x86.cltq = 将 EAX 符号扩展到 RAX（CDQE）
 x86.cltd = 将 EAX 符号扩展到 EDX:EAX（CDQ）
 x86.cqto = 将 RAX 符号扩展到 RDX:RAX（CQO）
 
 # 地址计算
-x86.lea = 把{src}的地址存入{dst}（LEA，不访问内存）
+x86.lea = 把{src} 的地址存入{dst}（LEA，不访问内存）
 
 # 算术
 x86.add = {dst} = {dst} + {src}（加法）
@@ -57,7 +57,7 @@ x86.endbr64 = 间接分支追踪标记（ENDBR64，CET）
 x86.endbr32 = 间接分支追踪标记（ENDBR32，CET）
 
 # 栈
-x86.push = 将{src}压入栈顶（PUSH）
+x86.push = 将{src} 压入栈顶（PUSH）
 x86.pop = 从栈顶弹出到{dst}（POP）
 
 # 除法
