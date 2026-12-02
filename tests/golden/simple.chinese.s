@@ -6,17 +6,17 @@ _Z3addii:
 .LFB0:
 	.cfi_startproc                  # 调用帧/调试信息指令（CFI），不影响程序逻辑
 	endbr64                         # 间接分支追踪标记（ENDBR64，CET）
-	pushq	%rbp                    # 将 寄存器 rbp（64 位） 压入栈顶（PUSH）
+	pushq	%rbp                    # 将寄存器 rbp（64 位）压入栈顶（PUSH）
 	.cfi_def_cfa_offset 16          # 调用帧/调试信息指令（CFI），不影响程序逻辑
 	.cfi_offset 6, -16              # 调用帧/调试信息指令（CFI），不影响程序逻辑
-	movq	%rsp, %rbp              # 寄存器 rbp（64 位） = 寄存器 rsp（64 位）（MOV 数据传送）
+	movq	%rsp, %rbp              # 把寄存器 rsp（64 位）复制到寄存器 rbp（64 位）（MOV）
 	.cfi_def_cfa_register 6         # 调用帧/调试信息指令（CFI），不影响程序逻辑
-	movl	%edi, -4(%rbp)          # 内存 [rbp - 4] = 寄存器 edi（32 位）（MOV 数据传送）
-	movl	%esi, -8(%rbp)          # 内存 [rbp - 8] = 寄存器 esi（32 位）（MOV 数据传送）
-	movl	-4(%rbp), %edx          # 寄存器 edx（32 位） = 内存 [rbp - 4]（MOV 数据传送）
-	movl	-8(%rbp), %eax          # 寄存器 eax（32 位） = 内存 [rbp - 8]（MOV 数据传送）
+	movl	%edi, -4(%rbp)          # 把寄存器 edi（32 位）复制到内存 [rbp - 4]（MOV）
+	movl	%esi, -8(%rbp)          # 把寄存器 esi（32 位）复制到内存 [rbp - 8]（MOV）
+	movl	-4(%rbp), %edx          # 把内存 [rbp - 4]复制到寄存器 edx（32 位）（MOV）
+	movl	-8(%rbp), %eax          # 把内存 [rbp - 8]复制到寄存器 eax（32 位）（MOV）
 	addl	%edx, %eax              # 寄存器 eax（32 位） = 寄存器 eax（32 位） + 寄存器 edx（32 位）（加法）
-	popq	%rbp                    # 从栈顶弹出到 寄存器 rbp（64 位）（POP）
+	popq	%rbp                    # 从栈顶弹出到寄存器 rbp（64 位）（POP）
 	.cfi_def_cfa 7, 8               # 调用帧/调试信息指令（CFI），不影响程序逻辑
 	ret                             # 从函数返回（RET）
 	.cfi_endproc                    # 调用帧/调试信息指令（CFI），不影响程序逻辑
@@ -28,21 +28,21 @@ main:
 .LFB1:
 	.cfi_startproc                  # 调用帧/调试信息指令（CFI），不影响程序逻辑
 	endbr64                         # 间接分支追踪标记（ENDBR64，CET）
-	pushq	%rbp                    # 将 寄存器 rbp（64 位） 压入栈顶（PUSH）
+	pushq	%rbp                    # 将寄存器 rbp（64 位）压入栈顶（PUSH）
 	.cfi_def_cfa_offset 16          # 调用帧/调试信息指令（CFI），不影响程序逻辑
 	.cfi_offset 6, -16              # 调用帧/调试信息指令（CFI），不影响程序逻辑
-	movq	%rsp, %rbp              # 寄存器 rbp（64 位） = 寄存器 rsp（64 位）（MOV 数据传送）
+	movq	%rsp, %rbp              # 把寄存器 rsp（64 位）复制到寄存器 rbp（64 位）（MOV）
 	.cfi_def_cfa_register 6         # 调用帧/调试信息指令（CFI），不影响程序逻辑
 	subq	$16, %rsp               # 寄存器 rsp（64 位） = 寄存器 rsp（64 位） - 立即数 16（减法）
-	movl	$3, -8(%rbp)            # 内存 [rbp - 8] = 立即数 3（MOV 数据传送）
-	movl	-8(%rbp), %eax          # 寄存器 eax（32 位） = 内存 [rbp - 8]（MOV 数据传送）
+	movl	$3, -8(%rbp)            # 把立即数 3复制到内存 [rbp - 8]（MOV）
+	movl	-8(%rbp), %eax          # 把内存 [rbp - 8]复制到寄存器 eax（32 位）（MOV）
 	addl	$5, %eax                # 寄存器 eax（32 位） = 寄存器 eax（32 位） + 立即数 5（加法）
-	movl	%eax, -4(%rbp)          # 内存 [rbp - 4] = 寄存器 eax（32 位）（MOV 数据传送）
-	movl	-4(%rbp), %edx          # 寄存器 edx（32 位） = 内存 [rbp - 4]（MOV 数据传送）
-	movl	-8(%rbp), %eax          # 寄存器 eax（32 位） = 内存 [rbp - 8]（MOV 数据传送）
-	movl	%edx, %esi              # 寄存器 esi（32 位） = 寄存器 edx（32 位）（MOV 数据传送）
-	movl	%eax, %edi              # 寄存器 edi（32 位） = 寄存器 eax（32 位）（MOV 数据传送）
-	call	_Z3addii                # 调用函数 符号 _Z3addii（CALL）
+	movl	%eax, -4(%rbp)          # 把寄存器 eax（32 位）复制到内存 [rbp - 4]（MOV）
+	movl	-4(%rbp), %edx          # 把内存 [rbp - 4]复制到寄存器 edx（32 位）（MOV）
+	movl	-8(%rbp), %eax          # 把内存 [rbp - 8]复制到寄存器 eax（32 位）（MOV）
+	movl	%edx, %esi              # 把寄存器 edx（32 位）复制到寄存器 esi（32 位）（MOV）
+	movl	%eax, %edi              # 把寄存器 eax（32 位）复制到寄存器 edi（32 位）（MOV）
+	call	_Z3addii                # 调用函数 _Z3addii（CALL）
 	nop                             # 空操作（NOP）
 	leave                           # 恢复栈帧（LEAVE：RSP 指向 RBP，再弹出 RBP）
 	.cfi_def_cfa 7, 8               # 调用帧/调试信息指令（CFI），不影响程序逻辑

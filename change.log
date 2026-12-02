@@ -123,3 +123,13 @@
 - 测试: WSL Ubuntu-22.04 构建零警告；ctest 25/25 通过。
 - 相关 commit: 6337892（endbr64）、5c4f5d3（fixtures）。
 - 里程碑: P1（core + 中文 + AT&T + 插件结构）全部完成，第一个可用版本就绪。
+
+- 作者: dadadaguai
+- 分支: feature/refine-chinese
+- 变更: 中文注释表达优化
+  - mov/movzx/movsx/lea 改为自然语序（把…复制到… / 把…地址存入…）；
+    算术/逻辑/移位保留 = 赋值形式。
+  - 符号操作数去掉「符号」前缀，call/jmp 目标读起来更自然。
+  - push/pop/test/cmp/div/ucomi 等去除占位符周围的多余空格。
+  - 同步更新 test_language 期望与 golden 文件。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 25/25 通过。

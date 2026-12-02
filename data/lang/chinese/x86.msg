@@ -1,15 +1,15 @@
 # x86 指令与汇编器指令语义（中文，保留英文助记符作为对照）
 
 # 数据传送
-x86.mov = {dst} = {src}（MOV 数据传送）
-x86.movzx = {dst} = 零扩展({src})（MOVZX 零扩展传送，高位补 0）
-x86.movsx = {dst} = 符号扩展({src})（MOVSX 符号扩展传送，按符号位填充）
+x86.mov = 把{src}复制到{dst}（MOV）
+x86.movzx = 把{src}零扩展（高位补 0）后复制到{dst}（MOVZX）
+x86.movsx = 把{src}符号扩展（按符号位填充）后复制到{dst}（MOVSX）
 x86.cltq = 将 EAX 符号扩展到 RAX（CDQE）
 x86.cltd = 将 EAX 符号扩展到 EDX:EAX（CDQ）
 x86.cqto = 将 RAX 符号扩展到 RDX:RAX（CQO）
 
 # 地址计算
-x86.lea = {dst} = 取地址({src})（LEA 加载有效地址，不访问内存）
+x86.lea = 把{src}的地址存入{dst}（LEA，不访问内存）
 
 # 算术
 x86.add = {dst} = {dst} + {src}（加法）
@@ -32,8 +32,8 @@ x86.sar = {dst} = {dst} >> {src}（算术右移，保留符号位）
 x86.shr = {dst} = {dst} >> {src}（逻辑右移，高位补 0）
 
 # 比较 / 测试
-x86.test = 按位与 {lhs} 与 {rhs}，仅影响标志位（TEST）
-x86.cmp = 比较 {lhs} 与 {rhs}，仅影响标志位（CMP）
+x86.test = 计算{lhs}与{rhs}的按位与，仅影响标志位（TEST）
+x86.cmp = 比较{lhs}与{rhs}（计算{lhs}-{rhs}），仅影响标志位（CMP）
 
 # 控制流
 x86.call = 调用函数 {target}（CALL）
@@ -57,12 +57,12 @@ x86.endbr64 = 间接分支追踪标记（ENDBR64，CET）
 x86.endbr32 = 间接分支追踪标记（ENDBR32，CET）
 
 # 栈
-x86.push = 将 {src} 压入栈顶（PUSH）
-x86.pop = 从栈顶弹出到 {dst}（POP）
+x86.push = 将{src}压入栈顶（PUSH）
+x86.pop = 从栈顶弹出到{dst}（POP）
 
 # 除法
-x86.idiv = 有符号除法：用 {src} 除被除数（EDX:EAX / RDX:RAX），写回商与余数（IDIV）
-x86.div = 无符号除法：用 {src} 除被除数（EDX:EAX / RDX:RAX），写回商与余数（DIV）
+x86.idiv = 用{src}除被除数（EDX:EAX / RDX:RAX），商与余数写回（IDIV）
+x86.div = 用{src}除被除数（EDX:EAX / RDX:RAX），商与余数写回（DIV）
 
 # 条件置位
 x86.sete = 相等则置 1，否则置 0（SETE）：{dst}
@@ -96,8 +96,8 @@ x86.cvtsi2ss = {dst} = 整数转单精度({src})（CVTSI2SS）
 x86.cvtsi2sd = {dst} = 整数转双精度({src})（CVTSI2SD）
 x86.cvttsd2si = {dst} = 双精度截断转整数({src})（CVTTSD2SI）
 x86.cvttss2si = {dst} = 单精度截断转整数({src})（CVTTSS2SI）
-x86.ucomiss = 比较单精度 {lhs} 与 {rhs}，仅影响标志位（UCOMISS）
-x86.ucomisd = 比较双精度 {lhs} 与 {rhs}，仅影响标志位（UCOMISD）
+x86.ucomiss = 比较{lhs}与{rhs}（单精度），仅影响标志位（UCOMISS）
+x86.ucomisd = 比较{lhs}与{rhs}（双精度），仅影响标志位（UCOMISD）
 x86.pxor = {dst} = {dst} ^ {src}（PXOR 按位异或）
 x86.xorps = {dst} = {dst} ^ {src}（XORPS 按位异或）
 

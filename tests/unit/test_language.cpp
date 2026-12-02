@@ -25,7 +25,7 @@ int main() {
         auto e = parser.explain("movl %eax, %ebx");
         CHECK(e.has_value());
         CHECK_EQ(lang->render(*e),
-                 std::string("寄存器 ebx（32 位） = 寄存器 eax（32 位）（MOV 数据传送）"));
+                 std::string("把寄存器 eax（32 位）复制到寄存器 ebx（32 位）（MOV）"));
     }
 
     // 立即数
@@ -40,7 +40,7 @@ int main() {
     {
         AttParser parser;
         auto e = parser.explain("callq foo");
-        CHECK_EQ(lang->render(*e), std::string("调用函数 符号 foo（CALL）"));
+        CHECK_EQ(lang->render(*e), std::string("调用函数 foo（CALL）"));
     }
 
     // 内存寻址
@@ -48,7 +48,7 @@ int main() {
         AttParser parser;
         auto e = parser.explain("movl -4(%rbp), %eax");
         CHECK_EQ(lang->render(*e),
-                 std::string("寄存器 eax（32 位） = 内存 [rbp - 4]（MOV 数据传送）"));
+                 std::string("把内存 [rbp - 4]复制到寄存器 eax（32 位）（MOV）"));
     }
 
     // 覆盖率：所有 x86 语义 ID 都有中文模板
