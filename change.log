@@ -1,0 +1,30 @@
+# asm-explain change.log
+
+记录约定：按功能或变更记录，每条包含日期、作者、分支、变更摘要、涉及文件、测试结果。
+日期格式：YYYY-MM-DD，时区 Asia/Shanghai。
+
+## 2026-12-02
+
+- 作者: dadadaguai
+- 分支: dev
+- 变更: 工程初始化
+  - 初始化 git 仓库；本地 git 身份设为 dadadaguai / 1183984923@qq.com（仅本仓库，不动全局）。
+  - 添加 origin: https://github.com/dadadaguai/asm-explain.git。
+  - main 分支对齐远端（含 MIT LICENSE）；创建 dev 分支。
+  - 加入 .gitignore、.gitattributes、README、MRD/PRD 文档。
+  - 开发流程约定：main（稳定）/ dev（集成）/ fix/*（修复）/ feature/*（功能），
+    本地开发 → push 远端 → WSL 拉取后编译并跑 CTest。
+  - 已确认的产品决策：
+    * 可执行文件名 asm-explain（PRD 验收标准中的 asmnote 为笔误）。
+    * 常见汇编器指令给简短中文解释；.cfi_* 统一简注；--no-directives 开关放后续。
+    * 幂等识别 P1 不做，保持 PRD R5：行尾已有注释时在其后追加，不改动原有内容。
+- 测试: 待 WSL 测试环境建立后补充。
+
+- 作者: dadadaguai
+- 分支: feature/p1-core-skeleton
+- 变更: P1 任务 1 —— 工程骨架
+  - 新增根 CMakeLists.txt（C++17、-Wall -Wextra、MSVC /W4、CTest）。
+  - 新增 src/main.cpp（最小入口，返回 0）。
+  - 新增 tests/check.h（CHECK / CHECK_EQ 断言头）。
+  - 新增 tests/CMakeLists.txt 与 tests/unit/test_check.cpp，注册首个 CTest 用例 check_self。
+- 测试: WSL Ubuntu-22.04 内 cmake 构建成功、零警告；ctest 1/1 通过。

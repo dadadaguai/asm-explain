@@ -1,0 +1,20 @@
+# Normalize line endings. This project keeps LF everywhere so that
+# Windows development and WSL CTest byte-comparison tests stay consistent.
+* text=auto
+
+*.c    text eol=lf
+*.cc   text eol=lf
+*.cpp  text eol=lf
+*.h    text eol=lf
+*.hpp  text eol=lf
+*.s    text eol=lf
+*.asm  text eol=lf
+*.msg  text eol=lf
+*.md   text eol=lf
+*.txt  text eol=lf
+*.log  text eol=lf
+
+CMakeLists.txt text eol=lf
+LICENSE        text eol=lf
+.gitattributes text eol=lf
+.gitignore     text eol=lf
