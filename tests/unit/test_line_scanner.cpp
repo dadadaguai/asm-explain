@@ -4,7 +4,7 @@
 #include <string_view>
 
 using asm_explain::LineScanner;
-using Kind = LineScanner::Result::Kind;
+using Kind = LineScanner::Kind;
 
 int main() {
     LineScanner x86("#");

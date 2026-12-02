@@ -60,12 +60,12 @@ LineScanner::Result LineScanner::scan(std::string_view line) const {
     }
 
     if (isBlank(line)) {
-        r.kind = Result::Kind::Empty;
+        r.kind = Kind::Empty;
     } else if (r.commentPos < line.size()) {
-        r.kind = isBlank(r.code) ? Result::Kind::CommentOnly
-                                 : Result::Kind::CodeWithComment;
+        r.kind = isBlank(r.code) ? Kind::CommentOnly
+                                 : Kind::CodeWithComment;
     } else {
-        r.kind = Result::Kind::Code;
+        r.kind = Kind::Code;
     }
 
     return r;
