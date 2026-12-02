@@ -65,3 +65,14 @@
   - 注册 CTest 用例 registry。
 - 测试: WSL Ubuntu-22.04 构建零警告；ctest 4/4 通过。
 - 相关 commit: 80de2a1（feat）。
+
+- 作者: dadadaguai
+- 分支: feature/p1-att-operand
+- 变更: P1 任务 5 —— AT&T 操作数解析
+  - 新增 include/asm_explain/x86/att_operand.h 与 src/dialects/x86/att_operand.cpp：
+    解析 %寄存器、$立即数、符号、字符串、内存寻址 disp(base,index,scale)。
+  - Explanation/Arg 增加 Mem 子字段 base/index/scale/disp。
+  - 新增 tests/unit/test_att_operand.cpp，注册 CTest 用例 att_operand。
+  - 修复: test_registry 的 Arg 聚合初始化 missing-field 警告。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 5/5 通过。
+- 相关 commit: 69a82e0（feat）、912c614（fix）。
