@@ -1,30 +1,46 @@
 #include "check.h"
 #include "asm_explain/annotator.h"
 
+#include <string>
 #include <string_view>
 
 using asm_explain::Annotator;
 
-// 性质测试骨架：去掉追加的注释后应等于原行。
-// T3 阶段 Annotator 不追加任何注释，因此直接返回原行；注释逻辑落地后在此剥离。
-static std::string_view stripAddedComments(std::string_view line) {
-    return line;
-}
-
 int main() {
-    Annotator annotator;
+    // R1：只在行尾追加，不修改原有内容
+    {
+        Annotator a(40);
+        const std::string_view line = "movl %eax, %ebx";
+        const auto out = a.annotate(line, "#", "解释");
+        CHECK_EQ(out.substr(0, line.size()), line);
+    }
 
-    const std::string_view samples[] = {
-        "",
-        "movl %eax, %ebx",
-        "   # full line comment",
-        ".string \"a # b\"",
-        "movl %eax, %ebx  # trailing",
-    };
+    // R4：对齐到指定列
+    {
+        Annotator a(20);
+        const auto out = a.annotate("movl %eax, %ebx", "#", "X");
+        CHECK_EQ(out, std::string("movl %eax, %ebx    # X"));
+    }
 
-    for (const auto line : samples) {
-        const auto out = annotator.annotate(line);
-        CHECK_EQ(stripAddedComments(out), line);
+    // 代码超过列宽：用两个空格隔开
+    {
+        Annotator a(5);
+        const auto out = a.annotate("movl %eax, %ebx", "#", "X");
+        CHECK_EQ(out, std::string("movl %eax, %ebx  # X"));
+    }
+
+    // R5：行尾已有注释时在其后追加
+    {
+        Annotator a(40);
+        const auto out = a.annotate("movl %eax, %ebx  # hi", "#", "X");
+        CHECK_EQ(out, std::string("movl %eax, %ebx  # hi  | X"));
+    }
+
+    // Tab 按 8 列计算显示宽度
+    {
+        Annotator a(12);
+        const auto out = a.annotate("\tmov", "#", "X");
+        CHECK_EQ(out, std::string("\tmov # X"));
     }
 
     return 0;

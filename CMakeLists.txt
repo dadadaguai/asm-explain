@@ -33,9 +33,11 @@ add_library(asm_explain_core STATIC
     src/dialects/x86/instruction_table.cpp
     src/core/annotator.cpp
     src/core/chinese_language.cpp
+    src/core/cli.cpp
     src/core/data_language.cpp
     src/core/debug_language.cpp
     src/core/line_scanner.cpp
+    src/core/pipeline.cpp
     src/core/registry.cpp
 )
 target_include_directories(asm_explain_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)

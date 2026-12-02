@@ -5,11 +5,18 @@
 
 namespace asm_explain {
 
-// 注释排版器。T3 为骨架：暂不追加解释注释，原样返回输入行；
-// 后续在此实现按列对齐追加注释（PRD R4）。
+// 注释排版器：在行尾追加解释注释。
+// 仅在行尾追加，不修改原有内容（PRD R1）；行尾已有注释时在其后追加（R5）。
 class Annotator {
 public:
-    std::string annotate(std::string_view line) const;
+    explicit Annotator(std::size_t column = 40);
+
+    std::string annotate(std::string_view line,
+                         std::string_view commentPrefix,
+                         std::string_view explanation) const;
+
+private:
+    std::size_t column_;
 };
 
 }  // namespace asm_explain
