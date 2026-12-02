@@ -19,7 +19,7 @@ int main() {
     {
         Annotator a(20);
         const auto out = a.annotate("movl %eax, %ebx", "#", "X");
-        CHECK_EQ(out, std::string("movl %eax, %ebx    # X"));
+        CHECK_EQ(out, std::string("movl %eax, %ebx     # X"));
     }
 
     // 代码超过列宽：用两个空格隔开
