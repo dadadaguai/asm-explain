@@ -33,6 +33,9 @@ add_executable(test_pipeline unit/test_pipeline.cpp)
 target_include_directories(test_pipeline PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(test_pipeline PRIVATE asm_explain_core)
 
+add_executable(test_properties unit/test_properties.cpp)
+target_include_directories(test_properties PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+
 add_test(NAME check_self COMMAND test_check)
 add_test(NAME line_scanner COMMAND test_line_scanner)
 add_test(NAME annotator COMMAND test_annotator)
@@ -64,3 +67,22 @@ set_tests_properties(cli_missing_args PROPERTIES WILL_FAIL TRUE)
 
 add_test(NAME cli_bad_lang COMMAND $<TARGET_FILE:asm-explain> -l klingon a.s b.s)
 set_tests_properties(cli_bad_lang PROPERTIES WILL_FAIL TRUE)
+
+# 黄金文件测试：用真实 gcc -O0 生成的 .s 作为 fixtures
+set(GOLDEN_CASES simple control float)
+file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/golden_out")
+
+foreach(case IN LISTS GOLDEN_CASES)
+    set(fixture "${CMAKE_CURRENT_SOURCE_DIR}/fixtures/${case}.s")
+    set(golden "${CMAKE_CURRENT_SOURCE_DIR}/golden/${case}.chinese.s")
+    set(out "${CMAKE_CURRENT_BINARY_DIR}/golden_out/${case}.chinese.s")
+
+    add_test(NAME golden_run_${case}
+             COMMAND $<TARGET_FILE:asm-explain> -t att -l chinese ${fixture} ${out})
+    add_test(NAME golden_cmp_${case}
+             COMMAND ${CMAKE_COMMAND} -E compare_files ${golden} ${out})
+    set_tests_properties(golden_cmp_${case} PROPERTIES DEPENDS golden_run_${case})
+
+    add_test(NAME property_${case}
+             COMMAND test_properties ${fixture} ${golden})
+endforeach()
