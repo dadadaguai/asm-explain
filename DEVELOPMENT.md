@@ -55,7 +55,7 @@
 | T3 | Annotator 空壳 + 「去掉注释后与原文件逐字节一致」性质测试 | 已开发·已测试 | e42eae0（feat） |
 | T4 | Registry / IDialect / ILanguage + debug 伪语言 | 已开发·已测试 | 80de2a1（feat） |
 | T5 | AT&T 操作数解析 + 单元测试 | 已开发·已测试 | 69a82e0（feat）、912c614（fix） |
-| T6 | x86 指令库 + AttParser + explain | 待开发 | — |
+| T6 | x86 指令库 + AttParser + explain | 已开发·已测试 | a380327（feat） |
 | T7 | 中文语言包 + 渲染器 + 覆盖率测试 | 待开发 | — |
 | T8 | CLI 参数解析 + 错误处理测试 | 待开发 | — |
 | T9 | gcc -S fixtures 黄金文件测试 | 待开发 | — |

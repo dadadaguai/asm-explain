@@ -76,3 +76,15 @@
   - 修复: test_registry 的 Arg 聚合初始化 missing-field 警告。
 - 测试: WSL Ubuntu-22.04 构建零警告；ctest 5/5 通过。
 - 相关 commit: 69a82e0（feat）、912c614（fix）。
+
+- 作者: dadadaguai
+- 分支: feature/p1-att-parser
+- 变更: P1 任务 6 —— x86 指令库与 AttParser
+  - 新增 include/asm_explain/x86/instruction.h 与 instruction_table.cpp：
+    约 160 条常见 -O0 指令（数据传送/算术/逻辑/移位/比较/控制流/栈/除法/条件置位/SSE）。
+  - 新增 AttParser（IDialect）：解析助记符与操作数，输出 Explanation；
+    规范顺序为目的操作数在前，AT&T 的源在前在解析时反转。
+  - 处理标签（原样）、汇编器指令（常见指令专用语义 ID，.cfi_* 统一为 x86.directive.cfi）。
+  - 新增 tests/unit/test_att_parser.cpp，注册 CTest 用例 att_parser。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 6/6 通过。
+- 相关 commit: a380327（feat）。
