@@ -88,3 +88,14 @@
   - 新增 tests/unit/test_att_parser.cpp，注册 CTest 用例 att_parser。
 - 测试: WSL Ubuntu-22.04 构建零警告；ctest 6/6 通过。
 - 相关 commit: a380327（feat）。
+
+- 作者: dadadaguai
+- 分支: feature/p1-language
+- 变更: P1 任务 7 —— 中文语言包与数据驱动渲染器
+  - 新增 DataLanguage：解析 "key = 模板"，占位符渲染；缺失时回退到语义 ID 原文。
+  - 新增中文数据文件 data/lang/chinese/{x86.msg, operand.msg}，构建时经 CMake 嵌入。
+  - 中文保留 MOV/JE 等专业术语，并解释寄存器位宽、内存寻址、标志位条件。
+  - 指令库统一暴露 allX86SemanticIds / directiveSemanticId，供覆盖率测试。
+  - 新增 tests/unit/test_language.cpp：渲染样例 + 全量 x86 语义 ID 覆盖率检查。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 7/7 通过。
+- 相关 commit: ff1627c（feat）。
