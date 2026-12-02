@@ -121,6 +121,19 @@
   - CTest 性质测试：每行前缀等于原文件（去掉追加注释后逐字节一致）。
   - 指令库补充 endbr64/endbr32（现代 gcc 常见）。
 - 测试: WSL Ubuntu-22.04 构建零警告；ctest 25/25 通过。
+
+- 作者: dadadaguai
+- 分支: dev
+- 变更: 美化 README
+  - 增加 shields 徽章、emoji、特性/快速开始/用法/输出示例/路线图/项目结构等章节。
+- 测试: 不涉及代码。
+
+- 作者: dadadaguai
+- 分支: dev
+- 变更: 中文注释间距润色
+  - mov/movzx/movsx/lea/push 的占位符后补空格，避免「42复制到」这类粘连。
+  - 同步更新 test_language 期望与 golden 文件。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 25/25 通过。
 - 相关 commit: 6337892（endbr64）、5c4f5d3（fixtures）。
 - 里程碑: P1（core + 中文 + AT&T + 插件结构）全部完成，第一个可用版本就绪。
 
