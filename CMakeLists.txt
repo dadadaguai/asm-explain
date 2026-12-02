@@ -11,7 +11,13 @@ else()
     add_compile_options(-Wall -Wextra)
 endif()
 
+add_library(asm_explain_core STATIC
+    src/core/line_scanner.cpp
+)
+target_include_directories(asm_explain_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+
 add_executable(asm-explain src/main.cpp)
+target_link_libraries(asm-explain PRIVATE asm_explain_core)
 
 include(CTest)
 if(BUILD_TESTING)
