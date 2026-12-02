@@ -99,3 +99,15 @@
   - 新增 tests/unit/test_language.cpp：渲染样例 + 全量 x86 语义 ID 覆盖率检查。
 - 测试: WSL Ubuntu-22.04 构建零警告；ctest 7/7 通过。
 - 相关 commit: ff1627c（feat）。
+
+- 作者: dadadaguai
+- 分支: feature/p1-cli
+- 变更: P1 任务 8 —— CLI 参数解析与主流程接线
+  - Annotator 实现按列对齐（R4）与行尾已有注释追加（R5），Tab 按 8 列计算。
+  - 新增 pipeline.cpp：逐行解析/渲染/排版，保持 LF/CRLF；未收录指令标 (未收录: ...)。
+  - 新增 cli.cpp：-t / -l / --column / --list-types / --list-langs / -v / --help / --version。
+  - main.cpp 完整接线，退出码 0/1/2/3；源/目标写 - 表示标准输入输出。
+  - 新增 test_cli、test_pipeline，以及 CLI 集成测试（help/version/list/错误参数）。
+  - 修复: Annotator 测试中的列宽期望值。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 16/16 通过。
+- 相关 commit: b182cd9（feat）、4e953b6（fix）。
