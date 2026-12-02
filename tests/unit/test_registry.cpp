@@ -27,8 +27,13 @@ int main() {
 
         Explanation e;
         e.id = "x86.mov";
-        e.args = {{"src", Arg{Arg::Kind::Reg, "%eax"}},
-                  {"dst", Arg{Arg::Kind::Reg, "%ebx"}}};
+        Arg src;
+        src.kind = Arg::Kind::Reg;
+        src.value = "%eax";
+        Arg dst;
+        dst.kind = Arg::Kind::Reg;
+        dst.value = "%ebx";
+        e.args = {{"src", src}, {"dst", dst}};
         CHECK_EQ(lang->render(e), std::string("x86.mov src=%eax dst=%ebx"));
     }
 
