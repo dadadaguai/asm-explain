@@ -5,5 +5,10 @@ add_executable(test_line_scanner unit/test_line_scanner.cpp)
 target_include_directories(test_line_scanner PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(test_line_scanner PRIVATE asm_explain_core)
 
+add_executable(test_annotator unit/test_annotator.cpp)
+target_include_directories(test_annotator PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(test_annotator PRIVATE asm_explain_core)
+
 add_test(NAME check_self COMMAND test_check)
 add_test(NAME line_scanner COMMAND test_line_scanner)
+add_test(NAME annotator COMMAND test_annotator)
