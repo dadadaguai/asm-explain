@@ -13,7 +13,12 @@ add_executable(test_registry unit/test_registry.cpp)
 target_include_directories(test_registry PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(test_registry PRIVATE asm_explain_core)
 
+add_executable(test_att_operand unit/test_att_operand.cpp)
+target_include_directories(test_att_operand PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(test_att_operand PRIVATE asm_explain_core)
+
 add_test(NAME check_self COMMAND test_check)
 add_test(NAME line_scanner COMMAND test_line_scanner)
 add_test(NAME annotator COMMAND test_annotator)
 add_test(NAME registry COMMAND test_registry)
+add_test(NAME att_operand COMMAND test_att_operand)

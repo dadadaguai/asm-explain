@@ -12,7 +12,12 @@ struct Arg {
 
     Kind kind;
     std::string value;
-    // Mem 的 base/index/scale/disp 子字段在 T5 操作数解析时按需扩展。
+
+    // Mem 专用子字段（其余 kind 保持默认）。
+    std::string base;
+    std::string index;
+    int scale = 1;
+    std::string disp;
 };
 
 struct Explanation {
