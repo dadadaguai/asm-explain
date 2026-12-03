@@ -156,6 +156,17 @@
 - 相关 commit: ed79e32（feat）。
 
 - 作者: dadadaguai
+- 分支: feature/p2-auto
+- 变更: P2 任务 13 —— --type auto 自动识别
+  - Registry 增加 autoDetectDialectName（优先级 ptx > intel > att）。
+  - main 在读取输入后按文件头自动选择方言；无法识别时退出码 3。
+  - AttParser.detect 改为以 % 寄存器前缀为特征（避免与 Intel 混淆）。
+  - 新增 test_auto 单元测试与 -t auto 的黄金文件集成测试。
+  - 修复: 更新 test_att_parser 的 detect 断言。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 31/31 通过。
+- 相关 commit: 24e732d（feat）、426e80b（fix）。
+
+- 作者: dadadaguai
 - 分支: dev
 - 变更: 美化 README
   - 增加 shields 徽章、emoji、特性/快速开始/用法/输出示例/路线图/项目结构等章节。
