@@ -18,6 +18,7 @@ public:
 
 private:
     LineScanner scanner_{"#"};
+    bool intelMode_ = false;
 };
 
 void registerAttDialect(Registry& registry);

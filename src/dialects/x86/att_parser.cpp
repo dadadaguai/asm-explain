@@ -2,6 +2,7 @@
 
 #include "asm_explain/registry.h"
 #include "asm_explain/x86/att_operand.h"
+#include "asm_explain/x86/intel.h"
 #include "asm_explain/x86/instruction.h"
 
 #include <memory>
@@ -129,7 +130,22 @@ std::optional<Explanation> AttParser::explain(std::string_view line) {
         return std::nullopt; // 标签
     }
     if (code.front() == '.') {
+        if (code.rfind(".intel_syntax", 0) == 0) {
+            intelMode_ = true;
+            Explanation e;
+            e.id = "x86.directive.intel_syntax";
+            return e;
+        }
+        if (code.rfind(".att_syntax", 0) == 0) {
+            intelMode_ = false;
+            Explanation e;
+            e.id = "x86.directive.att_syntax";
+            return e;
+        }
         return explainDirective(code);
+    }
+    if (intelMode_) {
+        return explainIntelCode(code);
     }
 
     const std::size_t sep = code.find_first_of(" \t");

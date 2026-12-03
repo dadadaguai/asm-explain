@@ -104,6 +104,8 @@ x86.xorps = {dst} = {dst} ^ {src}（XORPS 按位异或）
 # 汇编器指令
 x86.directive = 汇编器指令 {name}
 x86.directive.cfi = 调用帧/调试信息指令（CFI），不影响程序逻辑
+x86.directive.intel_syntax = 切换到 Intel 语法（.intel_syntax）
+x86.directive.att_syntax = 切换到 AT&T 语法（.att_syntax）
 x86.directive.text = 切换到代码段（.text）
 x86.directive.data = 切换到已初始化数据段（.data）
 x86.directive.bss = 切换到未初始化数据段（.bss）

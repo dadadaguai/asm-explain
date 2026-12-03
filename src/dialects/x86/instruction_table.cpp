@@ -258,6 +258,8 @@ std::vector<std::string_view> allX86SemanticIds() {
     }
     add("x86.directive");
     add("x86.directive.cfi");
+    add("x86.directive.intel_syntax");
+    add("x86.directive.att_syntax");
     return ids;
 }
 

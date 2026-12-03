@@ -40,6 +40,10 @@ add_executable(test_ptx unit/test_ptx.cpp)
 target_include_directories(test_ptx PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(test_ptx PRIVATE asm_explain_core)
 
+add_executable(test_intel unit/test_intel.cpp)
+target_include_directories(test_intel PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(test_intel PRIVATE asm_explain_core)
+
 add_test(NAME check_self COMMAND test_check)
 add_test(NAME line_scanner COMMAND test_line_scanner)
 add_test(NAME annotator COMMAND test_annotator)
@@ -50,6 +54,7 @@ add_test(NAME language COMMAND test_language)
 add_test(NAME cli COMMAND test_cli)
 add_test(NAME pipeline COMMAND test_pipeline)
 add_test(NAME ptx COMMAND test_ptx)
+add_test(NAME intel COMMAND test_intel)
 
 # CLI 集成测试（运行真实可执行文件）
 add_test(NAME cli_help COMMAND $<TARGET_FILE:asm-explain> --help)
