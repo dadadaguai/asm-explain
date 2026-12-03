@@ -167,6 +167,19 @@
 - 相关 commit: 24e732d（feat）、426e80b（fix）。
 
 - 作者: dadadaguai
+- 分支: feature/t14-bulk
+- 变更: T14 指令库扩充 + 批量测试
+  - 修复 CLI 把 '-'（stdin/stdout）误判为未知选项的问题。
+  - 指令库扩充：cmov 系列、comisd、movdqa、movups、setc/setnc、jnb、maxsd；
+    支持三操作数 imul（x86.imul3）与单操作数移位（隐式移 1 位）。
+  - 新增 103 个 C/C++ -O2 汇编 fixtures（结构体/循环/递归/类/STL/字符串/枚举/位运算等组合），
+    含生成与编译脚本 tests/fixtures/bulk/{generate.py, compile.py, analyze_unknown.py}。
+  - 新增 test_bulk：遍历全部 fixtures，校验 0 未收录 + 去掉注释后与原文件一致。
+  - 新增 cli_stdout_dash 回归测试（- 作为标准输出）。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 33/33 通过（含 bulk 103 个 fixture）。
+- 相关 commit: cd7ecc4（feat）、93be135（test）。
+
+- 作者: dadadaguai
 - 分支: dev
 - 变更: 美化 README
   - 增加 shields 徽章、emoji、特性/快速开始/用法/输出示例/路线图/项目结构等章节。

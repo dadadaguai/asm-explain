@@ -67,7 +67,7 @@
 | T11 | Intel 解析（含 .intel_syntax 文件内切换） | 已开发·已测试 | 03bae3d（feat） |
 | T12 | 英文语言包 | 已开发·已测试 | ed79e32（feat） |
 | T13 | --type auto 自动识别 | 已开发·已测试 | 24e732d（feat）、426e80b（fix） |
-| T14 | 指令库扩到约 150 条（-O2：cmov / set / 基础 SSE） | 待开发 | — |
+| T14 | 指令库扩到约 150 条（-O2：cmov / set / 基础 SSE） | 已开发·已测试 | cd7ecc4（feat）、93be135（test） |
 
 ### P3：LLVM IR
 
