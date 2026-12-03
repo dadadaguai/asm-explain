@@ -82,6 +82,8 @@ CliResult parseCli(int argc, char** argv) {
                 return {CliStatus::Error, std::nullopt, "--column 需要正整数"};
             }
             opt.column = static_cast<std::size_t>(std::strtoul(value.c_str(), nullptr, 10));
+        } else if (arg == "-") {
+            positional.push_back(arg);
         } else if (!arg.empty() && arg[0] == '-') {
             return {CliStatus::Error, std::nullopt, "未知选项: " + arg};
         } else {

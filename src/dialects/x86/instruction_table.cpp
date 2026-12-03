@@ -115,6 +115,7 @@ static constexpr InstructionSpec kInstructions[] = {
     E("ja", "x86.ja", "target"),
     E("jae", "x86.jae", "target"),
     E("jb", "x86.jb", "target"),
+    E("jnb", "x86.jae", "target"),
     E("jbe", "x86.jbe", "target"),
     E("js", "x86.js", "target"),
     E("jns", "x86.jns", "target"),
@@ -152,6 +153,40 @@ static constexpr InstructionSpec kInstructions[] = {
     E("setae", "x86.setae", "dst"),
     E("setb", "x86.setb", "dst"),
     E("setbe", "x86.setbe", "dst"),
+    E("setc", "x86.setc", "dst"),
+    E("setnc", "x86.setnc", "dst"),
+
+    // 条件移动
+    E("cmova", "x86.cmov", "dst,src"),
+    E("cmovae", "x86.cmov", "dst,src"),
+    E("cmovb", "x86.cmov", "dst,src"),
+    E("cmovbe", "x86.cmov", "dst,src"),
+    E("cmovc", "x86.cmov", "dst,src"),
+    E("cmove", "x86.cmov", "dst,src"),
+    E("cmovg", "x86.cmov", "dst,src"),
+    E("cmovge", "x86.cmov", "dst,src"),
+    E("cmovl", "x86.cmov", "dst,src"),
+    E("cmovle", "x86.cmov", "dst,src"),
+    E("cmovna", "x86.cmov", "dst,src"),
+    E("cmovnae", "x86.cmov", "dst,src"),
+    E("cmovnb", "x86.cmov", "dst,src"),
+    E("cmovnbe", "x86.cmov", "dst,src"),
+    E("cmovnc", "x86.cmov", "dst,src"),
+    E("cmovne", "x86.cmov", "dst,src"),
+    E("cmovng", "x86.cmov", "dst,src"),
+    E("cmovnge", "x86.cmov", "dst,src"),
+    E("cmovnl", "x86.cmov", "dst,src"),
+    E("cmovnle", "x86.cmov", "dst,src"),
+    E("cmovno", "x86.cmov", "dst,src"),
+    E("cmovnp", "x86.cmov", "dst,src"),
+    E("cmovns", "x86.cmov", "dst,src"),
+    E("cmovnz", "x86.cmov", "dst,src"),
+    E("cmovo", "x86.cmov", "dst,src"),
+    E("cmovp", "x86.cmov", "dst,src"),
+    E("cmovpe", "x86.cmov", "dst,src"),
+    E("cmovpo", "x86.cmov", "dst,src"),
+    E("cmovs", "x86.cmov", "dst,src"),
+    E("cmovz", "x86.cmov", "dst,src"),
 
     // SSE / 标量浮点
     E("movss", "x86.movss", "dst,src"),
@@ -159,6 +194,8 @@ static constexpr InstructionSpec kInstructions[] = {
     E("movaps", "x86.movaps", "dst,src"),
     E("movapd", "x86.movapd", "dst,src"),
     E("movd", "x86.movd", "dst,src"),
+    E("movdqa", "x86.movdqa", "dst,src"),
+    E("movups", "x86.movups", "dst,src"),
     E("addss", "x86.addss", "dst,src"),
     E("addsd", "x86.addsd", "dst,src"),
     E("subss", "x86.subss", "dst,src"),
@@ -179,6 +216,8 @@ static constexpr InstructionSpec kInstructions[] = {
     E("cvttss2siq", "x86.cvttss2si", "dst,src"),
     E("ucomiss", "x86.ucomiss", "lhs,rhs"),
     E("ucomisd", "x86.ucomisd", "lhs,rhs"),
+    E("comisd", "x86.comisd", "lhs,rhs"),
+    E("maxsd", "x86.maxsd", "dst,src"),
     E("pxor", "x86.pxor", "dst,src"),
     E("xorps", "x86.xorps", "dst,src"),
 };
@@ -260,6 +299,7 @@ std::vector<std::string_view> allX86SemanticIds() {
     add("x86.directive.cfi");
     add("x86.directive.intel_syntax");
     add("x86.directive.att_syntax");
+    add("x86.imul3");
     return ids;
 }
 

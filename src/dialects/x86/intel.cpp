@@ -259,6 +259,7 @@ constexpr IntelSpec kIntelInstructions[] = {
     I("ja", "x86.ja", "target"),
     I("jae", "x86.jae", "target"),
     I("jb", "x86.jb", "target"),
+    I("jnb", "x86.jae", "target"),
     I("jbe", "x86.jbe", "target"),
     I("js", "x86.js", "target"),
     I("jns", "x86.jns", "target"),
@@ -285,11 +286,48 @@ constexpr IntelSpec kIntelInstructions[] = {
     I("setae", "x86.setae", "dst"),
     I("setb", "x86.setb", "dst"),
     I("setbe", "x86.setbe", "dst"),
+    I("setc", "x86.setc", "dst"),
+    I("setnc", "x86.setnc", "dst"),
+
+    // 条件移动
+    I("cmova", "x86.cmov", "dst,src"),
+    I("cmovae", "x86.cmov", "dst,src"),
+    I("cmovb", "x86.cmov", "dst,src"),
+    I("cmovbe", "x86.cmov", "dst,src"),
+    I("cmovc", "x86.cmov", "dst,src"),
+    I("cmove", "x86.cmov", "dst,src"),
+    I("cmovg", "x86.cmov", "dst,src"),
+    I("cmovge", "x86.cmov", "dst,src"),
+    I("cmovl", "x86.cmov", "dst,src"),
+    I("cmovle", "x86.cmov", "dst,src"),
+    I("cmovna", "x86.cmov", "dst,src"),
+    I("cmovnae", "x86.cmov", "dst,src"),
+    I("cmovnb", "x86.cmov", "dst,src"),
+    I("cmovnbe", "x86.cmov", "dst,src"),
+    I("cmovnc", "x86.cmov", "dst,src"),
+    I("cmovne", "x86.cmov", "dst,src"),
+    I("cmovng", "x86.cmov", "dst,src"),
+    I("cmovnge", "x86.cmov", "dst,src"),
+    I("cmovnl", "x86.cmov", "dst,src"),
+    I("cmovnle", "x86.cmov", "dst,src"),
+    I("cmovno", "x86.cmov", "dst,src"),
+    I("cmovnp", "x86.cmov", "dst,src"),
+    I("cmovns", "x86.cmov", "dst,src"),
+    I("cmovnz", "x86.cmov", "dst,src"),
+    I("cmovo", "x86.cmov", "dst,src"),
+    I("cmovp", "x86.cmov", "dst,src"),
+    I("cmovpe", "x86.cmov", "dst,src"),
+    I("cmovpo", "x86.cmov", "dst,src"),
+    I("cmovs", "x86.cmov", "dst,src"),
+    I("cmovz", "x86.cmov", "dst,src"),
+
     I("movss", "x86.movss", "dst,src"),
     I("movsd", "x86.movsd", "dst,src"),
     I("movaps", "x86.movaps", "dst,src"),
     I("movapd", "x86.movapd", "dst,src"),
     I("movd", "x86.movd", "dst,src"),
+    I("movdqa", "x86.movdqa", "dst,src"),
+    I("movups", "x86.movups", "dst,src"),
     I("movq", "x86.mov", "dst,src"),
     I("addss", "x86.addss", "dst,src"),
     I("addsd", "x86.addsd", "dst,src"),
@@ -307,6 +345,8 @@ constexpr IntelSpec kIntelInstructions[] = {
     I("cvttss2si", "x86.cvttss2si", "dst,src"),
     I("ucomiss", "x86.ucomiss", "lhs,rhs"),
     I("ucomisd", "x86.ucomisd", "lhs,rhs"),
+    I("comisd", "x86.comisd", "lhs,rhs"),
+    I("maxsd", "x86.maxsd", "dst,src"),
     I("pxor", "x86.pxor", "dst,src"),
     I("xorps", "x86.xorps", "dst,src"),
 };
@@ -376,12 +416,18 @@ std::optional<Explanation> explainIntelCode(std::string_view code) {
     if (operands.size() == 1 && trim(operands[0]).empty()) {
         operands.clear();
     }
+    std::string semanticId(spec->semanticId);
+    if (semanticId == "x86.imul" && operands.size() == 3) {
+        // Intel: imul dst, src, imm
+        roles = {"dst", "src", "imm"};
+        semanticId = "x86.imul3";
+    }
     if (roles.size() != operands.size()) {
         return std::nullopt;
     }
 
     Explanation e;
-    e.id = std::string(spec->semanticId);
+    e.id = std::move(semanticId);
     for (std::size_t i = 0; i < roles.size(); ++i) {
         auto arg = parseIntelOperand(trim(operands[i]));
         if (!arg) {

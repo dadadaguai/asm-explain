@@ -15,6 +15,7 @@ x86.lea = 把{src} 的地址存入{dst}（LEA，不访问内存）
 x86.add = {dst} = {dst} + {src}（加法）
 x86.sub = {dst} = {dst} - {src}（减法）
 x86.imul = {dst} = {dst} × {src}（有符号乘法）
+x86.imul3 = {dst} = {src} × {imm}（IMUL）
 x86.neg = {dst} = -{dst}（取相反数）
 x86.inc = {dst} = {dst} + 1（自增）
 x86.dec = {dst} = {dst} - 1（自减）
@@ -75,6 +76,9 @@ x86.seta = 无符号高于则置 1（SETA）：{dst}
 x86.setae = 无符号高于等于则置 1（SETAE）：{dst}
 x86.setb = 无符号低于则置 1（SETB）：{dst}
 x86.setbe = 无符号低于等于则置 1（SETBE）：{dst}
+x86.setc = 若进位（CF=1）则把{dst} 置 1，否则置 0（SETC）
+x86.setnc = 若无进位（CF=0）则把{dst} 置 1，否则置 0（SETNC）
+x86.cmov = 按条件把{src} 复制到{dst}（CMOV 条件移动）
 
 # SSE / 标量浮点
 x86.movss = {dst} = {src}（MOVSS 单精度浮点传送）
@@ -82,6 +86,8 @@ x86.movsd = {dst} = {src}（MOVSD 双精度浮点传送）
 x86.movaps = {dst} = {src}（MOVAPS 对齐 128 位向量传送）
 x86.movapd = {dst} = {src}（MOVAPD 对齐双精度向量传送）
 x86.movd = {dst} = {src}（MOVD 32 位数据传送）
+x86.movdqa = 把{src} 复制到{dst}（MOVDQA 对齐整数向量传送）
+x86.movups = 把{src} 复制到{dst}（MOVUPS 未对齐向量传送）
 x86.addss = {dst} = {dst} + {src}（单精度浮点加法）
 x86.addsd = {dst} = {dst} + {src}（双精度浮点加法）
 x86.subss = {dst} = {dst} - {src}（单精度浮点减法）
@@ -98,6 +104,8 @@ x86.cvttsd2si = {dst} = 双精度截断转整数({src})（CVTTSD2SI）
 x86.cvttss2si = {dst} = 单精度截断转整数({src})（CVTTSS2SI）
 x86.ucomiss = 比较{lhs}与{rhs}（单精度），仅影响标志位（UCOMISS）
 x86.ucomisd = 比较{lhs}与{rhs}（双精度），仅影响标志位（UCOMISD）
+x86.comisd = 比较双精度{lhs}与{rhs}，仅影响标志位（COMISD）
+x86.maxsd = {dst} = max({dst}, {src})（MAXSD）
 x86.pxor = {dst} = {dst} ^ {src}（PXOR 按位异或）
 x86.xorps = {dst} = {dst} ^ {src}（XORPS 按位异或）
 

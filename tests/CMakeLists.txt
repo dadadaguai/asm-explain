@@ -52,6 +52,10 @@ add_executable(test_auto unit/test_auto.cpp)
 target_include_directories(test_auto PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(test_auto PRIVATE asm_explain_core)
 
+add_executable(test_bulk unit/test_bulk.cpp)
+target_include_directories(test_bulk PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(test_bulk PRIVATE asm_explain_core)
+
 add_test(NAME check_self COMMAND test_check)
 add_test(NAME line_scanner COMMAND test_line_scanner)
 add_test(NAME annotator COMMAND test_annotator)
@@ -65,6 +69,7 @@ add_test(NAME ptx COMMAND test_ptx)
 add_test(NAME intel COMMAND test_intel)
 add_test(NAME english COMMAND test_english)
 add_test(NAME auto_detect COMMAND test_auto)
+add_test(NAME bulk COMMAND test_bulk ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/bulk)
 
 # CLI 集成测试（运行真实可执行文件）
 add_test(NAME cli_help COMMAND $<TARGET_FILE:asm-explain> --help)
@@ -87,6 +92,12 @@ set_tests_properties(cli_missing_args PROPERTIES WILL_FAIL TRUE)
 
 add_test(NAME cli_bad_lang COMMAND $<TARGET_FILE:asm-explain> -l klingon a.s b.s)
 set_tests_properties(cli_bad_lang PROPERTIES WILL_FAIL TRUE)
+
+# 标准输出 "-" 的回归测试（之前被误判为未知选项）
+add_test(NAME cli_stdout_dash
+         COMMAND $<TARGET_FILE:asm-explain> -t att -l chinese
+                 ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/simple.s -)
+set_tests_properties(cli_stdout_dash PROPERTIES PASS_REGULAR_EXPRESSION "寄存器|MOV")
 
 # --type auto 集成测试
 add_test(NAME auto_run_simple

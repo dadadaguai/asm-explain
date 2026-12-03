@@ -158,12 +158,23 @@ std::optional<Explanation> AttParser::explain(std::string_view line) {
     if (operands.size() == 1 && trim(operands[0]).empty()) {
         operands.clear();
     }
+    std::string semanticId(spec->semanticId);
+    if (semanticId == "x86.imul" && operands.size() == 3) {
+        // AT&T 三操作数 imul：imm, src, dst
+        roles = {"dst", "src", "imm"};
+        semanticId = "x86.imul3";
+    } else if (operands.size() == 1 &&
+               (semanticId == "x86.sal" || semanticId == "x86.shl" ||
+                semanticId == "x86.sar" || semanticId == "x86.shr")) {
+        // 单操作数移位：隐含移位量为 1。
+        operands.push_back("$1");
+    }
     if (roles.size() != operands.size()) {
         return std::nullopt;
     }
 
     Explanation e;
-    e.id = std::string(spec->semanticId);
+    e.id = std::move(semanticId);
     for (std::size_t i = 0; i < roles.size(); ++i) {
         // 规范顺序为目的操作数在前：AT&T 源在前，因此反转配对。
         const auto operand = trim(operands[roles.size() - 1 - i]);
