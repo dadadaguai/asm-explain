@@ -134,6 +134,18 @@
 - 相关 commit: dc6bcfc（feat）。
 
 - 作者: dadadaguai
+- 分支: feature/p2-intel
+- 变更: P2 任务 11 —— Intel 方言
+  - 新增 IntelParser（--type intel）：无 %/$ 前缀，支持
+    DWORD PTR disp[base] 与 [base+index*scale] 内存寻址。
+  - Intel 助记符映射到与 AT&T 相同的 x86 语义 ID（目的操作数在前，不做反转）。
+  - AttParser 支持 .intel_syntax / .att_syntax 文件内切换（有状态）。
+  - 等价性测试：同一语义的 AT&T 与 Intel 写法产生相同 Explanation 序列。
+  - 新增 tests/unit/test_intel.cpp，注册 CTest 用例 intel。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 27/27 通过。
+- 相关 commit: 03bae3d（feat）。
+
+- 作者: dadadaguai
 - 分支: dev
 - 变更: 美化 README
   - 增加 shields 徽章、emoji、特性/快速开始/用法/输出示例/路线图/项目结构等章节。
