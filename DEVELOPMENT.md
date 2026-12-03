@@ -93,3 +93,9 @@
 | fac8555 | GitHub PR #1：feature/p1-core-skeleton -> main |
 | b4d5af1 | GitHub PR #2：main -> dev |
 | 5e4252a | merge: 并入远端 dev 的合并记录 |
+
+## 5. 扩展（原路线图之外）
+
+| 编号 | 任务 | 状态 | 相关 commit |
+| --- | --- | --- | --- |
+| T21 | PTX 方言（NVIDIA GPU 汇编） | 已开发·已测试 | dc6bcfc（feat） |
