@@ -14,6 +14,7 @@ endif()
 # 嵌入中文语言数据（data/lang/chinese/*.msg -> generated/chinese_messages.h）
 set(ASMEXPLAIN_CHINESE_MSG_FILES
     data/lang/chinese/operand.msg
+    data/lang/chinese/ptx.msg
     data/lang/chinese/x86.msg
 )
 set(ASMEXPLAIN_CHINESE_MESSAGES "")
@@ -31,6 +32,8 @@ add_library(asm_explain_core STATIC
     src/dialects/x86/att_parser.cpp
     src/dialects/x86/att_operand.cpp
     src/dialects/x86/instruction_table.cpp
+    src/dialects/ptx/instruction_table.cpp
+    src/dialects/ptx/parser.cpp
     src/core/annotator.cpp
     src/core/chinese_language.cpp
     src/core/cli.cpp
