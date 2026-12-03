@@ -1,6 +1,7 @@
 #include "asm_explain/chinese_language.h"
 #include "asm_explain/cli.h"
 #include "asm_explain/debug_language.h"
+#include "asm_explain/english_language.h"
 #include "asm_explain/pipeline.h"
 #include "asm_explain/ptx/parser.h"
 #include "asm_explain/registry.h"
@@ -23,7 +24,7 @@ void printHelp() {
         "\n"
         "选项:\n"
         "  -t, --type <方言>   输入形态：att（默认）、intel、ptx\n"
-        "  -l, --lang <语言>   注释语言：chinese（默认）、debug\n"
+        "  -l, --lang <语言>   注释语言：chinese（默认）、english、debug\n"
         "  --column <N>        注释起始列（默认 40）\n"
         "  --list-types        列出已注册的方言\n"
         "  --list-langs        列出已注册的语言\n"
@@ -88,6 +89,7 @@ int main(int argc, char** argv) {
     asm_explain::ptx::registerPtxDialect(registry);
     asm_explain::registerDebugLanguage(registry);
     asm_explain::registerChineseLanguage(registry);
+    asm_explain::registerEnglishLanguage(registry);
 
     if (opt.listTypes) {
         for (const auto& name : registry.dialectNames()) {

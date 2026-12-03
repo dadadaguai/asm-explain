@@ -1,0 +1,7 @@
+#pragma once
+
+namespace asm_explain {
+
+inline constexpr const char* kEnglishMessages = R"asmx(@ASMEXPLAIN_ENGLISH_MESSAGES@)asmx";
+
+}  // namespace asm_explain
