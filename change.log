@@ -146,6 +146,16 @@
 - 相关 commit: 03bae3d（feat）。
 
 - 作者: dadadaguai
+- 分支: feature/p2-english
+- 变更: P2 任务 12 —— 英文语言包
+  - 新增 data/lang/english/{x86.msg, ptx.msg, operand.msg}，
+    覆盖全部 x86 与 PTX 语义 ID。
+  - 注册 english 语言（-l english），英文模板保留 MOV/JE 等专业术语。
+  - 新增 tests/unit/test_english.cpp：渲染样例 + x86/PTX 全量覆盖率。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 28/28 通过。
+- 相关 commit: ed79e32（feat）。
+
+- 作者: dadadaguai
 - 分支: dev
 - 变更: 美化 README
   - 增加 shields 徽章、emoji、特性/快速开始/用法/输出示例/路线图/项目结构等章节。
