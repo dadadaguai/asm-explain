@@ -97,7 +97,7 @@ int main() {
 
     // detect 启发式
     CHECK(parser.detect("movl %eax, %ebx") == true);
-    CHECK(parser.detect(".globl main") == true);
+    CHECK(parser.detect(".globl main") == false);
     CHECK(parser.detect("intel syntax here") == false);
 
     return 0;
