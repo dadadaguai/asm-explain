@@ -99,3 +99,10 @@
 | 编号 | 任务 | 状态 | 相关 commit |
 | --- | --- | --- | --- |
 | T21 | PTX 方言（NVIDIA GPU 汇编） | 已开发·已测试 | dc6bcfc（feat） |
+
+## 6. 待开发（低优先级）
+
+| 编号 | 任务 | 状态 | 说明 |
+| --- | --- | --- | --- |
+| T22 | 编译器包装器 asm-explain-gcc/g++/clang/clang++ | 待开发 | 低优先级；argv[0] 分发 + `-S` 后处理，`CC=` 接入构建 |
+| T23 | LLVM 新 PM Pass 插件 | 待开发 | 低优先级；需 llvm-dev，版本绑定 LLVM 14，解释 LLVM IR |
