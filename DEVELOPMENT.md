@@ -73,8 +73,8 @@
 
 | 编号 | 任务 | 状态 | 相关 commit |
 | --- | --- | --- | --- |
-| T15 | LLVM IR 解析与语义 ID | 待开发 | — |
-| T16 | LLVM IR 中文与英文语言包 | 待开发 | — |
+| T15 | LLVM IR 解析与语义 ID | 已开发·已测试 | feature/p3-llvmir |
+| T16 | LLVM IR 中文与英文语言包 | 已开发·已测试 | feature/p3-llvmir |
 
 ## 3. 与 PRD 的对应关系
 

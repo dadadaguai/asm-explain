@@ -180,6 +180,19 @@
 - 相关 commit: cd7ecc4（feat）、93be135（test）。
 
 - 作者: dadadaguai
+- 分支: feature/p3-llvmir
+- 变更: P3 LLVM IR 方言（T15/T16）
+  - 新增 LlvmIrParser（--type llvm-ir，注释前缀 ;）：约 45 条指令
+    （alloca/load/store/整数与浮点运算/icmp/fcmp/select/类型转换/GEP/phi/
+    br/ret/call/invoke/resume/landingpad/switch/unreachable 等）。
+  - 处理 define/declare/global/constant/命名类型/COMDAT/元数据等顶层结构。
+  - 新增中文与英文语言包 data/lang/*/llvmir.msg。
+  - 修复: firstTokenStartingWith 遇 [/( 死循环；补齐 extractvalue/insertvalue/ptrtoint 等。
+  - 新增 test_llvmir、test_bulk_llvm（103 个真实 clang -emit-llvm fixtures：
+    0 未收录 + 去掉注释后与原文件一致）、llvm-as 位码一致性测试。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 39/39 通过。
+
+- 作者: dadadaguai
 - 分支: dev
 - 变更: 美化 README
   - 增加 shields 徽章、emoji、特性/快速开始/用法/输出示例/路线图/项目结构等章节。
