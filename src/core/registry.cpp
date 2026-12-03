@@ -44,4 +44,14 @@ std::vector<std::string> Registry::languageNames() const {
     return names;
 }
 
+std::string Registry::autoDetectDialectName(std::string_view fileHead) const {
+    for (const std::string_view name : {"ptx", "intel", "att"}) {
+        auto dialect = createDialect(name);
+        if (dialect && dialect->detect(fileHead)) {
+            return std::string(name);
+        }
+    }
+    return {};
+}
+
 }  // namespace asm_explain

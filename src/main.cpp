@@ -23,7 +23,7 @@ void printHelp() {
         "用法: asm-explain [选项] <源文件> <目标文件>\n"
         "\n"
         "选项:\n"
-        "  -t, --type <方言>   输入形态：att（默认）、intel、ptx\n"
+        "  -t, --type <方言>   输入形态：att（默认）、intel、ptx、auto\n"
         "  -l, --lang <语言>   注释语言：chinese（默认）、english、debug\n"
         "  --column <N>        注释起始列（默认 40）\n"
         "  --list-types        列出已注册的方言\n"
@@ -104,16 +104,6 @@ int main(int argc, char** argv) {
         return 0;
     }
 
-    auto dialect = registry.createDialect(opt.type);
-    if (!dialect) {
-        std::fprintf(stderr, "错误: 未注册的方言: %s\n", opt.type.c_str());
-        return 3;
-    }
-    auto language = registry.createLanguage(opt.lang);
-    if (!language) {
-        std::fprintf(stderr, "错误: 未注册的语言: %s\n", opt.lang.c_str());
-        return 3;
-    }
     if (opt.source != "-" && opt.source == opt.target) {
         std::fprintf(stderr, "错误: 源文件与目标文件不能相同\n");
         return 1;
@@ -123,6 +113,27 @@ int main(int argc, char** argv) {
     if (!readAll(opt.source, input)) {
         std::fprintf(stderr, "错误: 无法读取源文件: %s\n", opt.source.c_str());
         return 2;
+    }
+
+    auto dialect = registry.createDialect(opt.type);
+    if (opt.type == "auto") {
+        const std::string detected =
+            registry.autoDetectDialectName(input.substr(0, 4096));
+        if (detected.empty()) {
+            std::fprintf(stderr, "错误: 无法自动识别方言\n");
+            return 3;
+        }
+        dialect = registry.createDialect(detected);
+    }
+    if (!dialect) {
+        std::fprintf(stderr, "错误: 未注册的方言: %s\n", opt.type.c_str());
+        return 3;
+    }
+
+    auto language = registry.createLanguage(opt.lang);
+    if (!language) {
+        std::fprintf(stderr, "错误: 未注册的语言: %s\n", opt.lang.c_str());
+        return 3;
     }
 
     asm_explain::PipelineStats stats;

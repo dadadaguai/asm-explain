@@ -110,14 +110,8 @@ std::string_view AttParser::commentPrefix() const {
 }
 
 bool AttParser::detect(std::string_view fileHead) const {
-    if (fileHead.find('%') != std::string_view::npos) {
-        return true;
-    }
-    if (fileHead.find(".globl") != std::string_view::npos ||
-        fileHead.find(".section") != std::string_view::npos) {
-        return true;
-    }
-    return false;
+    // AT&T 的特征是 % 寄存器前缀；Intel/PTX 不用它（PTX 另由 .version 等优先匹配）。
+    return fileHead.find('%') != std::string_view::npos;
 }
 
 std::optional<Explanation> AttParser::explain(std::string_view line) {

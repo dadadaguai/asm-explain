@@ -26,6 +26,9 @@ public:
     std::vector<std::string> dialectNames() const;
     std::vector<std::string> languageNames() const;
 
+    // 自动识别方言名（优先级 ptx > intel > att）；无法识别返回空串。
+    std::string autoDetectDialectName(std::string_view fileHead) const;
+
 private:
     std::vector<std::pair<std::string, DialectFactory>> dialects_;
     std::vector<std::pair<std::string, LanguageFactory>> languages_;
