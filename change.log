@@ -47,6 +47,15 @@
 - 测试: 不涉及代码。
 
 - 作者: dadadaguai
+- 分支: feature/t24-idempotent
+- 变更: T24 幂等
+  - 追加解释注释时统一加标记 asm-explain:；Annotator 在追加前剥掉上一轮的旧解释，
+    重复运行会替换而非叠加。
+  - 更新 test_annotator（期望值含标记 + 幂等用例）。
+  - 重新生成 golden 文件（含标记）。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 39/39 通过。
+
+- 作者: dadadaguai
 - 分支: dev
 - 变更: 记录待开发项与决策
   - 确认默认注释语言固定为 chinese。
