@@ -51,6 +51,15 @@ int main() {
                  std::string("把内存 [rbp - 4] 复制到寄存器 eax（32 位）（MOV）"));
     }
 
+    // 跨行模式渲染
+    {
+        AttParser parser;
+        parser.explain("pushq %rbp");
+        auto e = parser.explain("movq %rsp, %rbp");
+        CHECK_EQ(lang->render(*e),
+                 std::string("函数序言：建立栈帧（寄存器 rsp（64 位） → 寄存器 rbp（64 位））"));
+    }
+
     // 覆盖率：所有 x86 语义 ID 都有中文模板
     {
         auto* dl = dynamic_cast<DataLanguage*>(lang.get());

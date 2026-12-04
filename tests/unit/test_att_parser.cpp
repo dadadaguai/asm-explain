@@ -1,10 +1,21 @@
 #include "check.h"
 #include "asm_explain/x86/att_parser.h"
 
+#include <initializer_list>
+#include <optional>
 #include <string>
 
 using asm_explain::Arg;
 using asm_explain::x86::AttParser;
+
+static std::string lastId(std::initializer_list<const char*> lines) {
+    AttParser p;
+    std::optional<asm_explain::Explanation> last;
+    for (const char* line : lines) {
+        last = p.explain(line);
+    }
+    return last.has_value() ? last->id : std::string("<null>");
+}
 
 int main() {
     AttParser parser;
@@ -100,25 +111,42 @@ int main() {
     CHECK(parser.detect(".globl main") == false);
     CHECK(parser.detect("intel syntax here") == false);
 
-    // T27 跨行识别：函数序言 / 尾声
-    {
-        AttParser p;
-        CHECK(p.explain("pushq %rbp").has_value());
-        auto pro = p.explain("movq %rsp, %rbp");
-        CHECK(pro.has_value());
-        CHECK_EQ(pro->id, std::string("x86.prologue"));
+    // T27 跨行识别：函数序言 / 尾声（多场景）
+    CHECK_EQ(lastId({"pushq %rbp", "movq %rsp, %rbp"}),
+             std::string("x86.prologue"));
+    CHECK_EQ(lastId({"pushl %ebp", "movl %esp, %ebp"}),
+             std::string("x86.prologue"));
+    CHECK_EQ(lastId({"pushq %rbp", ".cfi_def_cfa_offset 16",
+                     ".cfi_offset 6, -16", "movq %rsp, %rbp"}),
+             std::string("x86.prologue"));
+    CHECK_EQ(lastId({"leave", "ret"}), std::string("x86.epilogue"));
+    CHECK_EQ(lastId({"popq %rbp", "ret"}), std::string("x86.epilogue"));
+    CHECK_EQ(lastId({"popl %ebp", "ret"}), std::string("x86.epilogue"));
+    CHECK_EQ(lastId({"leave", ".cfi_def_cfa 7, 8", "ret"}),
+             std::string("x86.epilogue"));
 
-        CHECK(p.explain("leave").has_value());
-        auto epi = p.explain("ret");
-        CHECK(epi.has_value());
-        CHECK_EQ(epi->id, std::string("x86.epilogue"));
-    }
-    // 压入的不是 rbp 时，mov rsp,rbp 仍是普通 mov
+    // 负例：不是标准序言/尾声组合
+    CHECK_EQ(lastId({"pushq %r12", "movq %rsp, %rbp"}), std::string("x86.mov"));
+    CHECK_EQ(lastId({"pushq %rbp", "movq %rsp, %rax"}), std::string("x86.mov"));
+    CHECK_EQ(lastId({"pushq %rbp", "movq %rax, %rbp"}), std::string("x86.mov"));
+    CHECK_EQ(lastId({"pushq %rax", "ret"}), std::string("x86.ret"));
+    CHECK_EQ(lastId({"addq $1, %rax", "ret"}), std::string("x86.ret"));
+
+    // 连续两个函数都能识别序言
+    CHECK_EQ(lastId({"pushq %rbp", "movq %rsp, %rbp", "ret",
+                     "pushq %rbp", "movq %rsp, %rbp"}),
+             std::string("x86.prologue"));
+
+    // 序言参数：dst=rbp, src=rsp
     {
         AttParser p;
-        p.explain("pushq %r12");
+        p.explain("pushq %rbp");
         auto e = p.explain("movq %rsp, %rbp");
-        CHECK_EQ(e->id, std::string("x86.mov"));
+        CHECK_EQ(e->args.size(), 2u);
+        CHECK_EQ(e->args[0].first, std::string("dst"));
+        CHECK_EQ(e->args[0].second.value, std::string("rbp"));
+        CHECK_EQ(e->args[1].first, std::string("src"));
+        CHECK_EQ(e->args[1].second.value, std::string("rsp"));
     }
 
     return 0;

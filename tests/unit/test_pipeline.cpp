@@ -85,5 +85,20 @@ int main() {
         CHECK(l2.find("asm-explain:") != std::string::npos);
     }
 
+    // T27 序言/尾声在管道中的整体效果
+    {
+        const std::string fn =
+            "f:\n"
+            "\tpushq %rbp\n"
+            "\tmovq %rsp, %rbp\n"
+            "\tleave\n"
+            "\tret\n";
+        PipelineStats fstats;
+        const auto fout =
+            asm_explain::annotateText(fn, *dialect, *language, 40, false, fstats);
+        CHECK(fout.find("函数序言") != std::string::npos);
+        CHECK(fout.find("函数尾声") != std::string::npos);
+    }
+
     return 0;
 }
