@@ -65,6 +65,13 @@
 - 测试: WSL Ubuntu-22.04 构建零警告；ctest 40/40 通过。
 
 - 作者: dadadaguai
+- 分支: feature/t27-more-tests
+- 变更: 补充 T27 序言/尾声测试场景
+  - test_att_parser 增加 32 位 / 夹 .cfi / 负例 / 连续函数 / 参数等用例；
+    test_language 增加序言渲染；test_pipeline 增加管道整体效果。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 40/40 通过。
+
+- 作者: dadadaguai
 - 分支: feature/t27-prologue
 - 变更: T27 函数序言/尾声跨行识别
   - AttParser 增加状态，识别 push rbp + mov rsp,rbp 的序言、
