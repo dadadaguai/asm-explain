@@ -57,6 +57,10 @@ x86.nop = no operation (NOP)
 x86.endbr64 = indirect branch tracking marker (ENDBR64, CET)
 x86.endbr32 = indirect branch tracking marker (ENDBR32, CET)
 
+# cross-line patterns (function prologue / epilogue)
+x86.prologue = function prologue: set up stack frame ({src} → {dst})
+x86.epilogue = function epilogue: restore stack frame and return
+
 # Stack
 x86.push = push {src} onto the stack (PUSH)
 x86.pop = pop from the stack into {dst} (POP)

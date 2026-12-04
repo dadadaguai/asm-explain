@@ -100,5 +100,26 @@ int main() {
     CHECK(parser.detect(".globl main") == false);
     CHECK(parser.detect("intel syntax here") == false);
 
+    // T27 跨行识别：函数序言 / 尾声
+    {
+        AttParser p;
+        CHECK(p.explain("pushq %rbp").has_value());
+        auto pro = p.explain("movq %rsp, %rbp");
+        CHECK(pro.has_value());
+        CHECK_EQ(pro->id, std::string("x86.prologue"));
+
+        CHECK(p.explain("leave").has_value());
+        auto epi = p.explain("ret");
+        CHECK(epi.has_value());
+        CHECK_EQ(epi->id, std::string("x86.epilogue"));
+    }
+    // 压入的不是 rbp 时，mov rsp,rbp 仍是普通 mov
+    {
+        AttParser p;
+        p.explain("pushq %r12");
+        auto e = p.explain("movq %rsp, %rbp");
+        CHECK_EQ(e->id, std::string("x86.mov"));
+    }
+
     return 0;
 }

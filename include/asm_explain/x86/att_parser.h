@@ -3,6 +3,9 @@
 #include "asm_explain/dialect.h"
 #include "asm_explain/line_scanner.h"
 
+#include <string>
+#include <vector>
+
 namespace asm_explain {
 class Registry;
 }
@@ -19,6 +22,8 @@ public:
 private:
     LineScanner scanner_{"#"};
     bool intelMode_ = false;
+    std::string prevMnemonic_;
+    std::vector<std::string> prevOperands_;
 };
 
 void registerAttDialect(Registry& registry);

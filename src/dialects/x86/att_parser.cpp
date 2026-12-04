@@ -158,6 +158,50 @@ std::optional<Explanation> AttParser::explain(std::string_view line) {
     if (operands.size() == 1 && trim(operands[0]).empty()) {
         operands.clear();
     }
+
+    // 跨行识别：函数序言 / 尾声（依据上一行的状态）。
+    bool prologue = false;
+    bool epilogue = false;
+    {
+        const bool frameMov =
+            (mnemonic == "movq" || mnemonic == "movl") && operands.size() == 2 &&
+            ((trim(operands[0]) == "%rsp" && trim(operands[1]) == "%rbp") ||
+             (trim(operands[0]) == "%esp" && trim(operands[1]) == "%ebp"));
+        const bool prevPushRbp =
+            prevMnemonic_.size() >= 4 &&
+            prevMnemonic_.compare(0, 4, "push") == 0 &&
+            prevOperands_.size() == 1 &&
+            (prevOperands_[0] == "%rbp" || prevOperands_[0] == "%ebp");
+        const bool prevPopRbp =
+            prevMnemonic_.size() >= 3 &&
+            prevMnemonic_.compare(0, 3, "pop") == 0 &&
+            prevOperands_.size() == 1 &&
+            (prevOperands_[0] == "%rbp" || prevOperands_[0] == "%ebp");
+        prologue = frameMov && prevPushRbp;
+        epilogue = (mnemonic == "ret" || mnemonic == "retq") &&
+                   (prevMnemonic_ == "leave" || prevPopRbp);
+    }
+
+    // 更新状态为当前行。
+    prevMnemonic_ = std::string(mnemonic);
+    prevOperands_.clear();
+    for (const auto op : operands) {
+        prevOperands_.push_back(std::string(trim(op)));
+    }
+
+    if (prologue) {
+        Explanation e;
+        e.id = "x86.prologue";
+        e.args = {{"dst", *parseAttOperand(trim(operands[1]))},
+                  {"src", *parseAttOperand(trim(operands[0]))}};
+        return e;
+    }
+    if (epilogue) {
+        Explanation e;
+        e.id = "x86.epilogue";
+        return e;
+    }
+
     std::string semanticId(spec->semanticId);
     if (semanticId == "x86.imul" && operands.size() == 3) {
         // AT&T 三操作数 imul：imm, src, dst

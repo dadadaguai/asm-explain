@@ -57,6 +57,10 @@ x86.nop = 空操作（NOP）
 x86.endbr64 = 间接分支追踪标记（ENDBR64，CET）
 x86.endbr32 = 间接分支追踪标记（ENDBR32，CET）
 
+# 跨行模式（函数序言 / 尾声）
+x86.prologue = 函数序言：建立栈帧（{src} → {dst}）
+x86.epilogue = 函数尾声：恢复栈帧并返回
+
 # 栈
 x86.push = 将{src} 压入栈顶（PUSH）
 x86.pop = 从栈顶弹出到{dst}（POP）
