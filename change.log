@@ -56,6 +56,15 @@
 - 测试: WSL Ubuntu-22.04 构建零警告；ctest 39/39 通过。
 
 - 作者: dadadaguai
+- 分支: feature/t28-line-range
+- 变更: 行范围控制与 CLI 校验增强
+  - 新增 --begin / --offset：只注释指定行区间；负 begin 按 1、负 offset 向前、
+    超出末尾截断到末尾。
+  - CLI 参数校验：--begin/--offset 非整数报错；新增 -help / -version 别名。
+  - 新增 test_line_range 单元测试与 pipeline 范围过滤测试。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 40/40 通过。
+
+- 作者: dadadaguai
 - 分支: feature/t25-no-directives
 - 变更: T25 --no-directives 开关
   - 新增 CLI 选项 --no-directives；开启时跳过伪指令注释、原样输出，

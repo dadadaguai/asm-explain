@@ -101,6 +101,7 @@
 | 编号 | 任务 | 状态 | 相关 commit |
 | --- | --- | --- | --- |
 | T21 | PTX 方言（NVIDIA GPU 汇编） | 已开发·已测试 | dc6bcfc（feat） |
+| T28 | 行范围控制（--begin/--offset）与 CLI 校验 | 已开发·已测试 | feature/t28-line-range |
 
 ## 6. 待开发（低优先级）
 
