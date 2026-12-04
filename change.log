@@ -56,6 +56,15 @@
 - 测试: WSL Ubuntu-22.04 构建零警告；ctest 39/39 通过。
 
 - 作者: dadadaguai
+- 分支: feature/t25-no-directives
+- 变更: T25 --no-directives 开关
+  - 新增 CLI 选项 --no-directives；开启时跳过伪指令注释、原样输出，
+    默认仍给伪指令加注释。
+  - annotateText 增加 noDirectives 参数，按语义 ID 约定识别伪指令/结构行。
+  - 更新 test_cli、test_pipeline 与 README 选项表。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 39/39 通过。
+
+- 作者: dadadaguai
 - 分支: dev
 - 变更: 记录待开发项与决策
   - 确认默认注释语言固定为 chinese。
