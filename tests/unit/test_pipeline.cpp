@@ -59,5 +59,31 @@ int main() {
         CHECK(dout.find("asm-explain:") != std::string::npos);
     }
 
+    // 行范围过滤：只注释指定区间
+    {
+        const std::string linput =
+            "movl %eax, %ebx\n"
+            "addl %eax, %eax\n"
+            "subl %ecx, %edx\n"
+            "movl %edx, %eax\n";
+        asm_explain::LineRange range;
+        range.enabled = true;
+        range.start = 2;
+        range.end = 3;
+        PipelineStats lstats;
+        const auto lout =
+            asm_explain::annotateText(linput, *dialect, *language, 40, false,
+                                      lstats, range);
+        CHECK_EQ(lstats.explained, 2u);
+
+        std::istringstream ls(lout);
+        std::string l1;
+        std::string l2;
+        std::getline(ls, l1);
+        std::getline(ls, l2);
+        CHECK(l1.find("asm-explain:") == std::string::npos);
+        CHECK(l2.find("asm-explain:") != std::string::npos);
+    }
+
     return 0;
 }

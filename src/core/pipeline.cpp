@@ -33,7 +33,8 @@ std::string annotateText(std::string_view input,
                          ILanguage& language,
                          std::size_t column,
                          bool noDirectives,
-                         PipelineStats& stats) {
+                         PipelineStats& stats,
+                         const LineRange& range) {
     Annotator annotator(column);
     const std::string prefix(dialect.commentPrefix());
     LineScanner scanner(prefix);
@@ -54,7 +55,10 @@ std::string annotateText(std::string_view input,
 
         ++stats.totalLines;
         std::string processed;
-        if (auto explanation = dialect.explain(body)) {
+        if (range.enabled &&
+            (stats.totalLines < range.start || stats.totalLines > range.end)) {
+            processed = std::string(body); // 范围外原样输出
+        } else if (auto explanation = dialect.explain(body)) {
             if (noDirectives && isDirectiveId(explanation->id)) {
                 processed = std::string(body); // 伪指令原样输出
             } else {

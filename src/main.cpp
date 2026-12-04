@@ -3,6 +3,7 @@
 #include "asm_explain/debug_language.h"
 #include "asm_explain/english_language.h"
 #include "asm_explain/llvmir/parser.h"
+#include "asm_explain/line_range.h"
 #include "asm_explain/pipeline.h"
 #include "asm_explain/ptx/parser.h"
 #include "asm_explain/registry.h"
@@ -28,11 +29,13 @@ void printHelp() {
         "  -l, --lang <语言>   注释语言：chinese（默认）、english、debug\n"
         "  --column <N>        注释起始列（默认 40）\n"
         "  --no-directives     不注释伪指令（如 .text/.globl/.cfi_*）\n"
+        "  --begin <N>         只注释从第 N 行开始（1-based，负值按 1）\n"
+        "  --offset <M>        结束行 = 起始行 + M；负值向前偏移\n"
         "  --list-types        列出已注册的方言\n"
         "  --list-langs        列出已注册的语言\n"
         "  -v                  向 stderr 输出统计\n"
-        "  -h, --help          显示帮助\n"
-        "  --version           显示版本\n"
+        "  -h, -help, --help   显示帮助\n"
+        "  -version, --version 显示版本\n"
         "\n"
         "源文件或目标文件写 - 表示标准输入/标准输出。\n");
 }
@@ -140,9 +143,12 @@ int main(int argc, char** argv) {
     }
 
     asm_explain::PipelineStats stats;
+    const asm_explain::LineRange range =
+        asm_explain::computeLineRange(asm_explain::countLines(input),
+                                      opt.begin, opt.offset);
     const std::string output =
         asm_explain::annotateText(input, *dialect, *language, opt.column,
-                                  opt.noDirectives, stats);
+                                  opt.noDirectives, stats, range);
 
     if (!writeAll(opt.target, output)) {
         std::fprintf(stderr, "错误: 无法写入目标文件: %s\n", opt.target.c_str());
