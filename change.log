@@ -47,6 +47,57 @@
 - 测试: 不涉及代码。
 
 - 作者: dadadaguai
+- 分支: feature/t24-idempotent
+- 变更: T24 幂等
+  - 追加解释注释时统一加标记 asm-explain:；Annotator 在追加前剥掉上一轮的旧解释，
+    重复运行会替换而非叠加。
+  - 更新 test_annotator（期望值含标记 + 幂等用例）。
+  - 重新生成 golden 文件（含标记）。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 39/39 通过。
+
+- 作者: dadadaguai
+- 分支: feature/t28-line-range
+- 变更: 行范围控制与 CLI 校验增强
+  - 新增 --begin / --offset：只注释指定行区间；负 begin 按 1、负 offset 向前、
+    超出末尾截断到末尾。
+  - CLI 参数校验：--begin/--offset 非整数报错；新增 -help / -version 别名。
+  - 新增 test_line_range 单元测试与 pipeline 范围过滤测试。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 40/40 通过。
+
+- 作者: dadadaguai
+- 分支: feature/t27-more-tests
+- 变更: 补充 T27 序言/尾声测试场景
+  - test_att_parser 增加 32 位 / 夹 .cfi / 负例 / 连续函数 / 参数等用例；
+    test_language 增加序言渲染；test_pipeline 增加管道整体效果。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 40/40 通过。
+
+- 作者: dadadaguai
+- 分支: feature/t27-prologue
+- 变更: T27 函数序言/尾声跨行识别
+  - AttParser 增加状态，识别 push rbp + mov rsp,rbp 的序言、
+    leave/pop rbp + ret 的尾声，给第二行一个整体解释。
+  - 新增语义 ID x86.prologue / x86.epilogue（中英文）。
+  - 更新 test_att_parser，重新生成 golden。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 40/40 通过。
+
+- 作者: dadadaguai
+- 分支: feature/t25-no-directives
+- 变更: T25 --no-directives 开关
+  - 新增 CLI 选项 --no-directives；开启时跳过伪指令注释、原样输出，
+    默认仍给伪指令加注释。
+  - annotateText 增加 noDirectives 参数，按语义 ID 约定识别伪指令/结构行。
+  - 更新 test_cli、test_pipeline 与 README 选项表。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 39/39 通过。
+
+- 作者: dadadaguai
+- 分支: dev
+- 变更: 记录待开发项与决策
+  - 确认默认注释语言固定为 chinese。
+  - 新增待办 T24（幂等）、T25（--no-directives）、T26（--lang-dir）、
+    T27（函数序言/尾声跨行识别）。
+- 测试: 不涉及代码。
+
+- 作者: dadadaguai
 - 分支: feature/p1-annotator
 - 变更: P1 任务 3 —— Annotator 空壳
   - 新增 include/asm_explain/annotator.h 与 src/core/annotator.cpp：暂为原样输出骨架。
@@ -178,6 +229,25 @@
   - 新增 cli_stdout_dash 回归测试（- 作为标准输出）。
 - 测试: WSL Ubuntu-22.04 构建零警告；ctest 33/33 通过（含 bulk 103 个 fixture）。
 - 相关 commit: cd7ecc4（feat）、93be135（test）。
+
+- 作者: dadadaguai
+- 分支: feature/p3-llvmir
+- 变更: P3 LLVM IR 方言（T15/T16）
+  - 新增 LlvmIrParser（--type llvm-ir，注释前缀 ;）：约 45 条指令
+    （alloca/load/store/整数与浮点运算/icmp/fcmp/select/类型转换/GEP/phi/
+    br/ret/call/invoke/resume/landingpad/switch/unreachable 等）。
+  - 处理 define/declare/global/constant/命名类型/COMDAT/元数据等顶层结构。
+  - 新增中文与英文语言包 data/lang/*/llvmir.msg。
+  - 修复: firstTokenStartingWith 遇 [/( 死循环；补齐 extractvalue/insertvalue/ptrtoint 等。
+  - 新增 test_llvmir、test_bulk_llvm（103 个真实 clang -emit-llvm fixtures：
+    0 未收录 + 去掉注释后与原文件一致）、llvm-as 位码一致性测试。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 39/39 通过。
+
+- 作者: dadadaguai
+- 分支: dev
+- 变更: 记录待开发项
+  - 新增低优先级待办 T22（编译器包装器）与 T23（LLVM 新 PM Pass 插件），暂不实现。
+- 测试: 不涉及代码。
 
 - 作者: dadadaguai
 - 分支: dev

@@ -13,6 +13,9 @@ struct CliOptions {
     bool listTypes = false;
     bool listLangs = false;
     bool verbose = false;
+    bool noDirectives = false;
+    std::optional<int> begin;
+    std::optional<int> offset;
     std::string source;
     std::string target;
 };

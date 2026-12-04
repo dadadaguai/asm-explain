@@ -56,6 +56,18 @@ add_executable(test_bulk unit/test_bulk.cpp)
 target_include_directories(test_bulk PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(test_bulk PRIVATE asm_explain_core)
 
+add_executable(test_llvmir unit/test_llvmir.cpp)
+target_include_directories(test_llvmir PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(test_llvmir PRIVATE asm_explain_core)
+
+add_executable(test_bulk_llvm unit/test_bulk_llvm.cpp)
+target_include_directories(test_bulk_llvm PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(test_bulk_llvm PRIVATE asm_explain_core)
+
+add_executable(test_line_range unit/test_line_range.cpp)
+target_include_directories(test_line_range PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(test_line_range PRIVATE asm_explain_core)
+
 add_test(NAME check_self COMMAND test_check)
 add_test(NAME line_scanner COMMAND test_line_scanner)
 add_test(NAME annotator COMMAND test_annotator)
@@ -70,6 +82,27 @@ add_test(NAME intel COMMAND test_intel)
 add_test(NAME english COMMAND test_english)
 add_test(NAME auto_detect COMMAND test_auto)
 add_test(NAME bulk COMMAND test_bulk ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/bulk)
+add_test(NAME llvmir COMMAND test_llvmir)
+add_test(NAME bulk_llvm COMMAND test_bulk_llvm ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/bulk-llvm)
+add_test(NAME line_range COMMAND test_line_range)
+
+# llvm-as 位码一致性（注释不改变语义）
+add_test(NAME llvm_as_annotate
+         COMMAND $<TARGET_FILE:asm-explain> -t llvm-ir -l chinese
+                 ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/bulk-llvm/g_arith_int.ll
+                 ${CMAKE_CURRENT_BINARY_DIR}/g_arith_int.annotated.ll)
+add_test(NAME llvm_as_orig
+         COMMAND llvm-as ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/bulk-llvm/g_arith_int.ll
+                 -o ${CMAKE_CURRENT_BINARY_DIR}/g_arith_int.orig.bc)
+add_test(NAME llvm_as_annotated
+         COMMAND llvm-as ${CMAKE_CURRENT_BINARY_DIR}/g_arith_int.annotated.ll
+                 -o ${CMAKE_CURRENT_BINARY_DIR}/g_arith_int.annotated.bc)
+add_test(NAME llvm_as_cmp
+         COMMAND ${CMAKE_COMMAND} -E compare_files
+                 ${CMAKE_CURRENT_BINARY_DIR}/g_arith_int.orig.bc
+                 ${CMAKE_CURRENT_BINARY_DIR}/g_arith_int.annotated.bc)
+set_tests_properties(llvm_as_annotated PROPERTIES DEPENDS llvm_as_annotate)
+set_tests_properties(llvm_as_cmp PROPERTIES DEPENDS "llvm_as_orig;llvm_as_annotated")
 
 # CLI 集成测试（运行真实可执行文件）
 add_test(NAME cli_help COMMAND $<TARGET_FILE:asm-explain> --help)

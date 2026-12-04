@@ -2,6 +2,7 @@
 
 #include "asm_explain/dialect.h"
 #include "asm_explain/language.h"
+#include "asm_explain/line_range.h"
 
 #include <cstddef>
 #include <string>
@@ -20,6 +21,8 @@ std::string annotateText(std::string_view input,
                          IDialect& dialect,
                          ILanguage& language,
                          std::size_t column,
-                         PipelineStats& stats);
+                         bool noDirectives,
+                         PipelineStats& stats,
+                         const LineRange& range = {});
 
 }  // namespace asm_explain

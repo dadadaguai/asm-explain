@@ -39,11 +39,14 @@ asm-explain [选项] <源文件> <目标文件>
 | `-t, --type <方言>` | 输入形态：`att`、`ptx` | `att` |
 | `-l, --lang <语言>` | 注释语言：`chinese`、`debug` | `chinese` |
 | `--column <N>` | 注释起始列 | `40` |
+| `--no-directives` | 不注释伪指令（如 `.text`/`.globl`/`.cfi_*`） | 关 |
+| `--begin <N>` | 只注释从第 N 行开始（1-based，负值按 1） | 1 |
+| `--offset <M>` | 结束行 = 起始行 + M（负值向前） | 到末尾 |
 | `--list-types` | 列出已注册的方言 | — |
 | `--list-langs` | 列出已注册的语言 | — |
 | `-v` | 向 stderr 输出统计 | 关 |
-| `-h, --help` | 显示帮助 | — |
-| `--version` | 显示版本 | — |
+| `-h, -help, --help` | 显示帮助 | — |
+| `-version, --version` | 显示版本 | — |
 
 源文件或目标文件写 `-` 表示标准输入 / 标准输出。示例：
 

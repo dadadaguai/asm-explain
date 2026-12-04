@@ -47,12 +47,35 @@ int main() {
     }
 
     CHECK(run({"asm-explain", "--help"}).status == CliStatus::Help);
+    CHECK(run({"asm-explain", "-help"}).status == CliStatus::Help);
     CHECK(run({"asm-explain", "--version"}).status == CliStatus::Version);
+    CHECK(run({"asm-explain", "-version"}).status == CliStatus::Version);
 
     {
         auto r = run({"asm-explain", "--list-langs"});
         CHECK(r.status == CliStatus::Ok);
         CHECK(r.options->listLangs == true);
+    }
+    {
+        auto r = run({"asm-explain", "--no-directives", "a.s", "b.s"});
+        CHECK(r.status == CliStatus::Ok);
+        CHECK(r.options->noDirectives == true);
+    }
+    {
+        auto r = run({"asm-explain", "--begin", "30", "--offset", "20", "a.s", "b.s"});
+        CHECK(r.status == CliStatus::Ok);
+        CHECK(r.options->begin.has_value());
+        CHECK_EQ(*r.options->begin, 30);
+        CHECK_EQ(*r.options->offset, 20);
+    }
+    {
+        auto r = run({"asm-explain", "--begin", "abc", "a.s", "b.s"});
+        CHECK(r.status == CliStatus::Error);
+    }
+    {
+        auto r = run({"asm-explain", "--offset", "-5", "a.s", "b.s"});
+        CHECK(r.status == CliStatus::Ok);
+        CHECK_EQ(*r.options->offset, -5);
     }
 
     return 0;

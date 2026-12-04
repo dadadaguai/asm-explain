@@ -19,6 +19,20 @@ bool isNumber(std::string_view s) {
     return true;
 }
 
+bool parseInteger(std::string_view s, int& out) {
+    if (s.empty()) {
+        return false;
+    }
+    const std::string tmp(s);
+    char* end = nullptr;
+    const long value = std::strtol(tmp.c_str(), &end, 10);
+    if (end == tmp.c_str() || *end != '\0') {
+        return false;
+    }
+    out = static_cast<int>(value);
+    return true;
+}
+
 // 支持 "--opt value" 与 "--opt=value"。
 bool takeValue(int& i, int argc, char** argv, const std::string& arg,
                std::string& out) {
@@ -42,14 +56,36 @@ CliResult parseCli(int argc, char** argv) {
 
     for (int i = 1; i < argc; ++i) {
         const std::string arg = argv[i];
-        if (arg == "-h" || arg == "--help") {
+        if (arg == "-h" || arg == "--help" || arg == "-help") {
             return {CliStatus::Help, std::nullopt, {}};
         }
-        if (arg == "--version") {
+        if (arg == "--version" || arg == "-version") {
             return {CliStatus::Version, std::nullopt, {}};
         }
         if (arg == "-v") {
             opt.verbose = true;
+        } else if (arg == "--no-directives") {
+            opt.noDirectives = true;
+        } else if (arg == "--begin") {
+            std::string value;
+            if (!takeValue(i, argc, argv, arg, value)) {
+                return {CliStatus::Error, std::nullopt, "缺少 --begin 的值"};
+            }
+            int v = 0;
+            if (!parseInteger(value, v)) {
+                return {CliStatus::Error, std::nullopt, "--begin 需要整数"};
+            }
+            opt.begin = v;
+        } else if (arg == "--offset") {
+            std::string value;
+            if (!takeValue(i, argc, argv, arg, value)) {
+                return {CliStatus::Error, std::nullopt, "缺少 --offset 的值"};
+            }
+            int v = 0;
+            if (!parseInteger(value, v)) {
+                return {CliStatus::Error, std::nullopt, "--offset 需要整数"};
+            }
+            opt.offset = v;
         } else if (arg == "--list-types") {
             opt.listTypes = true;
         } else if (arg == "--list-langs") {

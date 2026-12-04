@@ -41,7 +41,7 @@ int main(int argc, char** argv) {
         const std::string input = readFile(entry.path().string());
         asm_explain::PipelineStats stats;
         const std::string out =
-            asm_explain::annotateText(input, *dialect, *language, 40, stats);
+            asm_explain::annotateText(input, *dialect, *language, 40, false, stats);
 
         // 未收录指令必须为 0
         CHECK_EQ(stats.unknown, 0u);

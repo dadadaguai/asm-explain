@@ -300,6 +300,8 @@ std::vector<std::string_view> allX86SemanticIds() {
     add("x86.directive.intel_syntax");
     add("x86.directive.att_syntax");
     add("x86.imul3");
+    add("x86.prologue");
+    add("x86.epilogue");
     return ids;
 }
 
