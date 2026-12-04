@@ -27,6 +27,7 @@ void printHelp() {
         "  -t, --type <方言>   输入形态：att（默认）、intel、ptx、llvm-ir、auto\n"
         "  -l, --lang <语言>   注释语言：chinese（默认）、english、debug\n"
         "  --column <N>        注释起始列（默认 40）\n"
+        "  --no-directives     不注释伪指令（如 .text/.globl/.cfi_*）\n"
         "  --list-types        列出已注册的方言\n"
         "  --list-langs        列出已注册的语言\n"
         "  -v                  向 stderr 输出统计\n"
@@ -140,7 +141,8 @@ int main(int argc, char** argv) {
 
     asm_explain::PipelineStats stats;
     const std::string output =
-        asm_explain::annotateText(input, *dialect, *language, opt.column, stats);
+        asm_explain::annotateText(input, *dialect, *language, opt.column,
+                                  opt.noDirectives, stats);
 
     if (!writeAll(opt.target, output)) {
         std::fprintf(stderr, "错误: 无法写入目标文件: %s\n", opt.target.c_str());

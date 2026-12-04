@@ -54,6 +54,11 @@ int main() {
         CHECK(r.status == CliStatus::Ok);
         CHECK(r.options->listLangs == true);
     }
+    {
+        auto r = run({"asm-explain", "--no-directives", "a.s", "b.s"});
+        CHECK(r.status == CliStatus::Ok);
+        CHECK(r.options->noDirectives == true);
+    }
 
     return 0;
 }

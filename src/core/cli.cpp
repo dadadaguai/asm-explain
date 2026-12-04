@@ -50,6 +50,8 @@ CliResult parseCli(int argc, char** argv) {
         }
         if (arg == "-v") {
             opt.verbose = true;
+        } else if (arg == "--no-directives") {
+            opt.noDirectives = true;
         } else if (arg == "--list-types") {
             opt.listTypes = true;
         } else if (arg == "--list-langs") {

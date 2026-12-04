@@ -16,12 +16,23 @@ std::string_view trim(std::string_view s) {
     return s;
 }
 
+// 约定：伪指令/结构行的语义 ID 含 ".directive"；
+// LLVM 的顶层声明与子句另列。
+bool isDirectiveId(std::string_view id) {
+    if (id.find(".directive") != std::string_view::npos) {
+        return true;
+    }
+    return id == "llvm.define" || id == "llvm.declare" || id == "llvm.global" ||
+           id == "llvm.constant" || id == "llvm.clause";
+}
+
 }  // namespace
 
 std::string annotateText(std::string_view input,
                          IDialect& dialect,
                          ILanguage& language,
                          std::size_t column,
+                         bool noDirectives,
                          PipelineStats& stats) {
     Annotator annotator(column);
     const std::string prefix(dialect.commentPrefix());
@@ -44,8 +55,12 @@ std::string annotateText(std::string_view input,
         ++stats.totalLines;
         std::string processed;
         if (auto explanation = dialect.explain(body)) {
-            processed = annotator.annotate(body, prefix, language.render(*explanation));
-            ++stats.explained;
+            if (noDirectives && isDirectiveId(explanation->id)) {
+                processed = std::string(body); // 伪指令原样输出
+            } else {
+                processed = annotator.annotate(body, prefix, language.render(*explanation));
+                ++stats.explained;
+            }
         } else {
             const auto scanned = scanner.scan(body);
             const std::string_view code = trim(scanned.code);

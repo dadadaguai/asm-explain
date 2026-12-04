@@ -39,6 +39,7 @@ asm-explain [选项] <源文件> <目标文件>
 | `-t, --type <方言>` | 输入形态：`att`、`ptx` | `att` |
 | `-l, --lang <语言>` | 注释语言：`chinese`、`debug` | `chinese` |
 | `--column <N>` | 注释起始列 | `40` |
+| `--no-directives` | 不注释伪指令（如 `.text`/`.globl`/`.cfi_*`） | 关 |
 | `--list-types` | 列出已注册的方言 | — |
 | `--list-langs` | 列出已注册的语言 | — |
 | `-v` | 向 stderr 输出统计 | 关 |

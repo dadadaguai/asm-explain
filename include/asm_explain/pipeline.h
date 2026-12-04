@@ -20,6 +20,7 @@ std::string annotateText(std::string_view input,
                          IDialect& dialect,
                          ILanguage& language,
                          std::size_t column,
+                         bool noDirectives,
                          PipelineStats& stats);
 
 }  // namespace asm_explain
