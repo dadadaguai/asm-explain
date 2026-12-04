@@ -47,6 +47,14 @@
 - 测试: 不涉及代码。
 
 - 作者: dadadaguai
+- 分支: dev
+- 变更: 记录待开发项与决策
+  - 确认默认注释语言固定为 chinese。
+  - 新增待办 T24（幂等）、T25（--no-directives）、T26（--lang-dir）、
+    T27（函数序言/尾声跨行识别）。
+- 测试: 不涉及代码。
+
+- 作者: dadadaguai
 - 分支: feature/p1-annotator
 - 变更: P1 任务 3 —— Annotator 空壳
   - 新增 include/asm_explain/annotator.h 与 src/core/annotator.cpp：暂为原样输出骨架。
