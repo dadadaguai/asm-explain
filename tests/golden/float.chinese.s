@@ -9,7 +9,7 @@ _Z5scaled:
 	pushq	%rbp                    # asm-explain: 将寄存器 rbp（64 位） 压入栈顶（PUSH）
 	.cfi_def_cfa_offset 16          # asm-explain: 调用帧/调试信息指令（CFI），不影响程序逻辑
 	.cfi_offset 6, -16              # asm-explain: 调用帧/调试信息指令（CFI），不影响程序逻辑
-	movq	%rsp, %rbp              # asm-explain: 把寄存器 rsp（64 位） 复制到寄存器 rbp（64 位）（MOV）
+	movq	%rsp, %rbp              # asm-explain: 函数序言：建立栈帧（寄存器 rsp（64 位） → 寄存器 rbp（64 位））
 	.cfi_def_cfa_register 6         # asm-explain: 调用帧/调试信息指令（CFI），不影响程序逻辑
 	movsd	%xmm0, -8(%rbp)         # asm-explain: 内存 [rbp - 8] = 寄存器 xmm0（128 位）（MOVSD 双精度浮点传送）
 	movsd	-8(%rbp), %xmm1         # asm-explain: 寄存器 xmm1（128 位） = 内存 [rbp - 8]（MOVSD 双精度浮点传送）
@@ -21,7 +21,7 @@ _Z5scaled:
 	movq	%rax, %xmm0             # asm-explain: 把寄存器 rax（64 位） 复制到寄存器 xmm0（128 位）（MOV）
 	popq	%rbp                    # asm-explain: 从栈顶弹出到寄存器 rbp（64 位）（POP）
 	.cfi_def_cfa 7, 8               # asm-explain: 调用帧/调试信息指令（CFI），不影响程序逻辑
-	ret                             # asm-explain: 从函数返回（RET）
+	ret                             # asm-explain: 函数尾声：恢复栈帧并返回
 	.cfi_endproc                    # asm-explain: 调用帧/调试信息指令（CFI），不影响程序逻辑
 .LFE0:
 	.size	_Z5scaled, .-_Z5scaled  # asm-explain: 声明符号大小（.size）
@@ -34,7 +34,7 @@ main:
 	pushq	%rbp                    # asm-explain: 将寄存器 rbp（64 位） 压入栈顶（PUSH）
 	.cfi_def_cfa_offset 16          # asm-explain: 调用帧/调试信息指令（CFI），不影响程序逻辑
 	.cfi_offset 6, -16              # asm-explain: 调用帧/调试信息指令（CFI），不影响程序逻辑
-	movq	%rsp, %rbp              # asm-explain: 把寄存器 rsp（64 位） 复制到寄存器 rbp（64 位）（MOV）
+	movq	%rsp, %rbp              # asm-explain: 函数序言：建立栈帧（寄存器 rsp（64 位） → 寄存器 rbp（64 位））
 	.cfi_def_cfa_register 6         # asm-explain: 调用帧/调试信息指令（CFI），不影响程序逻辑
 	subq	$16, %rsp               # asm-explain: 寄存器 rsp（64 位） = 寄存器 rsp（64 位） - 立即数 16（减法）
 	movsd	.LC2(%rip), %xmm0       # asm-explain: 寄存器 xmm0（128 位） = 内存 [rip + .LC2]（MOVSD 双精度浮点传送）
@@ -45,7 +45,7 @@ main:
 	cvttsd2sil	%xmm0, %eax     # asm-explain: 寄存器 eax（32 位） = 双精度截断转整数(寄存器 xmm0（128 位）)（CVTTSD2SI）
 	leave                           # asm-explain: 恢复栈帧（LEAVE：RSP 指向 RBP，再弹出 RBP）
 	.cfi_def_cfa 7, 8               # asm-explain: 调用帧/调试信息指令（CFI），不影响程序逻辑
-	ret                             # asm-explain: 从函数返回（RET）
+	ret                             # asm-explain: 函数尾声：恢复栈帧并返回
 	.cfi_endproc                    # asm-explain: 调用帧/调试信息指令（CFI），不影响程序逻辑
 .LFE1:
 	.size	main, .-main            # asm-explain: 声明符号大小（.size）

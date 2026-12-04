@@ -9,7 +9,7 @@ _Z3addii:
 	pushq	%rbp                    # asm-explain: x86.push src=rbp
 	.cfi_def_cfa_offset 16          # asm-explain: x86.directive.cfi
 	.cfi_offset 6, -16              # asm-explain: x86.directive.cfi
-	movq	%rsp, %rbp              # asm-explain: x86.mov dst=rbp src=rsp
+	movq	%rsp, %rbp              # asm-explain: x86.prologue dst=rbp src=rsp
 	.cfi_def_cfa_register 6         # asm-explain: x86.directive.cfi
 	movl	%edi, -4(%rbp)          # asm-explain: x86.mov dst=-4(%rbp) src=edi
 	movl	%esi, -8(%rbp)          # asm-explain: x86.mov dst=-8(%rbp) src=esi
@@ -18,7 +18,7 @@ _Z3addii:
 	addl	%edx, %eax              # asm-explain: x86.add dst=eax src=edx
 	popq	%rbp                    # asm-explain: x86.pop dst=rbp
 	.cfi_def_cfa 7, 8               # asm-explain: x86.directive.cfi
-	ret                             # asm-explain: x86.ret
+	ret                             # asm-explain: x86.epilogue
 	.cfi_endproc                    # asm-explain: x86.directive.cfi
 .LFE0:
 	.size	_Z3addii, .-_Z3addii    # asm-explain: x86.directive.size
@@ -31,7 +31,7 @@ main:
 	pushq	%rbp                    # asm-explain: x86.push src=rbp
 	.cfi_def_cfa_offset 16          # asm-explain: x86.directive.cfi
 	.cfi_offset 6, -16              # asm-explain: x86.directive.cfi
-	movq	%rsp, %rbp              # asm-explain: x86.mov dst=rbp src=rsp
+	movq	%rsp, %rbp              # asm-explain: x86.prologue dst=rbp src=rsp
 	.cfi_def_cfa_register 6         # asm-explain: x86.directive.cfi
 	subq	$16, %rsp               # asm-explain: x86.sub dst=rsp src=16
 	movl	$3, -8(%rbp)            # asm-explain: x86.mov dst=-8(%rbp) src=3
@@ -46,7 +46,7 @@ main:
 	nop                             # asm-explain: x86.nop
 	leave                           # asm-explain: x86.leave
 	.cfi_def_cfa 7, 8               # asm-explain: x86.directive.cfi
-	ret                             # asm-explain: x86.ret
+	ret                             # asm-explain: x86.epilogue
 	.cfi_endproc                    # asm-explain: x86.directive.cfi
 .LFE1:
 	.size	main, .-main            # asm-explain: x86.directive.size

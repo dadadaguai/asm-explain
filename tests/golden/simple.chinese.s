@@ -9,7 +9,7 @@ _Z3addii:
 	pushq	%rbp                    # asm-explain: 将寄存器 rbp（64 位） 压入栈顶（PUSH）
 	.cfi_def_cfa_offset 16          # asm-explain: 调用帧/调试信息指令（CFI），不影响程序逻辑
 	.cfi_offset 6, -16              # asm-explain: 调用帧/调试信息指令（CFI），不影响程序逻辑
-	movq	%rsp, %rbp              # asm-explain: 把寄存器 rsp（64 位） 复制到寄存器 rbp（64 位）（MOV）
+	movq	%rsp, %rbp              # asm-explain: 函数序言：建立栈帧（寄存器 rsp（64 位） → 寄存器 rbp（64 位））
 	.cfi_def_cfa_register 6         # asm-explain: 调用帧/调试信息指令（CFI），不影响程序逻辑
 	movl	%edi, -4(%rbp)          # asm-explain: 把寄存器 edi（32 位） 复制到内存 [rbp - 4]（MOV）
 	movl	%esi, -8(%rbp)          # asm-explain: 把寄存器 esi（32 位） 复制到内存 [rbp - 8]（MOV）
@@ -18,7 +18,7 @@ _Z3addii:
 	addl	%edx, %eax              # asm-explain: 寄存器 eax（32 位） = 寄存器 eax（32 位） + 寄存器 edx（32 位）（加法）
 	popq	%rbp                    # asm-explain: 从栈顶弹出到寄存器 rbp（64 位）（POP）
 	.cfi_def_cfa 7, 8               # asm-explain: 调用帧/调试信息指令（CFI），不影响程序逻辑
-	ret                             # asm-explain: 从函数返回（RET）
+	ret                             # asm-explain: 函数尾声：恢复栈帧并返回
 	.cfi_endproc                    # asm-explain: 调用帧/调试信息指令（CFI），不影响程序逻辑
 .LFE0:
 	.size	_Z3addii, .-_Z3addii    # asm-explain: 声明符号大小（.size）
@@ -31,7 +31,7 @@ main:
 	pushq	%rbp                    # asm-explain: 将寄存器 rbp（64 位） 压入栈顶（PUSH）
 	.cfi_def_cfa_offset 16          # asm-explain: 调用帧/调试信息指令（CFI），不影响程序逻辑
 	.cfi_offset 6, -16              # asm-explain: 调用帧/调试信息指令（CFI），不影响程序逻辑
-	movq	%rsp, %rbp              # asm-explain: 把寄存器 rsp（64 位） 复制到寄存器 rbp（64 位）（MOV）
+	movq	%rsp, %rbp              # asm-explain: 函数序言：建立栈帧（寄存器 rsp（64 位） → 寄存器 rbp（64 位））
 	.cfi_def_cfa_register 6         # asm-explain: 调用帧/调试信息指令（CFI），不影响程序逻辑
 	subq	$16, %rsp               # asm-explain: 寄存器 rsp（64 位） = 寄存器 rsp（64 位） - 立即数 16（减法）
 	movl	$3, -8(%rbp)            # asm-explain: 把立即数 3 复制到内存 [rbp - 8]（MOV）
@@ -46,7 +46,7 @@ main:
 	nop                             # asm-explain: 空操作（NOP）
 	leave                           # asm-explain: 恢复栈帧（LEAVE：RSP 指向 RBP，再弹出 RBP）
 	.cfi_def_cfa 7, 8               # asm-explain: 调用帧/调试信息指令（CFI），不影响程序逻辑
-	ret                             # asm-explain: 从函数返回（RET）
+	ret                             # asm-explain: 函数尾声：恢复栈帧并返回
 	.cfi_endproc                    # asm-explain: 调用帧/调试信息指令（CFI），不影响程序逻辑
 .LFE1:
 	.size	main, .-main            # asm-explain: 声明符号大小（.size）
