@@ -65,6 +65,15 @@
 - 测试: WSL Ubuntu-22.04 构建零警告；ctest 40/40 通过。
 
 - 作者: dadadaguai
+- 分支: feature/t27-prologue
+- 变更: T27 函数序言/尾声跨行识别
+  - AttParser 增加状态，识别 push rbp + mov rsp,rbp 的序言、
+    leave/pop rbp + ret 的尾声，给第二行一个整体解释。
+  - 新增语义 ID x86.prologue / x86.epilogue（中英文）。
+  - 更新 test_att_parser，重新生成 golden。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 40/40 通过。
+
+- 作者: dadadaguai
 - 分支: feature/t25-no-directives
 - 变更: T25 --no-directives 开关
   - 新增 CLI 选项 --no-directives；开启时跳过伪指令注释、原样输出，
