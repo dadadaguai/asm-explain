@@ -3,6 +3,24 @@
 记录约定：按功能或变更记录，每条包含日期、作者、分支、变更摘要、涉及文件、测试结果。
 日期格式：YYYY-MM-DD，时区 Asia/Shanghai。
 
+## 2026-12-07
+
+- 作者: dadadaguai
+- 分支: feature/hip-shapes
+- 变更: HIP 指令扩充（更多 MFMA/WMMA 形状、buffer LDS/format 变体、flat 原子）+ LLVM IR 补充
+  - MFMA 新增 32x32x1/2f32、16x16x1f32、16x16x4/32x32x4f16、bf16 全系列、
+    f64_4x4x4f64、i8 4/8 与 16x16x32_i8、fp8/bf8 32x32x16、
+    gfx950 的 32x32x16f16/16x16x32f16/f8f6f4 等；WMMA 新增 iu4 与
+    gfx12 的 fp8/bf8/16x16x32/bf16 输出变体，共约 59 条 HIP 助记符。
+  - buffer_load/store 补 format_x/xy/xyz 与 dwordx3，新增 buffer_store_lds_dword。
+  - flat_atomic_* 补 smin/umin/smax/umax、inc/dec/swap、f32 与 x2 系列。
+  - LLVM IR 补 fneg/freeze/va_arg（clang -emit-llvm 常见指令），同步中英文语言包。
+  - bulk-hip 新增 w_mfma_shapes/w_buffer_variants/w_flat_atomics 三个 fixtures，
+    bulk-llvm 新增 h_misc.ll；test_hip / test_llvmir 增加对应断言。
+- 测试: 服务器节点容器内（dcc 26.10 + clang 22 + g++ 8.5）构建工具通过；
+  test_hip、test_llvmir 通过；新增 fixtures 全部 0 未收录；
+  用 gfx946/gfx1100 hipcc 真实汇编验证了新助记符名称（gfx950/gfx12 变体为前瞻性收录）。
+
 ## 2026-12-02
 
 - 作者: dadadaguai
@@ -45,3 +63,278 @@
 - 变更: 新增开发任务跟踪表 DEVELOPMENT.md，落实「待开发/已开发 + commit 映射」；
   README 增加链接；记录 GitHub 上的 PR #1、#2 与 merge commit。
 - 测试: 不涉及代码。
+
+- 作者: dadadaguai
+- 分支: feature/t24-idempotent
+- 变更: T24 幂等
+  - 追加解释注释时统一加标记 asm-explain:；Annotator 在追加前剥掉上一轮的旧解释，
+    重复运行会替换而非叠加。
+  - 更新 test_annotator（期望值含标记 + 幂等用例）。
+  - 重新生成 golden 文件（含标记）。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 39/39 通过。
+
+- 作者: dadadaguai
+- 分支: feature/t28-line-range
+- 变更: 行范围控制与 CLI 校验增强
+  - 新增 --begin / --offset：只注释指定行区间；负 begin 按 1、负 offset 向前、
+    超出末尾截断到末尾。
+  - CLI 参数校验：--begin/--offset 非整数报错；新增 -help / -version 别名。
+  - 新增 test_line_range 单元测试与 pipeline 范围过滤测试。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 40/40 通过。
+
+- 作者: dadadaguai
+- 分支: feature/hip-dialect
+- 变更: 新增 HIP/GCN 方言与 LLVM 增强
+  - 新增 --type hip（海光 gfx936 / AMD GCN 汇编，注释前缀 ;），
+    覆盖标量/矢量/全局内存/共享内存/原子等常用助记符。
+  - LLVM 增强：支持 tail call、fence、atomicrmw、cmpxchg、
+    extractelement/insertelement/shufflevector、addrspacecast。
+  - 用真实 hipcc（dcc 26.10）编译 5 个 HIP 内核作为 fixtures
+    （规约/共享内存/数学/原子/循环），并补充 5 个 AMDGPU LLVM IR fixtures。
+  - 新增 test_hip、test_bulk_hip。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 42/42 通过；hip/llvm 批量 0 未收录；
+  服务器容器内（g++ 8.5 + cmake 3.19）构建工具，对 5 个真实 HIP 内核验证 0 未收录。
+
+- 作者: dadadaguai
+- 分支: feature/hip-more-arches
+- 变更: HIP 方言补充 gfx938 / gfx946
+  - 用容器 hipcc 离线编译 gfx938、gfx946 的 5 个内核，新增 s_waitcnt_vbcnt。
+  - 新增 10 个 arch 相关 fixtures。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 42/42 通过；bulk-hip 15 个文件 0 未收录。
+
+- 作者: dadadaguai
+- 分支: feature/hip-extra
+- 变更: HIP 指令扩充（MFMA / image / 更多原子与位运算）
+  - 用容器 hipcc 内联汇编生成真实指令，新增 MFMA 矩阵乘、image 图像、
+    dot 点积、packed f16、更多原子（ds_*/global_atomic_*）与位运算等约 40 条助记符。
+  - bulk-hip fixtures 扩到 24 个（x_mfma/x_image/x_more × gfx936/938/946）。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 42/42 通过；bulk-hip 24 文件 0 未收录。
+
+- 作者: dadadaguai
+- 分支: feature/hip-extra2
+- 变更: HIP 指令扩充（image LOD/bias、buffer 格式、gfx1100 WMMA）
+  - 新增 image_sample_lz/c_d/c_b、image_get_lod/resinfo、image_load/store_mip；
+    buffer_load/store 的 ubyte/sbyte/ushort/sshort/format_xyzw 与 buffer_atomic_cmpswap。
+  - gfx1100（RDNA3，-nogpulib 离线编译）：WMMA、v_cmpx_*、v_dual_mov_b32、
+    s_clause/s_delay_alu/s_sendmsg、s_load_b*、v_mad_u64_u32、v_add_co_ci_u32 等。
+  - bulk-hip fixtures 扩到 33 个。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 42/42 通过；bulk-hip 33 文件 0 未收录。
+
+- 作者: dadadaguai
+- 分支: feature/hip-types
+- 变更: HIP 指令扩充（多数据类型/SIMD/数学/双发射）
+  - 以大模型算子常见场景驱动，覆盖 fp16/fp8/int16/int8/int4、
+    SIMD（perm/swizzle/lane）、数学库（ldexp/max3/min3/abs/fneg/f64）、
+    gfx1100 双发射（v_dual_*）等约 60 条助记符。
+  - bulk-hip fixtures 扩到 57 个。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 42/42 通过；bulk-hip 57 文件 0 未收录。
+
+- 作者: dadadaguai
+- 分支: feature/t27-more-tests
+- 变更: 补充 T27 序言/尾声测试场景
+  - test_att_parser 增加 32 位 / 夹 .cfi / 负例 / 连续函数 / 参数等用例；
+    test_language 增加序言渲染；test_pipeline 增加管道整体效果。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 40/40 通过。
+
+- 作者: dadadaguai
+- 分支: feature/t27-prologue
+- 变更: T27 函数序言/尾声跨行识别
+  - AttParser 增加状态，识别 push rbp + mov rsp,rbp 的序言、
+    leave/pop rbp + ret 的尾声，给第二行一个整体解释。
+  - 新增语义 ID x86.prologue / x86.epilogue（中英文）。
+  - 更新 test_att_parser，重新生成 golden。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 40/40 通过。
+
+- 作者: dadadaguai
+- 分支: feature/t25-no-directives
+- 变更: T25 --no-directives 开关
+  - 新增 CLI 选项 --no-directives；开启时跳过伪指令注释、原样输出，
+    默认仍给伪指令加注释。
+  - annotateText 增加 noDirectives 参数，按语义 ID 约定识别伪指令/结构行。
+  - 更新 test_cli、test_pipeline 与 README 选项表。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 39/39 通过。
+
+- 作者: dadadaguai
+- 分支: dev
+- 变更: 记录待开发项与决策
+  - 确认默认注释语言固定为 chinese。
+  - 新增待办 T24（幂等）、T25（--no-directives）、T26（--lang-dir）、
+    T27（函数序言/尾声跨行识别）。
+- 测试: 不涉及代码。
+
+- 作者: dadadaguai
+- 分支: feature/p1-annotator
+- 变更: P1 任务 3 —— Annotator 空壳
+  - 新增 include/asm_explain/annotator.h 与 src/core/annotator.cpp：暂为原样输出骨架。
+  - 新增 tests/unit/test_annotator.cpp：性质测试「去掉追加注释后等于原行」。
+  - 注册 CTest 用例 annotator。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 3/3 通过（check_self、line_scanner、annotator）。
+- 相关 commit: e42eae0（feat）。
+
+- 作者: dadadaguai
+- 分支: feature/p1-registry
+- 变更: P1 任务 4 —— Registry / IDialect / ILanguage + debug 伪语言
+  - 新增语义层结构 Explanation / Arg（explanation.h）。
+  - 新增 IDialect、ILanguage 接口（dialect.h、language.h）。
+  - 新增 Registry（名称到工厂函数，编译期注册）。
+  - 新增 debug 伪语言：输出语义 ID 与参数，仅用于测试语言/方言解耦。
+  - 注册 CTest 用例 registry。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 4/4 通过。
+- 相关 commit: 80de2a1（feat）。
+
+- 作者: dadadaguai
+- 分支: feature/p1-att-operand
+- 变更: P1 任务 5 —— AT&T 操作数解析
+  - 新增 include/asm_explain/x86/att_operand.h 与 src/dialects/x86/att_operand.cpp：
+    解析 %寄存器、$立即数、符号、字符串、内存寻址 disp(base,index,scale)。
+  - Explanation/Arg 增加 Mem 子字段 base/index/scale/disp。
+  - 新增 tests/unit/test_att_operand.cpp，注册 CTest 用例 att_operand。
+  - 修复: test_registry 的 Arg 聚合初始化 missing-field 警告。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 5/5 通过。
+- 相关 commit: 69a82e0（feat）、912c614（fix）。
+
+- 作者: dadadaguai
+- 分支: feature/p1-att-parser
+- 变更: P1 任务 6 —— x86 指令库与 AttParser
+  - 新增 include/asm_explain/x86/instruction.h 与 instruction_table.cpp：
+    约 160 条常见 -O0 指令（数据传送/算术/逻辑/移位/比较/控制流/栈/除法/条件置位/SSE）。
+  - 新增 AttParser（IDialect）：解析助记符与操作数，输出 Explanation；
+    规范顺序为目的操作数在前，AT&T 的源在前在解析时反转。
+  - 处理标签（原样）、汇编器指令（常见指令专用语义 ID，.cfi_* 统一为 x86.directive.cfi）。
+  - 新增 tests/unit/test_att_parser.cpp，注册 CTest 用例 att_parser。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 6/6 通过。
+- 相关 commit: a380327（feat）。
+
+- 作者: dadadaguai
+- 分支: feature/p1-language
+- 变更: P1 任务 7 —— 中文语言包与数据驱动渲染器
+  - 新增 DataLanguage：解析 "key = 模板"，占位符渲染；缺失时回退到语义 ID 原文。
+  - 新增中文数据文件 data/lang/chinese/{x86.msg, operand.msg}，构建时经 CMake 嵌入。
+  - 中文保留 MOV/JE 等专业术语，并解释寄存器位宽、内存寻址、标志位条件。
+  - 指令库统一暴露 allX86SemanticIds / directiveSemanticId，供覆盖率测试。
+  - 新增 tests/unit/test_language.cpp：渲染样例 + 全量 x86 语义 ID 覆盖率检查。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 7/7 通过。
+- 相关 commit: ff1627c（feat）。
+
+- 作者: dadadaguai
+- 分支: feature/p1-cli
+- 变更: P1 任务 8 —— CLI 参数解析与主流程接线
+  - Annotator 实现按列对齐（R4）与行尾已有注释追加（R5），Tab 按 8 列计算。
+  - 新增 pipeline.cpp：逐行解析/渲染/排版，保持 LF/CRLF；未收录指令标 (未收录: ...)。
+  - 新增 cli.cpp：-t / -l / --column / --list-types / --list-langs / -v / --help / --version。
+  - main.cpp 完整接线，退出码 0/1/2/3；源/目标写 - 表示标准输入输出。
+  - 新增 test_cli、test_pipeline，以及 CLI 集成测试（help/version/list/错误参数）。
+  - 修复: Annotator 测试中的列宽期望值。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 16/16 通过。
+- 相关 commit: b182cd9（feat）、4e953b6（fix）。
+
+- 作者: dadadaguai
+- 分支: feature/p1-fixtures
+- 变更: P1 任务 9 —— 黄金文件与性质测试；指令库补充 endbr64/endbr32
+  - 新增真实 C++ 源码编译的 .s fixtures（simple/control/float，gcc -O0）。
+  - 新增 golden 期望输出（chinese + debug）。
+  - CTest 黄金文件测试：运行 asm-explain 并与 golden 用 compare_files 比对。
+  - CTest 性质测试：每行前缀等于原文件（去掉追加注释后逐字节一致）。
+  - 指令库补充 endbr64/endbr32（现代 gcc 常见）。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 25/25 通过。
+
+- 作者: dadadaguai
+- 分支: feature/ptx-dialect
+- 变更: 新增 PTX 方言（GPU 汇编）
+  - 背景：GPU 汇编与 CPU x86 完全不同（NVIDIA PTX/SASS、AMD GCN/RDNA、SPIR-V）。
+  - 新增 PtxParser（注释前缀 //），支持约 25 条常用指令
+    （ld/st/mov/add/sub/mul/div/mad/fma/setp/bra/call/ret/exit/and/or/xor/shl/shr/cvt 等）。
+  - 新增 PTX 指令库、中文语言数据 data/lang/chinese/ptx.msg、--type ptx。
+  - 新增 tests/unit/test_ptx.cpp，注册 CTest 用例 ptx。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 26/26 通过。
+- 相关 commit: dc6bcfc（feat）。
+
+- 作者: dadadaguai
+- 分支: feature/p2-intel
+- 变更: P2 任务 11 —— Intel 方言
+  - 新增 IntelParser（--type intel）：无 %/$ 前缀，支持
+    DWORD PTR disp[base] 与 [base+index*scale] 内存寻址。
+  - Intel 助记符映射到与 AT&T 相同的 x86 语义 ID（目的操作数在前，不做反转）。
+  - AttParser 支持 .intel_syntax / .att_syntax 文件内切换（有状态）。
+  - 等价性测试：同一语义的 AT&T 与 Intel 写法产生相同 Explanation 序列。
+  - 新增 tests/unit/test_intel.cpp，注册 CTest 用例 intel。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 27/27 通过。
+- 相关 commit: 03bae3d（feat）。
+
+- 作者: dadadaguai
+- 分支: feature/p2-english
+- 变更: P2 任务 12 —— 英文语言包
+  - 新增 data/lang/english/{x86.msg, ptx.msg, operand.msg}，
+    覆盖全部 x86 与 PTX 语义 ID。
+  - 注册 english 语言（-l english），英文模板保留 MOV/JE 等专业术语。
+  - 新增 tests/unit/test_english.cpp：渲染样例 + x86/PTX 全量覆盖率。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 28/28 通过。
+- 相关 commit: ed79e32（feat）。
+
+- 作者: dadadaguai
+- 分支: feature/p2-auto
+- 变更: P2 任务 13 —— --type auto 自动识别
+  - Registry 增加 autoDetectDialectName（优先级 ptx > intel > att）。
+  - main 在读取输入后按文件头自动选择方言；无法识别时退出码 3。
+  - AttParser.detect 改为以 % 寄存器前缀为特征（避免与 Intel 混淆）。
+  - 新增 test_auto 单元测试与 -t auto 的黄金文件集成测试。
+  - 修复: 更新 test_att_parser 的 detect 断言。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 31/31 通过。
+- 相关 commit: 24e732d（feat）、426e80b（fix）。
+
+- 作者: dadadaguai
+- 分支: feature/t14-bulk
+- 变更: T14 指令库扩充 + 批量测试
+  - 修复 CLI 把 '-'（stdin/stdout）误判为未知选项的问题。
+  - 指令库扩充：cmov 系列、comisd、movdqa、movups、setc/setnc、jnb、maxsd；
+    支持三操作数 imul（x86.imul3）与单操作数移位（隐式移 1 位）。
+  - 新增 103 个 C/C++ -O2 汇编 fixtures（结构体/循环/递归/类/STL/字符串/枚举/位运算等组合），
+    含生成与编译脚本 tests/fixtures/bulk/{generate.py, compile.py, analyze_unknown.py}。
+  - 新增 test_bulk：遍历全部 fixtures，校验 0 未收录 + 去掉注释后与原文件一致。
+  - 新增 cli_stdout_dash 回归测试（- 作为标准输出）。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 33/33 通过（含 bulk 103 个 fixture）。
+- 相关 commit: cd7ecc4（feat）、93be135（test）。
+
+- 作者: dadadaguai
+- 分支: feature/p3-llvmir
+- 变更: P3 LLVM IR 方言（T15/T16）
+  - 新增 LlvmIrParser（--type llvm-ir，注释前缀 ;）：约 45 条指令
+    （alloca/load/store/整数与浮点运算/icmp/fcmp/select/类型转换/GEP/phi/
+    br/ret/call/invoke/resume/landingpad/switch/unreachable 等）。
+  - 处理 define/declare/global/constant/命名类型/COMDAT/元数据等顶层结构。
+  - 新增中文与英文语言包 data/lang/*/llvmir.msg。
+  - 修复: firstTokenStartingWith 遇 [/( 死循环；补齐 extractvalue/insertvalue/ptrtoint 等。
+  - 新增 test_llvmir、test_bulk_llvm（103 个真实 clang -emit-llvm fixtures：
+    0 未收录 + 去掉注释后与原文件一致）、llvm-as 位码一致性测试。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 39/39 通过。
+
+- 作者: dadadaguai
+- 分支: dev
+- 变更: 记录待开发项
+  - 新增低优先级待办 T22（编译器包装器）与 T23（LLVM 新 PM Pass 插件），暂不实现。
+- 测试: 不涉及代码。
+
+- 作者: dadadaguai
+- 分支: dev
+- 变更: 美化 README
+  - 增加 shields 徽章、emoji、特性/快速开始/用法/输出示例/路线图/项目结构等章节。
+- 测试: 不涉及代码。
+
+- 作者: dadadaguai
+- 分支: dev
+- 变更: 中文注释间距润色
+  - mov/movzx/movsx/lea/push 的占位符后补空格，避免「42复制到」这类粘连。
+  - 同步更新 test_language 期望与 golden 文件。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 25/25 通过。
+- 相关 commit: 6337892（endbr64）、5c4f5d3（fixtures）。
+- 里程碑: P1（core + 中文 + AT&T + 插件结构）全部完成，第一个可用版本就绪。
+
+- 作者: dadadaguai
+- 分支: feature/refine-chinese
+- 变更: 中文注释表达优化
+  - mov/movzx/movsx/lea 改为自然语序（把…复制到… / 把…地址存入…）；
+    算术/逻辑/移位保留 = 赋值形式。
+  - 符号操作数去掉「符号」前缀，call/jmp 目标读起来更自然。
+  - push/pop/test/cmp/div/ucomi 等去除占位符周围的多余空格。
+  - 同步更新 test_language 期望与 golden 文件。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 25/25 通过。

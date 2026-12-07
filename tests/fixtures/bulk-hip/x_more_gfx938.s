@@ -1,0 +1,299 @@
+	.text
+	.amdgcn_target "amdgcn-amd-amdhsa--gfx938:sramecc+"
+	.amdhsa_code_object_version 5
+	.protected	_Z6k_morePiPf           ; -- Begin function _Z6k_morePiPf
+	.globl	_Z6k_morePiPf
+	.p2align	8
+	.type	_Z6k_morePiPf,@function
+_Z6k_morePiPf:                          ; @_Z6k_morePiPf
+; %bb.0:
+	s_load_dwordx4 s[0:3], s[4:5], 0x0
+	s_mov_b64 s[6:7], exec
+	v_mbcnt_lo_u32_b32 v0, s6, 0
+	v_mbcnt_hi_u32_b32 v0, s7, v0
+	v_cmp_eq_u32_e32 vcc, 0, v0
+	s_and_saveexec_b64 s[4:5], vcc
+	s_cbranch_execz .LBB0_2
+; %bb.1:
+	s_bcnt1_i32_b64 s6, s[6:7]
+	v_mov_b32_e32 v0, 0
+	v_mov_b32_e32 v1, s6
+	s_waitcnt lgkmcnt(0)
+	global_atomic_add v0, v1, s[0:1]
+.LBB0_2:
+	s_or_b64 exec, exec, s[4:5]
+	s_mov_b64 s[6:7], exec
+	v_mbcnt_lo_u32_b32 v0, s6, 0
+	v_mbcnt_hi_u32_b32 v0, s7, v0
+	v_cmp_eq_u32_e32 vcc, 0, v0
+	s_and_saveexec_b64 s[4:5], vcc
+	s_cbranch_execz .LBB0_4
+; %bb.3:
+	s_bcnt1_i32_b64 s6, s[6:7]
+	v_mov_b32_e32 v0, 0
+	s_sub_i32 s6, 0, s6
+	v_mov_b32_e32 v1, s6
+	s_waitcnt lgkmcnt(0)
+	global_atomic_add v0, v1, s[0:1]
+.LBB0_4:
+	s_or_b64 exec, exec, s[4:5]
+	v_mbcnt_lo_u32_b32 v0, exec_lo, 0
+	v_mbcnt_hi_u32_b32 v0, exec_hi, v0
+	v_cmp_eq_u32_e32 vcc, 0, v0
+	s_and_saveexec_b64 s[4:5], vcc
+	s_cbranch_execz .LBB0_6
+; %bb.5:
+	v_mov_b32_e32 v0, 0
+	v_mov_b32_e32 v1, 5
+	s_waitcnt lgkmcnt(0)
+	global_atomic_smin v0, v1, s[0:1]
+.LBB0_6:
+	s_or_b64 exec, exec, s[4:5]
+	v_mbcnt_lo_u32_b32 v0, exec_lo, 0
+	v_mbcnt_hi_u32_b32 v0, exec_hi, v0
+	v_cmp_eq_u32_e32 vcc, 0, v0
+	s_and_saveexec_b64 s[4:5], vcc
+	s_cbranch_execz .LBB0_8
+; %bb.7:
+	v_mov_b32_e32 v0, 0
+	v_mov_b32_e32 v1, 5
+	s_waitcnt lgkmcnt(0)
+	global_atomic_smax v0, v1, s[0:1]
+.LBB0_8:
+	s_or_b64 exec, exec, s[4:5]
+	v_mbcnt_lo_u32_b32 v0, exec_lo, 0
+	v_mbcnt_hi_u32_b32 v0, exec_hi, v0
+	v_cmp_eq_u32_e32 vcc, 0, v0
+	s_and_saveexec_b64 s[4:5], vcc
+	s_cbranch_execz .LBB0_10
+; %bb.9:
+	v_mov_b32_e32 v0, 0
+	v_mov_b32_e32 v1, 7
+	s_waitcnt lgkmcnt(0)
+	global_atomic_and v0, v1, s[0:1]
+.LBB0_10:
+	s_or_b64 exec, exec, s[4:5]
+	v_mbcnt_lo_u32_b32 v0, exec_lo, 0
+	v_mbcnt_hi_u32_b32 v0, exec_hi, v0
+	v_cmp_eq_u32_e32 vcc, 0, v0
+	s_and_saveexec_b64 s[4:5], vcc
+	s_cbranch_execz .LBB0_12
+; %bb.11:
+	v_mov_b32_e32 v0, 0
+	v_mov_b32_e32 v1, 7
+	s_waitcnt lgkmcnt(0)
+	global_atomic_or v0, v1, s[0:1]
+.LBB0_12:
+	s_or_b64 exec, exec, s[4:5]
+	s_mov_b64 s[6:7], exec
+	v_mbcnt_lo_u32_b32 v0, s6, 0
+	v_mbcnt_hi_u32_b32 v0, s7, v0
+	v_cmp_eq_u32_e32 vcc, 0, v0
+	s_and_saveexec_b64 s[4:5], vcc
+	s_cbranch_execz .LBB0_14
+; %bb.13:
+	s_bcnt1_i32_b64 s6, s[6:7]
+	v_mov_b32_e32 v0, 0
+	s_and_b32 s6, s6, 1
+	s_mul_i32 s6, s6, 7
+	v_mov_b32_e32 v1, s6
+	s_waitcnt lgkmcnt(0)
+	global_atomic_xor v0, v1, s[0:1]
+.LBB0_14:
+	s_or_b64 exec, exec, s[4:5]
+	v_mov_b32_e32 v2, 0
+	v_mov_b32_e32 v3, 3
+	v_mov_b32_e32 v0, 2
+	v_mov_b32_e32 v1, 1
+	s_mov_b64 s[4:5], exec
+	s_waitcnt lgkmcnt(0)
+	global_atomic_swap v2, v3, s[0:1]
+	global_atomic_cmpswap v2, v[0:1], s[0:1]
+	v_mbcnt_lo_u32_b32 v0, s4, 0
+	v_mbcnt_hi_u32_b32 v0, s5, v0
+	v_cmp_eq_u32_e32 vcc, 0, v0
+	s_and_saveexec_b64 s[0:1], vcc
+	s_cbranch_execz .LBB0_16
+; %bb.15:
+	s_bcnt1_i32_b64 s4, s[4:5]
+	v_cvt_f32_ubyte0_e32 v0, s4
+	global_atomic_add_f32 v2, v0, s[2:3]
+.LBB0_16:
+	s_or_b64 exec, exec, s[0:1]
+	ds_write_b32 v2, v2
+	s_waitcnt vmcnt(0) lgkmcnt(0)
+	s_barrier
+	s_waitcnt lgkmcnt(0)
+	ds_add_u32 v2, v1
+	s_waitcnt lgkmcnt(0)
+	s_barrier
+	s_waitcnt lgkmcnt(0)
+	;;#ASMSTART
+	v_dot2_f32_f16 v0, v1, v2, v3
+	;;#ASMEND
+	;;#ASMSTART
+	v_dot4_i32_i8 v0, v1, v2, v3
+	;;#ASMEND
+	;;#ASMSTART
+	v_bfe_u32 v0, v1, v2, v3
+	;;#ASMEND
+	;;#ASMSTART
+	v_bfi_b32 v0, v1, v2, v3
+	;;#ASMEND
+	;;#ASMSTART
+	v_alignbit_b32 v0, v1, v2, v3
+	;;#ASMEND
+	;;#ASMSTART
+	v_pk_add_f16 v0, v1, v2
+	;;#ASMEND
+	;;#ASMSTART
+	v_cvt_pkrtz_f16_f32 v0, v1, v2
+	;;#ASMEND
+	;;#ASMSTART
+	s_mul_hi_i32 s0, s1, s2
+	;;#ASMEND
+	;;#ASMSTART
+	s_min_i32 s0, s1, s2
+	;;#ASMEND
+	;;#ASMSTART
+	v_frexp_exp_i32_f32 v0, v1
+	;;#ASMEND
+	;;#ASMSTART
+	v_frexp_mant_f32 v0, v1
+	;;#ASMEND
+	s_endpgm
+	.section	.rodata,#alloc
+	.p2align	6, 0x0
+	.amdhsa_kernel _Z6k_morePiPf
+		.amdhsa_group_segment_fixed_size 4
+		.amdhsa_private_segment_fixed_size 0
+		.amdhsa_kernarg_size 16
+		.amdhsa_user_sgpr_count 6
+		.amdhsa_user_sgpr_private_segment_buffer 1
+		.amdhsa_user_sgpr_dispatch_ptr 0
+		.amdhsa_user_sgpr_queue_ptr 0
+		.amdhsa_user_sgpr_kernarg_segment_ptr 1
+		.amdhsa_user_sgpr_dispatch_id 0
+		.amdhsa_user_sgpr_flat_scratch_init 0
+		.amdhsa_user_sgpr_private_segment_size 0
+		.amdhsa_uses_dynamic_stack 0
+		.amdhsa_system_sgpr_private_segment_wavefront_offset 0
+		.amdhsa_system_sgpr_workgroup_id_x 1
+		.amdhsa_system_sgpr_workgroup_id_y 0
+		.amdhsa_system_sgpr_workgroup_id_z 0
+		.amdhsa_system_sgpr_workgroup_info 0
+		.amdhsa_system_vgpr_workitem_id 0
+		.amdhsa_next_free_vgpr 4
+		.amdhsa_next_free_sgpr 8
+		.amdhsa_reserve_flat_scratch 0
+		.amdhsa_reserve_xnack_mask 1
+		.amdhsa_float_round_mode_32 0
+		.amdhsa_float_round_mode_16_64 0
+		.amdhsa_float_denorm_mode_32 3
+		.amdhsa_float_denorm_mode_16_64 3
+		.amdhsa_dx10_clamp 1
+		.amdhsa_ieee_mode 1
+		.amdhsa_fp16_overflow 0
+		.amdhsa_bf16_overflow 0
+		.amdhsa_bf8_overflow 1
+		.amdhsa_fp8_overflow 1
+		.amdhsa_bf16_denorm_mode 3
+		.amdhsa_load_store_out_of_order 0
+		.amdhsa_matrix_excp 0
+		.amdhsa_exception_fp_ieee_invalid_op 0
+		.amdhsa_exception_fp_denorm_src 0
+		.amdhsa_exception_fp_ieee_div_zero 0
+		.amdhsa_exception_fp_ieee_overflow 0
+		.amdhsa_exception_fp_ieee_underflow 0
+		.amdhsa_exception_fp_ieee_inexact 0
+		.amdhsa_exception_int_div_zero 0
+	.end_amdhsa_kernel
+	.text
+.Lfunc_end0:
+	.size	_Z6k_morePiPf, .Lfunc_end0-_Z6k_morePiPf
+                                        ; -- End function
+	.section	.AMDGPU.csdata
+; Kernel info:
+; codeLenInByte = 628
+; NumSgprs: 12
+; NumVgprs: 4
+; ScratchSize: 0
+; MemoryBound: 0
+; FloatMode: 240
+; IeeeMode: 1
+; LDSByteSize: 4 bytes/workgroup (compile time only)
+; SGPRBlocks: 1
+; VGPRBlocks: 0
+; NumSGPRsForWavesPerEU: 12
+; NumVGPRsForWavesPerEU: 4
+; Occupancy: 10
+; WaveLimiterHint : 1
+; COMPUTE_PGM_RSRC2:SCRATCH_EN: 0
+; COMPUTE_PGM_RSRC2:USER_SGPR: 6
+; COMPUTE_PGM_RSRC2:TRAP_HANDLER: 0
+; COMPUTE_PGM_RSRC2:TGID_X_EN: 1
+; COMPUTE_PGM_RSRC2:TGID_Y_EN: 0
+; COMPUTE_PGM_RSRC2:TGID_Z_EN: 0
+; COMPUTE_PGM_RSRC2:TIDIG_COMP_CNT: 0
+; COMPUTE_PGM_RSRC3_GFX938:BF16_OVFL: 0
+; COMPUTE_PGM_RSRC3_GFX938:BF8_OVFL: 1
+; COMPUTE_PGM_RSRC3_GFX938:FP8_OVFL: 1
+; COMPUTE_PGM_RSRC3_GFX938:BF16_DENORM: 3
+	.type	__hip_cuid_78ab1a4361d777c8,@object ; @__hip_cuid_78ab1a4361d777c8
+	.section	.bss,#alloc,#write
+	.globl	__hip_cuid_78ab1a4361d777c8
+__hip_cuid_78ab1a4361d777c8:
+	.byte	0                               ; 0x0
+	.size	__hip_cuid_78ab1a4361d777c8, 1
+
+	.ident	"clang version 22.0.0git (http://10.16.1.181/dcutoolkit/driverruntime/llvm-project.git e27c9e8a4a4fb18afc9739a409c9dae4cc386cf4)"
+	.section	".note.GNU-stack"
+	.addrsig
+	.addrsig_sym __hip_cuid_78ab1a4361d777c8
+	.amdgpu_metadata
+---
+amdhsa.kernels:
+  - .args:
+      - .address_space:  global
+        .offset:         0
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  global
+        .offset:         8
+        .size:           8
+        .value_kind:     global_buffer
+    .fp64_status:    0
+    .group_segment_fixed_size: 4
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 16
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 256
+    .name:           _Z6k_morePiPf
+    .private_segment_fixed_size: 0
+    .sgpr_count:     12
+    .sgpr_spill_count: 0
+    .symbol:         _Z6k_morePiPf.kd
+    .unfolded_args:
+      - .address_space:  global
+        .offset:         0
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  global
+        .offset:         8
+        .size:           8
+        .value_kind:     global_buffer
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     4
+    .vgpr_spill_count: 0
+    .wavefront_size: 64
+amdhsa.target:   'amdgcn-amd-amdhsa--gfx938:sramecc+'
+amdhsa.version:
+  - 1
+  - 2
+...
+
+	.end_amdgpu_metadata
