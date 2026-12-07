@@ -64,6 +64,13 @@ add_executable(test_bulk_llvm unit/test_bulk_llvm.cpp)
 target_include_directories(test_bulk_llvm PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(test_bulk_llvm PRIVATE asm_explain_core)
 
+# GCC 8 的 std::filesystem 在单独的 libstdc++fs 中，需显式链接。
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND
+   CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.0)
+    target_link_libraries(test_bulk PRIVATE stdc++fs)
+    target_link_libraries(test_bulk_llvm PRIVATE stdc++fs)
+endif()
+
 add_executable(test_line_range unit/test_line_range.cpp)
 target_include_directories(test_line_range PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(test_line_range PRIVATE asm_explain_core)
