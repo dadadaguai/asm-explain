@@ -1,6 +1,7 @@
 #include "asm_explain/x86/intel.h"
 
 #include "asm_explain/registry.h"
+#include "asm_explain/x86/att_operand.h"
 #include "asm_explain/x86/instruction.h"
 
 #include <cstdlib>
@@ -434,6 +435,17 @@ std::optional<Explanation> explainIntelCode(std::string_view code) {
             return std::nullopt;
         }
         e.args.emplace_back(std::string(roles[i]), std::move(*arg));
+    }
+    if (e.id == "x86.lea") {
+        // LEA 只做地址计算，不访问内存：把 Mem 源改写成地址表达式。
+        for (auto& [role, arg] : e.args) {
+            if (role == "src" && arg.kind == Arg::Kind::Mem) {
+                Arg expr;
+                expr.kind = Arg::Kind::Sym;
+                expr.value = addressExpression(arg);
+                arg = std::move(expr);
+            }
+        }
     }
     return e;
 }

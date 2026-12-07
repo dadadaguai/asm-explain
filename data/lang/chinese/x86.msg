@@ -9,7 +9,7 @@ x86.cltd = 将 EAX 符号扩展到 EDX:EAX（CDQ）
 x86.cqto = 将 RAX 符号扩展到 RDX:RAX（CQO）
 
 # 地址计算
-x86.lea = 把{src} 的地址存入{dst}（LEA，不访问内存）
+x86.lea = 计算地址表达式 {src}，结果存入{dst}（LEA，不访问内存）
 
 # 算术
 x86.add = {dst} = {dst} + {src}（加法）
@@ -123,7 +123,7 @@ x86.directive.att_syntax = 切换到 AT&T 语法（.att_syntax）
 x86.directive.text = 切换到代码段（.text）
 x86.directive.data = 切换到已初始化数据段（.data）
 x86.directive.bss = 切换到未初始化数据段（运行时自动清零）（.bss）
-x86.directive.globl = 导出全局符号 {name}，链接器据此找入口（.globl）
+x86.directive.globl = 声明全局符号 {name}，使其对链接器可见（.globl）
 x86.directive.type = 声明符号类型（.type）
 x86.directive.size = 声明符号大小（.size）
 x86.directive.section = 切换到{section}
@@ -144,4 +144,4 @@ x86.directive.weak = 声明弱符号（.weak）
 x86.directive.hidden = 声明符号隐藏可见性（.hidden）
 x86.directive.set = 定义符号别名（.set）
 x86.directive.equ = 汇编期常量：{name} = {expr}
-x86.directive.equ_len = 汇编期常量：当前地址 - {sym} 起始地址 = 字符串长度
+x86.directive.equ_len = 汇编期常量：当前地址计数器的值 - {sym} 标号值 = 字符串长度

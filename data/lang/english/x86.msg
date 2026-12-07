@@ -9,7 +9,7 @@ x86.cltd = sign-extend EAX into EDX:EAX (CDQ)
 x86.cqto = sign-extend RAX into RDX:RAX (CQO)
 
 # Address
-x86.lea = load the address of {src} into {dst} (LEA)
+x86.lea = compute address expression {src} into {dst} (LEA, no memory access)
 
 # Arithmetic
 x86.add = {dst} = {dst} + {src} (ADD)
@@ -123,7 +123,7 @@ x86.directive.att_syntax = switch to AT&T syntax (.att_syntax)
 x86.directive.text = switch to code section (.text)
 x86.directive.data = switch to initialized data section (.data)
 x86.directive.bss = switch to uninitialized data section, zeroed at runtime (.bss)
-x86.directive.globl = export global symbol {name} for the linker (.globl)
+x86.directive.globl = declare global symbol {name} so the linker can see it (.globl)
 x86.directive.type = declare symbol type (.type)
 x86.directive.size = declare symbol size (.size)
 x86.directive.section = switch to {section}
@@ -144,4 +144,4 @@ x86.directive.weak = declare weak symbol (.weak)
 x86.directive.hidden = declare hidden visibility (.hidden)
 x86.directive.set = define symbol alias (.set)
 x86.directive.equ = assembler-time constant: {name} = {expr}
-x86.directive.equ_len = assembler-time constant: current address - {sym} start = string length
+x86.directive.equ_len = assembler-time constant: location counter value - {sym} label = string length

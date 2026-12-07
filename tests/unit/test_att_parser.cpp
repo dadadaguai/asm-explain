@@ -55,6 +55,18 @@ int main() {
         CHECK_EQ(e->args[1].second.scale, 4);
     }
 
+    // LEA：源操作数是地址表达式，不是内存访问
+    {
+        auto e = parser.explain("leaq (%rdi,%rsi), %rax");
+        CHECK(e.has_value());
+        CHECK_EQ(e->id, std::string("x86.lea"));
+        CHECK_EQ(e->args[0].first, std::string("dst"));
+        CHECK_EQ(e->args[0].second.value, std::string("rax"));
+        CHECK_EQ(e->args[1].first, std::string("src"));
+        CHECK_EQ(e->args[1].second.kind, Arg::Kind::Sym);
+        CHECK_EQ(e->args[1].second.value, std::string("rdi + rsi"));
+    }
+
     // 无操作数指令
     {
         auto e = parser.explain("retq");

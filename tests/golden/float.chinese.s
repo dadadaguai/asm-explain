@@ -1,6 +1,6 @@
 	.file	"float.cpp"             # asm-explain: 记录源文件名（.file）
 	.text                           # asm-explain: 切换到代码段（.text）
-	.globl	_Z5scaled               # asm-explain: 导出全局符号 _Z5scaled，链接器据此找入口（.globl）
+	.globl	_Z5scaled               # asm-explain: 声明全局符号 _Z5scaled，使其对链接器可见（.globl）
 	.type	_Z5scaled, @function    # asm-explain: 声明符号类型（.type）
 _Z5scaled:
 .LFB0:
@@ -25,7 +25,7 @@ _Z5scaled:
 	.cfi_endproc                    # asm-explain: 调用帧/调试信息指令（CFI），不影响程序逻辑
 .LFE0:
 	.size	_Z5scaled, .-_Z5scaled  # asm-explain: 声明符号大小（.size）
-	.globl	main                    # asm-explain: 导出全局符号 main，链接器据此找入口（.globl）
+	.globl	main                    # asm-explain: 声明全局符号 main，使其对链接器可见（.globl）
 	.type	main, @function         # asm-explain: 声明符号类型（.type）
 main:
 .LFB1:
