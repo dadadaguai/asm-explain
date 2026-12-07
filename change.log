@@ -3,6 +3,24 @@
 记录约定：按功能或变更记录，每条包含日期、作者、分支、变更摘要、涉及文件、测试结果。
 日期格式：YYYY-MM-DD，时区 Asia/Shanghai。
 
+## 2026-12-07
+
+- 作者: dadadaguai
+- 分支: feature/hip-shapes
+- 变更: HIP 指令扩充（更多 MFMA/WMMA 形状、buffer LDS/format 变体、flat 原子）+ LLVM IR 补充
+  - MFMA 新增 32x32x1/2f32、16x16x1f32、16x16x4/32x32x4f16、bf16 全系列、
+    f64_4x4x4f64、i8 4/8 与 16x16x32_i8、fp8/bf8 32x32x16、
+    gfx950 的 32x32x16f16/16x16x32f16/f8f6f4 等；WMMA 新增 iu4 与
+    gfx12 的 fp8/bf8/16x16x32/bf16 输出变体，共约 59 条 HIP 助记符。
+  - buffer_load/store 补 format_x/xy/xyz 与 dwordx3，新增 buffer_store_lds_dword。
+  - flat_atomic_* 补 smin/umin/smax/umax、inc/dec/swap、f32 与 x2 系列。
+  - LLVM IR 补 fneg/freeze/va_arg（clang -emit-llvm 常见指令），同步中英文语言包。
+  - bulk-hip 新增 w_mfma_shapes/w_buffer_variants/w_flat_atomics 三个 fixtures，
+    bulk-llvm 新增 h_misc.ll；test_hip / test_llvmir 增加对应断言。
+- 测试: 服务器节点容器内（dcc 26.10 + clang 22 + g++ 8.5）构建工具通过；
+  test_hip、test_llvmir 通过；新增 fixtures 全部 0 未收录；
+  用 gfx946/gfx1100 hipcc 真实汇编验证了新助记符名称（gfx950/gfx12 变体为前瞻性收录）。
+
 ## 2026-12-02
 
 - 作者: dadadaguai
