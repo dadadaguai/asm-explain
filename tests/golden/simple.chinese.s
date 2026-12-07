@@ -1,6 +1,6 @@
 	.file	"simple.cpp"            # asm-explain: 记录源文件名（.file）
 	.text                           # asm-explain: 切换到代码段（.text）
-	.globl	_Z3addii                # asm-explain: 导出全局符号 _Z3addii，链接器据此找入口（.globl）
+	.globl	_Z3addii                # asm-explain: 声明全局符号 _Z3addii，使其对链接器可见（.globl）
 	.type	_Z3addii, @function     # asm-explain: 声明符号类型（.type）
 _Z3addii:
 .LFB0:
@@ -22,7 +22,7 @@ _Z3addii:
 	.cfi_endproc                    # asm-explain: 调用帧/调试信息指令（CFI），不影响程序逻辑
 .LFE0:
 	.size	_Z3addii, .-_Z3addii    # asm-explain: 声明符号大小（.size）
-	.globl	main                    # asm-explain: 导出全局符号 main，链接器据此找入口（.globl）
+	.globl	main                    # asm-explain: 声明全局符号 main，使其对链接器可见（.globl）
 	.type	main, @function         # asm-explain: 声明符号类型（.type）
 main:
 .LFB1:

@@ -51,6 +51,25 @@ int main() {
                  std::string("把内存 [rbp - 4] 复制到寄存器 eax（32 位）（MOV）"));
     }
 
+    // LEA 地址计算（不访问内存）
+    {
+        AttParser parser;
+        auto e = parser.explain("leaq (%rdi,%rsi), %rax");
+        CHECK_EQ(lang->render(*e),
+                 std::string("计算地址表达式 rdi + rsi，结果存入寄存器 rax（64 位）（LEA，不访问内存）"));
+    }
+
+    // 全局符号与汇编期常量
+    {
+        AttParser parser;
+        auto e = parser.explain(".globl _start");
+        CHECK_EQ(lang->render(*e),
+                 std::string("声明全局符号 _start，使其对链接器可见（.globl）"));
+        auto c = parser.explain("msg_len = . - msg");
+        CHECK_EQ(lang->render(*c),
+                 std::string("汇编期常量：当前地址计数器的值 - msg 标号值 = 字符串长度"));
+    }
+
     // 跨行模式渲染
     {
         AttParser parser;
