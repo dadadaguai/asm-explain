@@ -304,6 +304,14 @@ std::optional<Explanation> AttParser::explain(std::string_view line) {
                 arg = std::move(expr);
             }
         }
+    } else if (e.id == "x86.mov" && e.args.size() == 2) {
+        const Arg& dst = e.args[0].second;
+        const Arg& src = e.args[1].second;
+        if (src.kind == Arg::Kind::Mem && dst.kind == Arg::Kind::Reg) {
+            e.id = "x86.mov_load";
+        } else if (dst.kind == Arg::Kind::Mem && src.kind != Arg::Kind::Mem) {
+            e.id = "x86.mov_store";
+        }
     }
     return e;
 }

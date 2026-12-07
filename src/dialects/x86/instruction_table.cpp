@@ -308,6 +308,8 @@ std::vector<std::string_view> allX86SemanticIds() {
     add("x86.directive.equ");
     add("x86.directive.equ_len");
     add("x86.imul3");
+    add("x86.mov_load");
+    add("x86.mov_store");
     add("x86.prologue");
     add("x86.epilogue");
     return ids;
