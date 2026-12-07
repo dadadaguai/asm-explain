@@ -22,6 +22,13 @@ int main() {
         CHECK_EQ(out, std::string("movl %eax, %ebx     # asm-explain: X"));
     }
 
+    // 后续行：省略 asm-explain: 标记，只保留解释注释
+    {
+        Annotator a(20);
+        const auto out = a.annotate("movl %eax, %ebx", "#", "X", false);
+        CHECK_EQ(out, std::string("movl %eax, %ebx     # X"));
+    }
+
     // 代码超过列宽：用两个空格隔开
     {
         Annotator a(5);
