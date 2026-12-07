@@ -40,10 +40,14 @@ llvm.fptrunc = 把 {src} 浮点截断到 {dst}（FPTRUNC）
 llvm.fpext = 把 {src} 浮点扩展到 {dst}（FPEXT）
 llvm.ptrtoint = 把指针 {src} 转为整数 {dst}（PTRTOINT）
 llvm.inttoptr = 把整数 {src} 转为指针 {dst}（INTTOPTR）
+llvm.addrspacecast = 把 {src} 的地址空间转换到 {dst}（ADDRSPACECAST）
 
 llvm.gep = 计算 {src} 的元素地址，存入 {dst}（GEP）
 llvm.extractvalue = 提取 {src} 的成员，存入 {dst}（EXTRACTVALUE）
 llvm.insertvalue = 把 {src} 插入聚合值，存入 {dst}（INSERTVALUE）
+llvm.extractelement = 提取 {src} 的向量元素，存入 {dst}（EXTRACTELEMENT）
+llvm.insertelement = 向 {src} 插入向量元素，存入 {dst}（INSERTELEMENT）
+llvm.shufflevector = 混洗 {src} 的向量元素，存入 {dst}（SHUFFLEVECTOR）
 llvm.phi = 从不同前驱块取值，存入 {dst}（PHI）
 llvm.br = 跳转到 {target}（BR）
 llvm.brcond = 若 {cond} 成立则跳转到 {then}，否则跳转到 {else}（BR）
@@ -54,6 +58,9 @@ llvm.resume = 恢复异常传播（RESUME）
 llvm.landingpad = 捕获异常到 {dst}（LANDINGPAD）
 llvm.switch = 按 {cond} 多路跳转（SWITCH）
 llvm.unreachable = 不可达代码（UNREACHABLE）
+llvm.fence = 内存屏障（FENCE）
+llvm.atomicrmw = 原子读-修改-写操作（ATOMICRMW）
+llvm.cmpxchg = 原子比较并交换（CMPXCHG）
 llvm.clause = LLVM 子句 {name}
 
 llvm.define = 定义函数（define）

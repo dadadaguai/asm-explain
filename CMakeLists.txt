@@ -13,6 +13,7 @@ endif()
 
 # 嵌入中文语言数据（data/lang/chinese/*.msg -> generated/chinese_messages.h）
 set(ASMEXPLAIN_CHINESE_MSG_FILES
+    data/lang/chinese/hip.msg
     data/lang/chinese/llvmir.msg
     data/lang/chinese/operand.msg
     data/lang/chinese/ptx.msg
@@ -31,6 +32,7 @@ configure_file(
 
 # 嵌入英文语言数据
 set(ASMEXPLAIN_ENGLISH_MSG_FILES
+    data/lang/english/hip.msg
     data/lang/english/llvmir.msg
     data/lang/english/operand.msg
     data/lang/english/ptx.msg
@@ -48,6 +50,8 @@ configure_file(
 )
 
 add_library(asm_explain_core STATIC
+    src/dialects/hip/instruction_table.cpp
+    src/dialects/hip/parser.cpp
     src/dialects/x86/att_parser.cpp
     src/dialects/x86/att_operand.cpp
     src/dialects/x86/intel.cpp

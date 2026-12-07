@@ -65,6 +65,53 @@
 - 测试: WSL Ubuntu-22.04 构建零警告；ctest 40/40 通过。
 
 - 作者: dadadaguai
+- 分支: feature/hip-dialect
+- 变更: 新增 HIP/GCN 方言与 LLVM 增强
+  - 新增 --type hip（海光 gfx936 / AMD GCN 汇编，注释前缀 ;），
+    覆盖标量/矢量/全局内存/共享内存/原子等常用助记符。
+  - LLVM 增强：支持 tail call、fence、atomicrmw、cmpxchg、
+    extractelement/insertelement/shufflevector、addrspacecast。
+  - 用真实 hipcc（dcc 26.10）编译 5 个 HIP 内核作为 fixtures
+    （规约/共享内存/数学/原子/循环），并补充 5 个 AMDGPU LLVM IR fixtures。
+  - 新增 test_hip、test_bulk_hip。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 42/42 通过；hip/llvm 批量 0 未收录；
+  服务器容器内（g++ 8.5 + cmake 3.19）构建工具，对 5 个真实 HIP 内核验证 0 未收录。
+
+- 作者: dadadaguai
+- 分支: feature/hip-more-arches
+- 变更: HIP 方言补充 gfx938 / gfx946
+  - 用容器 hipcc 离线编译 gfx938、gfx946 的 5 个内核，新增 s_waitcnt_vbcnt。
+  - 新增 10 个 arch 相关 fixtures。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 42/42 通过；bulk-hip 15 个文件 0 未收录。
+
+- 作者: dadadaguai
+- 分支: feature/hip-extra
+- 变更: HIP 指令扩充（MFMA / image / 更多原子与位运算）
+  - 用容器 hipcc 内联汇编生成真实指令，新增 MFMA 矩阵乘、image 图像、
+    dot 点积、packed f16、更多原子（ds_*/global_atomic_*）与位运算等约 40 条助记符。
+  - bulk-hip fixtures 扩到 24 个（x_mfma/x_image/x_more × gfx936/938/946）。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 42/42 通过；bulk-hip 24 文件 0 未收录。
+
+- 作者: dadadaguai
+- 分支: feature/hip-extra2
+- 变更: HIP 指令扩充（image LOD/bias、buffer 格式、gfx1100 WMMA）
+  - 新增 image_sample_lz/c_d/c_b、image_get_lod/resinfo、image_load/store_mip；
+    buffer_load/store 的 ubyte/sbyte/ushort/sshort/format_xyzw 与 buffer_atomic_cmpswap。
+  - gfx1100（RDNA3，-nogpulib 离线编译）：WMMA、v_cmpx_*、v_dual_mov_b32、
+    s_clause/s_delay_alu/s_sendmsg、s_load_b*、v_mad_u64_u32、v_add_co_ci_u32 等。
+  - bulk-hip fixtures 扩到 33 个。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 42/42 通过；bulk-hip 33 文件 0 未收录。
+
+- 作者: dadadaguai
+- 分支: feature/hip-types
+- 变更: HIP 指令扩充（多数据类型/SIMD/数学/双发射）
+  - 以大模型算子常见场景驱动，覆盖 fp16/fp8/int16/int8/int4、
+    SIMD（perm/swizzle/lane）、数学库（ldexp/max3/min3/abs/fneg/f64）、
+    gfx1100 双发射（v_dual_*）等约 60 条助记符。
+  - bulk-hip fixtures 扩到 57 个。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 42/42 通过；bulk-hip 57 文件 0 未收录。
+
+- 作者: dadadaguai
 - 分支: feature/t27-more-tests
 - 变更: 补充 T27 序言/尾声测试场景
   - test_att_parser 增加 32 位 / 夹 .cfi / 负例 / 连续函数 / 参数等用例；

@@ -36,7 +36,7 @@ asm-explain [选项] <源文件> <目标文件>
 
 | 选项 | 说明 | 默认 |
 | --- | --- | --- |
-| `-t, --type <方言>` | 输入形态：`att`、`ptx` | `att` |
+| `-t, --type <方言>` | 输入形态：`att`、`intel`、`ptx`、`llvm-ir`、`hip` | `att` |
 | `-l, --lang <语言>` | 注释语言：`chinese`、`debug` | `chinese` |
 | `--column <N>` | 注释起始列 | `40` |
 | `--no-directives` | 不注释伪指令（如 `.text`/`.globl`/`.cfi_*`） | 关 |
