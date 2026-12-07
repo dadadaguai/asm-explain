@@ -78,6 +78,13 @@
   服务器容器内（g++ 8.5 + cmake 3.19）构建工具，对 5 个真实 HIP 内核验证 0 未收录。
 
 - 作者: dadadaguai
+- 分支: feature/hip-more-arches
+- 变更: HIP 方言补充 gfx938 / gfx946
+  - 用容器 hipcc 离线编译 gfx938、gfx946 的 5 个内核，新增 s_waitcnt_vbcnt。
+  - 新增 10 个 arch 相关 fixtures。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 42/42 通过；bulk-hip 15 个文件 0 未收录。
+
+- 作者: dadadaguai
 - 分支: feature/t27-more-tests
 - 变更: 补充 T27 序言/尾声测试场景
   - test_att_parser 增加 32 位 / 夹 .cfi / 负例 / 连续函数 / 参数等用例；
