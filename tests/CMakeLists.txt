@@ -69,6 +69,7 @@ if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND
    CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.0)
     target_link_libraries(test_bulk PRIVATE stdc++fs)
     target_link_libraries(test_bulk_llvm PRIVATE stdc++fs)
+    target_link_libraries(test_bulk_hip PRIVATE stdc++fs)
 endif()
 
 add_executable(test_line_range unit/test_line_range.cpp)
