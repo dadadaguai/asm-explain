@@ -65,6 +65,19 @@
 - 测试: WSL Ubuntu-22.04 构建零警告；ctest 40/40 通过。
 
 - 作者: dadadaguai
+- 分支: feature/hip-dialect
+- 变更: 新增 HIP/GCN 方言与 LLVM 增强
+  - 新增 --type hip（海光 gfx936 / AMD GCN 汇编，注释前缀 ;），
+    覆盖标量/矢量/全局内存/共享内存/原子等常用助记符。
+  - LLVM 增强：支持 tail call、fence、atomicrmw、cmpxchg、
+    extractelement/insertelement/shufflevector、addrspacecast。
+  - 用真实 hipcc（dcc 26.10）编译 5 个 HIP 内核作为 fixtures
+    （规约/共享内存/数学/原子/循环），并补充 5 个 AMDGPU LLVM IR fixtures。
+  - 新增 test_hip、test_bulk_hip。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 42/42 通过；hip/llvm 批量 0 未收录；
+  服务器容器内（g++ 8.5 + cmake 3.19）构建工具，对 5 个真实 HIP 内核验证 0 未收录。
+
+- 作者: dadadaguai
 - 分支: feature/t27-more-tests
 - 变更: 补充 T27 序言/尾声测试场景
   - test_att_parser 增加 32 位 / 夹 .cfi / 负例 / 连续函数 / 参数等用例；
