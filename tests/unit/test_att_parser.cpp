@@ -55,6 +55,16 @@ int main() {
         CHECK_EQ(e->args[1].second.scale, 4);
     }
 
+    // MOV 加载 / 存储的语义 ID
+    {
+        auto load = parser.explain("movq 16(%r13), %rdi");
+        CHECK(load.has_value());
+        CHECK_EQ(load->id, std::string("x86.mov_load"));
+        auto store = parser.explain("movq %rax, 16(%r13)");
+        CHECK(store.has_value());
+        CHECK_EQ(store->id, std::string("x86.mov_store"));
+    }
+
     // LEA：源操作数是地址表达式，不是内存访问
     {
         auto e = parser.explain("leaq (%rdi,%rsi), %rax");

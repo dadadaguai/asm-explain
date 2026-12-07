@@ -41,7 +41,7 @@ int main() {
         IntelParser p;
         auto e = p.explain("mov DWORD PTR -4[rbp], edi");
         CHECK(e.has_value());
-        CHECK_EQ(e->id, std::string("x86.mov"));
+        CHECK_EQ(e->id, std::string("x86.mov_store"));
         CHECK_EQ(e->args[0].first, std::string("dst"));
         CHECK_EQ(e->args[0].second.kind, Arg::Kind::Mem);
         CHECK_EQ(e->args[0].second.base, std::string("rbp"));
@@ -55,6 +55,8 @@ int main() {
     checkEquiv("addl %edx, %eax", "add eax, edx");
     checkEquiv("cmpl $0, -4(%rbp)", "cmp DWORD PTR -4[rbp], 0");
     checkEquiv("leaq .LC0(%rip), %rax", "lea rax, QWORD PTR .LC0[rip]");
+    checkEquiv("movq 16(%r13), %rdi", "mov rdi, QWORD PTR [r13+16]");
+    checkEquiv("movq %rax, 16(%r13)", "mov QWORD PTR [r13+16], rax");
     checkEquiv("ret", "ret");
     checkEquiv("jle .L2", "jle .L2");
 
