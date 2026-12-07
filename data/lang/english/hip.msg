@@ -39,6 +39,8 @@ hip.v_minmax = VGPR min/max
 hip.v_math = VGPR math function
 hip.v_dot = VGPR dot product (DOT)
 hip.v_pk = VGPR packed half-precision operation
+hip.v_simd = VGPR SIMD/lane operation
+hip.v_dual = VGPR dual-issue instruction (gfx1100)
 hip.v_mfma = VGPR matrix multiply (MFMA)
 hip.v_wmma = VGPR wave matrix multiply (WMMA)
 

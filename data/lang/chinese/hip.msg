@@ -39,6 +39,8 @@ hip.v_minmax = VGPR 取最大/最小值
 hip.v_math = VGPR 数学函数
 hip.v_dot = VGPR 点积（DOT）
 hip.v_pk = VGPR 打包半精度运算
+hip.v_simd = VGPR SIMD/车道操作
+hip.v_dual = VGPR 双发射指令（gfx1100）
 hip.v_mfma = VGPR 矩阵乘（MFMA）
 hip.v_wmma = VGPR 波前矩阵乘（WMMA）
 
