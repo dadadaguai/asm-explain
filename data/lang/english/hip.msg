@@ -17,6 +17,8 @@ hip.s_waitcnt = wait for memory/cache operations
 hip.s_endpgm = end kernel
 hip.s_pc = program counter operation
 hip.s_barrier = barrier synchronization
+hip.s_sendmsg = send system message
+hip.s_sched = scheduling/delay hint
 
 hip.v_add = VGPR integer add
 hip.v_fadd = VGPR floating-point add
@@ -38,6 +40,7 @@ hip.v_math = VGPR math function
 hip.v_dot = VGPR dot product (DOT)
 hip.v_pk = VGPR packed half-precision operation
 hip.v_mfma = VGPR matrix multiply (MFMA)
+hip.v_wmma = VGPR wave matrix multiply (WMMA)
 
 hip.global_load = load from global memory
 hip.global_store = store to global memory

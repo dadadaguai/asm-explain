@@ -17,6 +17,8 @@ hip.s_waitcnt = 等待内存访问/缓存操作完成
 hip.s_endpgm = 结束内核执行
 hip.s_pc = 程序计数器操作
 hip.s_barrier = 屏障同步
+hip.s_sendmsg = 发送系统消息
+hip.s_sched = 调度/延迟提示
 
 hip.v_add = VGPR 整数加法
 hip.v_fadd = VGPR 浮点加法
@@ -38,6 +40,7 @@ hip.v_math = VGPR 数学函数
 hip.v_dot = VGPR 点积（DOT）
 hip.v_pk = VGPR 打包半精度运算
 hip.v_mfma = VGPR 矩阵乘（MFMA）
+hip.v_wmma = VGPR 波前矩阵乘（WMMA）
 
 hip.global_load = 从全局内存加载
 hip.global_store = 写入全局内存
