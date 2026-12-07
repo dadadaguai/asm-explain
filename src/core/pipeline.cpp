@@ -62,7 +62,10 @@ std::string annotateText(std::string_view input,
             if (noDirectives && isDirectiveId(explanation->id)) {
                 processed = std::string(body); // 伪指令原样输出
             } else {
-                processed = annotator.annotate(body, prefix, language.render(*explanation));
+                const bool firstAnnotation = stats.explained == 0;
+                processed = annotator.annotate(body, prefix,
+                                               language.render(*explanation),
+                                               firstAnnotation);
                 ++stats.explained;
             }
         } else {

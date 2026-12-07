@@ -79,10 +79,13 @@ int main() {
         std::istringstream ls(lout);
         std::string l1;
         std::string l2;
+        std::string l3;
         std::getline(ls, l1);
         std::getline(ls, l2);
+        std::getline(ls, l3);
         CHECK(l1.find("asm-explain:") == std::string::npos);
         CHECK(l2.find("asm-explain:") != std::string::npos);
+        CHECK(l3.find("asm-explain:") == std::string::npos);
     }
 
     // T27 序言/尾声在管道中的整体效果

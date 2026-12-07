@@ -71,7 +71,8 @@ Annotator::Annotator(std::size_t column) : column_(column) {}
 
 std::string Annotator::annotate(std::string_view line,
                                 std::string_view commentPrefix,
-                                std::string_view explanation) const {
+                                std::string_view explanation,
+                                bool includeMarker) const {
     const std::string base = stripPreviousAnnotation(line, commentPrefix);
 
     LineScanner scanner(commentPrefix);
@@ -81,8 +82,10 @@ std::string Annotator::annotate(std::string_view line,
     if (scanned.commentPos < base.size()) {
         // R5：行尾已有注释，保留原注释并在其后追加。
         out += "  ";
-        out += kMarker;
-        out += ' ';
+        if (includeMarker) {
+            out += kMarker;
+            out += ' ';
+        }
         out += explanation;
         return out;
     }
@@ -95,8 +98,10 @@ std::string Annotator::annotate(std::string_view line,
     }
     out += commentPrefix;
     out += ' ';
-    out += kMarker;
-    out += ' ';
+    if (includeMarker) {
+        out += kMarker;
+        out += ' ';
+    }
     out += explanation;
     return out;
 }
