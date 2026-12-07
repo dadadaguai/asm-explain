@@ -174,4 +174,36 @@ std::optional<Arg> parseAttOperand(std::string_view text) {
     return a;
 }
 
+std::string addressExpression(const Arg& a) {
+    std::string out;
+    auto addTerm = [&](const std::string& term) {
+        if (term.empty()) {
+            return;
+        }
+        if (out.empty()) {
+            out = term;
+            return;
+        }
+        if (term[0] == '-') {
+            out += " - ";
+            out += term.substr(1);
+        } else {
+            out += " + ";
+            out += term;
+        }
+    };
+
+    addTerm(a.base);
+    if (!a.index.empty()) {
+        std::string term = a.index;
+        if (a.scale != 1) {
+            term += "*";
+            term += std::to_string(a.scale);
+        }
+        addTerm(term);
+    }
+    addTerm(a.disp);
+    return out;
+}
+
 }  // namespace asm_explain::x86
