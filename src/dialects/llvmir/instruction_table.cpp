@@ -31,6 +31,7 @@ static constexpr InstructionSpec kInstructions[] = {
     E("fmul", "llvm.fmul", "dst,a,b"),
     E("fdiv", "llvm.fdiv", "dst,a,b"),
     E("frem", "llvm.frem", "dst,a,b"),
+    E("fneg", "llvm.fneg", "dst,src"),
 
     // 比较 / 选择
     E("icmp", "llvm.icmp", "dst,a,b"),
@@ -51,11 +52,13 @@ static constexpr InstructionSpec kInstructions[] = {
     E("ptrtoint", "llvm.ptrtoint", "dst,src"),
     E("inttoptr", "llvm.inttoptr", "dst,src"),
     E("addrspacecast", "llvm.addrspacecast", "dst,src"),
+    E("freeze", "llvm.freeze", "dst,src"),
 
     // 其他
     E("getelementptr", "llvm.gep", "dst,src"),
     E("extractvalue", "llvm.extractvalue", "dst,src"),
     E("insertvalue", "llvm.insertvalue", "dst,src"),
+    E("va_arg", "llvm.va_arg", "dst,src"),
     E("extractelement", "llvm.extractelement", "dst,src"),
     E("insertelement", "llvm.insertelement", "dst,src"),
     E("shufflevector", "llvm.shufflevector", "dst,src"),

@@ -23,6 +23,7 @@ llvm.fsub = {dst} = {a} - {b}（FSUB 浮点减法）
 llvm.fmul = {dst} = {a} × {b}（FMUL 浮点乘法）
 llvm.fdiv = {dst} = {a} ÷ {b}（FDIV 浮点除法）
 llvm.frem = {dst} = {a} % {b}（FREM 浮点取余）
+llvm.fneg = 对 {src} 取相反数，存入 {dst}（FNEG）
 
 llvm.icmp = 比较 {a} 与 {b}，结果存入 {dst}（ICMP）
 llvm.fcmp = 比较 {a} 与 {b}，结果存入 {dst}（FCMP）
@@ -41,10 +42,12 @@ llvm.fpext = 把 {src} 浮点扩展到 {dst}（FPEXT）
 llvm.ptrtoint = 把指针 {src} 转为整数 {dst}（PTRTOINT）
 llvm.inttoptr = 把整数 {src} 转为指针 {dst}（INTTOPTR）
 llvm.addrspacecast = 把 {src} 的地址空间转换到 {dst}（ADDRSPACECAST）
+llvm.freeze = 冻结 {src}，阻止 undef/poison 传播，存入 {dst}（FREEZE）
 
 llvm.gep = 计算 {src} 的元素地址，存入 {dst}（GEP）
 llvm.extractvalue = 提取 {src} 的成员，存入 {dst}（EXTRACTVALUE）
 llvm.insertvalue = 把 {src} 插入聚合值，存入 {dst}（INSERTVALUE）
+llvm.va_arg = 从可变参数列表读取一个参数，存入 {dst}（VA_ARG）
 llvm.extractelement = 提取 {src} 的向量元素，存入 {dst}（EXTRACTELEMENT）
 llvm.insertelement = 向 {src} 插入向量元素，存入 {dst}（INSERTELEMENT）
 llvm.shufflevector = 混洗 {src} 的向量元素，存入 {dst}（SHUFFLEVECTOR）
