@@ -11,7 +11,7 @@ _Z8classifyi:
 	.cfi_offset 6, -16              # 调用帧/调试信息指令（CFI），不影响程序逻辑
 	movq	%rsp, %rbp              # 函数序言：建立栈帧（寄存器 rsp（64 位） → 寄存器 rbp（64 位））
 	.cfi_def_cfa_register 6         # 调用帧/调试信息指令（CFI），不影响程序逻辑
-	movl	%edi, -4(%rbp)          # 把寄存器 edi（32 位） 复制到内存 [rbp - 4]（MOV）
+	movl	%edi, -4(%rbp)          # 把寄存器 edi（32 位） 存储到内存 [rbp - 4]（MOV，存储）
 	cmpl	$0, -4(%rbp)            # 比较内存 [rbp - 4]与立即数 0（计算内存 [rbp - 4]-立即数 0），仅影响标志位（CMP）
 	jle	.L2                     # 有符号小于等于则跳转（JLE）：.L2
 	movl	$1, %eax                # 把立即数 1 复制到寄存器 eax（32 位）（MOV）
@@ -42,22 +42,22 @@ main:
 	movq	%rsp, %rbp              # 函数序言：建立栈帧（寄存器 rsp（64 位） → 寄存器 rbp（64 位））
 	.cfi_def_cfa_register 6         # 调用帧/调试信息指令（CFI），不影响程序逻辑
 	subq	$16, %rsp               # 寄存器 rsp（64 位） = 寄存器 rsp（64 位） - 立即数 16（减法）
-	movl	$0, -8(%rbp)            # 把立即数 0 复制到内存 [rbp - 8]（MOV）
-	movl	$0, -4(%rbp)            # 把立即数 0 复制到内存 [rbp - 4]（MOV）
+	movl	$0, -8(%rbp)            # 把立即数 0 存储到内存 [rbp - 8]（MOV，存储）
+	movl	$0, -4(%rbp)            # 把立即数 0 存储到内存 [rbp - 4]（MOV，存储）
 	jmp	.L6                     # 无条件跳转到 .L6（JMP）
 .L8:
-	movl	-4(%rbp), %eax          # 把内存 [rbp - 4] 复制到寄存器 eax（32 位）（MOV）
+	movl	-4(%rbp), %eax          # 从内存 [rbp - 4] 读取值，存入寄存器 eax（32 位）（MOV，加载）
 	andl	$1, %eax                # 寄存器 eax（32 位） = 寄存器 eax（32 位） & 立即数 1（按位与）
 	testl	%eax, %eax              # 计算寄存器 eax（32 位）与寄存器 eax（32 位）的按位与，仅影响标志位（TEST）
 	jne	.L7                     # 不相等则跳转（JNE，ZF=0）：.L7
-	movl	-4(%rbp), %eax          # 把内存 [rbp - 4] 复制到寄存器 eax（32 位）（MOV）
+	movl	-4(%rbp), %eax          # 从内存 [rbp - 4] 读取值，存入寄存器 eax（32 位）（MOV，加载）
 	addl	%eax, -8(%rbp)          # 内存 [rbp - 8] = 内存 [rbp - 8] + 寄存器 eax（32 位）（加法）
 .L7:
 	addl	$1, -4(%rbp)            # 内存 [rbp - 4] = 内存 [rbp - 4] + 立即数 1（加法）
 .L6:
 	cmpl	$9, -4(%rbp)            # 比较内存 [rbp - 4]与立即数 9（计算内存 [rbp - 4]-立即数 9），仅影响标志位（CMP）
 	jle	.L8                     # 有符号小于等于则跳转（JLE）：.L8
-	movl	-8(%rbp), %eax          # 把内存 [rbp - 8] 复制到寄存器 eax（32 位）（MOV）
+	movl	-8(%rbp), %eax          # 从内存 [rbp - 8] 读取值，存入寄存器 eax（32 位）（MOV，加载）
 	movl	%eax, %edi              # 把寄存器 eax（32 位） 复制到寄存器 edi（32 位）（MOV）
 	call	_Z8classifyi            # 调用函数 _Z8classifyi（CALL）
 	nop                             # 空操作（NOP）

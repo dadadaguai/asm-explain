@@ -48,7 +48,15 @@ int main() {
         AttParser parser;
         auto e = parser.explain("movl -4(%rbp), %eax");
         CHECK_EQ(lang->render(*e),
-                 std::string("把内存 [rbp - 4] 复制到寄存器 eax（32 位）（MOV）"));
+                 std::string("从内存 [rbp - 4] 读取值，存入寄存器 eax（32 位）（MOV，加载）"));
+    }
+
+    // MOV 存储
+    {
+        AttParser parser;
+        auto e = parser.explain("movl %eax, -4(%rbp)");
+        CHECK_EQ(lang->render(*e),
+                 std::string("把寄存器 eax（32 位） 存储到内存 [rbp - 4]（MOV，存储）"));
     }
 
     // LEA 地址计算（不访问内存）
