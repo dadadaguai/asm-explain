@@ -1,6 +1,6 @@
 	.file	"simple.cpp"            # asm-explain: x86.directive.file
 	.text                           # asm-explain: x86.directive.text
-	.globl	_Z3addii                # asm-explain: x86.directive.globl
+	.globl	_Z3addii                # asm-explain: x86.directive.globl name=_Z3addii
 	.type	_Z3addii, @function     # asm-explain: x86.directive.type
 _Z3addii:
 .LFB0:
@@ -22,7 +22,7 @@ _Z3addii:
 	.cfi_endproc                    # asm-explain: x86.directive.cfi
 .LFE0:
 	.size	_Z3addii, .-_Z3addii    # asm-explain: x86.directive.size
-	.globl	main                    # asm-explain: x86.directive.globl
+	.globl	main                    # asm-explain: x86.directive.globl name=main
 	.type	main, @function         # asm-explain: x86.directive.type
 main:
 .LFB1:
@@ -51,8 +51,8 @@ main:
 .LFE1:
 	.size	main, .-main            # asm-explain: x86.directive.size
 	.ident	"GCC: (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0"  # asm-explain: x86.directive.ident
-	.section	.note.GNU-stack,"",@progbits  # asm-explain: x86.directive.section
-	.section	.note.gnu.property,"a"  # asm-explain: x86.directive.section
+	.section	.note.GNU-stack,"",@progbits  # asm-explain: x86.directive.section section=指定段（.note.GNU-stack）
+	.section	.note.gnu.property,"a"  # asm-explain: x86.directive.section section=指定段（.note.gnu.property）
 	.align 8                        # asm-explain: x86.directive.align
 	.long	1f - 0f                 # asm-explain: x86.directive.long
 	.long	4f - 1f                 # asm-explain: x86.directive.long

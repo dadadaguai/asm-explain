@@ -75,6 +75,29 @@ std::vector<std::string_view> splitOperands(std::string_view s) {
     return out;
 }
 
+Arg symArg(std::string_view v) {
+    Arg a;
+    a.kind = Arg::Kind::Sym;
+    a.value = std::string(v);
+    return a;
+}
+
+std::string friendlySection(std::string_view section) {
+    if (section == ".text") {
+        return "代码段";
+    }
+    if (section == ".rodata" || section == ".data.rel.ro") {
+        return "只读数据段";
+    }
+    if (section == ".data") {
+        return "已初始化数据段";
+    }
+    if (section == ".bss") {
+        return "未初始化数据段";
+    }
+    return "指定段（" + std::string(section) + "）";
+}
+
 std::optional<Explanation> explainDirective(std::string_view code) {
     if (code.rfind(".cfi_", 0) == 0) {
         Explanation e;
@@ -84,17 +107,26 @@ std::optional<Explanation> explainDirective(std::string_view code) {
 
     const std::size_t end = code.find_first_of(" \t");
     const std::string_view name = code.substr(0, end);
+    const std::string_view operand =
+        end == std::string_view::npos ? std::string_view{} : trim(code.substr(end + 1));
     Explanation e;
     const std::string_view id = directiveSemanticId(name);
     if (!id.empty()) {
         e.id = std::string(id);
+        if (id == "x86.directive.section") {
+            const std::string_view section =
+                operand.substr(0, operand.find_first_of(" \t,"));
+            e.args = {{"section", symArg(friendlySection(section))}};
+        } else if (id == "x86.directive.globl") {
+            const std::string_view symbol =
+                operand.substr(0, operand.find_first_of(" \t,"));
+            e.args = {{"name", symArg(symbol)}};
+        }
+        return e;
     } else {
         // 其余汇编器指令：通用条目，带指令名参数。
         e.id = "x86.directive";
-        Arg a;
-        a.kind = Arg::Kind::Text;
-        a.value = std::string(name.substr(1));
-        e.args.emplace_back("name", std::move(a));
+        e.args = {{"name", symArg(name.substr(1))}};
     }
     return e;
 }
@@ -122,6 +154,36 @@ std::optional<Explanation> AttParser::explain(std::string_view line) {
     }
     if (code.back() == ':') {
         return std::nullopt; // 标签
+    }
+    // 汇编期常量赋值：symbol = expression（GAS 中等价于 .equ）。
+    {
+        const std::size_t eq = code.find('=');
+        if (eq != std::string_view::npos) {
+            const std::string_view lhs = trim(code.substr(0, eq));
+            const std::string_view rhs = trim(code.substr(eq + 1));
+            bool valid = !lhs.empty();
+            for (const char c : lhs) {
+                if (!(isalnum(static_cast<unsigned char>(c)) || c == '_' ||
+                      c == '.' || c == '$')) {
+                    valid = false;
+                    break;
+                }
+            }
+            if (valid && (isalpha(static_cast<unsigned char>(lhs[0])) ||
+                          lhs[0] == '_' || lhs[0] == '.')) {
+                Explanation e;
+                if (rhs.size() >= 3 && rhs[0] == '.' && rhs[1] == ' ' &&
+                    rhs[2] == '-') {
+                    // 经典字符串长度惯用法：name = . - msg
+                    e.id = "x86.directive.equ_len";
+                    e.args = {{"sym", symArg(trim(rhs.substr(3)))}};
+                } else {
+                    e.id = "x86.directive.equ";
+                    e.args = {{"name", symArg(lhs)}, {"expr", symArg(rhs)}};
+                }
+                return e;
+            }
+        }
     }
     if (code.front() == '.') {
         if (code.rfind(".intel_syntax", 0) == 0) {

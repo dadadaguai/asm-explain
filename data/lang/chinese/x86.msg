@@ -56,6 +56,8 @@ x86.leave = 恢复栈帧（LEAVE：RSP 指向 RBP，再弹出 RBP）
 x86.nop = 空操作（NOP）
 x86.endbr64 = 间接分支追踪标记（ENDBR64，CET）
 x86.endbr32 = 间接分支追踪标记（ENDBR32，CET）
+x86.syscall = 系统调用，进入内核（SYSCALL）
+x86.sysret = 从系统调用返回用户态（SYSRET）
 
 # 跨行模式（函数序言 / 尾声）
 x86.prologue = 函数序言：建立栈帧（{src} → {dst}）
@@ -121,11 +123,12 @@ x86.directive.att_syntax = 切换到 AT&T 语法（.att_syntax）
 x86.directive.text = 切换到代码段（.text）
 x86.directive.data = 切换到已初始化数据段（.data）
 x86.directive.bss = 切换到未初始化数据段（.bss）
-x86.directive.globl = 声明全局符号（.globl）
+x86.directive.globl = 导出全局符号 {name}，链接器据此找入口（.globl）
 x86.directive.type = 声明符号类型（.type）
 x86.directive.size = 声明符号大小（.size）
-x86.directive.section = 切换到指定段（.section）
+x86.directive.section = 切换到{section}
 x86.directive.string = 定义字符串字节序列（.string）
+x86.directive.ascii = 定义字符串字节序列（.ascii，不自动补 NUL）
 x86.directive.asciz = 定义以 NUL 结尾的字符串（.asciz）
 x86.directive.long = 定义 32 位整数数据（.long）
 x86.directive.quad = 定义 64 位整数数据（.quad）
@@ -139,3 +142,5 @@ x86.directive.ident = 记录编译器版本标识（.ident）
 x86.directive.weak = 声明弱符号（.weak）
 x86.directive.hidden = 声明符号隐藏可见性（.hidden）
 x86.directive.set = 定义符号别名（.set）
+x86.directive.equ = 汇编期常量：{name} = {expr}
+x86.directive.equ_len = 汇编期常量：当前地址 - {sym} 起始地址 = 字符串长度

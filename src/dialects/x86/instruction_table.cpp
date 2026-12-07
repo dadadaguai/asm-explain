@@ -123,6 +123,9 @@ static constexpr InstructionSpec kInstructions[] = {
     E("nop", "x86.nop", ""),
     E("endbr64", "x86.endbr64", ""),
     E("endbr32", "x86.endbr32", ""),
+    E("syscall", "x86.syscall", ""),
+    E("sysret", "x86.sysret", ""),
+    E("sysretq", "x86.sysret", ""),
 
     // 栈
     E("pushq", "x86.push", "src"),
@@ -250,6 +253,7 @@ constexpr DirEntry kDirectives[] = {
     {".size", "x86.directive.size"},
     {".section", "x86.directive.section"},
     {".string", "x86.directive.string"},
+    {".ascii", "x86.directive.ascii"},
     {".asciz", "x86.directive.asciz"},
     {".long", "x86.directive.long"},
     {".quad", "x86.directive.quad"},
@@ -299,6 +303,8 @@ std::vector<std::string_view> allX86SemanticIds() {
     add("x86.directive.cfi");
     add("x86.directive.intel_syntax");
     add("x86.directive.att_syntax");
+    add("x86.directive.equ");
+    add("x86.directive.equ_len");
     add("x86.imul3");
     add("x86.prologue");
     add("x86.epilogue");

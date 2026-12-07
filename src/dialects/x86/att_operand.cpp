@@ -84,14 +84,16 @@ std::optional<Arg> parseAttOperand(std::string_view text) {
         return a;
     }
 
-    // 立即数：$42 / $foo
+    // 立即数：$42；若 $ 后是符号（如 $msg_len）则按符号处理。
     if (text.front() == '$') {
         const auto v = text.substr(1);
         if (v.empty()) {
             return std::nullopt;
         }
         Arg a;
-        a.kind = Arg::Kind::Imm;
+        const bool isNumber =
+            (v[0] >= '0' && v[0] <= '9') || v[0] == '-' || v[0] == '+';
+        a.kind = isNumber ? Arg::Kind::Imm : Arg::Kind::Sym;
         a.value = std::string(v);
         return a;
     }
