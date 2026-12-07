@@ -62,6 +62,14 @@
   - 说明：重复运行时首行可幂等替换；其余行因无标记，旧注释不会被识别替换。
 - 测试: WSL Ubuntu-22.04 ctest 42/42 通过。
 
+- 作者: dadadaguai
+- 分支: dev
+- 变更: MOV 加载 / 存储注释区分
+  - mov 从内存读值 → “从内存 [addr] 读取值，存入 dst（MOV，加载）”。
+  - mov 写内存 → “把 src 存储到内存 [addr]（MOV，存储）”。
+  - 仅寄存器 / 立即数传送仍用“把 src 复制到 dst”。
+- 测试: WSL Ubuntu-22.04 ctest 42/42 通过。
+
 ## 2026-12-02
 
 - 作者: dadadaguai
