@@ -93,6 +93,16 @@
 - 测试: WSL Ubuntu-22.04 构建零警告；ctest 42/42 通过；bulk-hip 24 文件 0 未收录。
 
 - 作者: dadadaguai
+- 分支: feature/hip-extra2
+- 变更: HIP 指令扩充（image LOD/bias、buffer 格式、gfx1100 WMMA）
+  - 新增 image_sample_lz/c_d/c_b、image_get_lod/resinfo、image_load/store_mip；
+    buffer_load/store 的 ubyte/sbyte/ushort/sshort/format_xyzw 与 buffer_atomic_cmpswap。
+  - gfx1100（RDNA3，-nogpulib 离线编译）：WMMA、v_cmpx_*、v_dual_mov_b32、
+    s_clause/s_delay_alu/s_sendmsg、s_load_b*、v_mad_u64_u32、v_add_co_ci_u32 等。
+  - bulk-hip fixtures 扩到 33 个。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 42/42 通过；bulk-hip 33 文件 0 未收录。
+
+- 作者: dadadaguai
 - 分支: feature/t27-more-tests
 - 变更: 补充 T27 序言/尾声测试场景
   - test_att_parser 增加 32 位 / 夹 .cfi / 负例 / 连续函数 / 参数等用例；
