@@ -85,6 +85,14 @@
 - 测试: WSL Ubuntu-22.04 构建零警告；ctest 42/42 通过；bulk-hip 15 个文件 0 未收录。
 
 - 作者: dadadaguai
+- 分支: feature/hip-extra
+- 变更: HIP 指令扩充（MFMA / image / 更多原子与位运算）
+  - 用容器 hipcc 内联汇编生成真实指令，新增 MFMA 矩阵乘、image 图像、
+    dot 点积、packed f16、更多原子（ds_*/global_atomic_*）与位运算等约 40 条助记符。
+  - bulk-hip fixtures 扩到 24 个（x_mfma/x_image/x_more × gfx936/938/946）。
+- 测试: WSL Ubuntu-22.04 构建零警告；ctest 42/42 通过；bulk-hip 24 文件 0 未收录。
+
+- 作者: dadadaguai
 - 分支: feature/t27-more-tests
 - 变更: 补充 T27 序言/尾声测试场景
   - test_att_parser 增加 32 位 / 夹 .cfi / 负例 / 连续函数 / 参数等用例；
