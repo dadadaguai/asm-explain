@@ -13,7 +13,8 @@ public:
 
     std::string annotate(std::string_view line,
                          std::string_view commentPrefix,
-                         std::string_view explanation) const;
+                         std::string_view explanation,
+                         bool includeMarker = true) const;
 
 private:
     std::size_t column_;
