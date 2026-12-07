@@ -99,6 +99,42 @@ int main() {
         CHECK(e.has_value());
         CHECK_EQ(e->id, std::string("x86.directive.cfi"));
     }
+    {
+        auto e = parser.explain(".ascii \"Hi\\n\"");
+        CHECK(e.has_value());
+        CHECK_EQ(e->id, std::string("x86.directive.ascii"));
+    }
+    {
+        auto e = parser.explain(".section .text");
+        CHECK(e.has_value());
+        CHECK_EQ(e->id, std::string("x86.directive.section"));
+        CHECK_EQ(e->args[0].first, std::string("section"));
+        CHECK_EQ(e->args[0].second.value, std::string("代码段"));
+    }
+    {
+        auto e = parser.explain(".globl _start");
+        CHECK(e.has_value());
+        CHECK_EQ(e->id, std::string("x86.directive.globl"));
+        CHECK_EQ(e->args[0].second.value, std::string("_start"));
+    }
+    {
+        auto e = parser.explain("syscall");
+        CHECK(e.has_value());
+        CHECK_EQ(e->id, std::string("x86.syscall"));
+    }
+    {
+        auto e = parser.explain("msg_len = . - msg");
+        CHECK(e.has_value());
+        CHECK_EQ(e->id, std::string("x86.directive.equ_len"));
+        CHECK_EQ(e->args[0].second.value, std::string("msg"));
+    }
+    {
+        auto e = parser.explain("scale = 4");
+        CHECK(e.has_value());
+        CHECK_EQ(e->id, std::string("x86.directive.equ"));
+        CHECK_EQ(e->args[0].second.value, std::string("scale"));
+        CHECK_EQ(e->args[1].second.value, std::string("4"));
+    }
 
     // 标签 / 空行 / 注释 / 未收录
     CHECK(!parser.explain("main:").has_value());

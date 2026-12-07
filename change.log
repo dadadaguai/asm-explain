@@ -29,6 +29,16 @@
 - 测试: 容器内完整 CTest 39/42 通过；llvm_as_orig / llvm_as_annotated / llvm_as_cmp
   3 项因容器缺少 llvm-as 而失败（环境限制，与本次改动无关）。
 
+- 作者: dadadaguai
+- 分支: fix/x86-comments
+- 变更: x86/AT&T 注释与识别修正
+  - 新增 syscall / sysret / sysretq 指令，不再标为未收录。
+  - 识别 GAS 符号赋值（name = expression），对 name = . - sym 给出字符串长度解释。
+  - $符号（如 $msg_len）按符号而非立即数渲染；新增 .ascii 伪指令注释。
+  - .section 显示目标段（代码段 / 只读数据段等），.globl 显示符号名并说明供链接器查找入口。
+  - 重新生成受影响的 golden 文件。
+- 测试: WSL Ubuntu-22.04（cmake 3.22 / g++ 11.4 / llvm-as 14）ctest 42/42 通过。
+
 ## 2026-12-02
 
 - 作者: dadadaguai

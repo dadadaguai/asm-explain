@@ -1,6 +1,6 @@
 	.file	"control.cpp"           # asm-explain: 记录源文件名（.file）
 	.text                           # asm-explain: 切换到代码段（.text）
-	.globl	_Z8classifyi            # asm-explain: 声明全局符号（.globl）
+	.globl	_Z8classifyi            # asm-explain: 导出全局符号 _Z8classifyi，链接器据此找入口（.globl）
 	.type	_Z8classifyi, @function # asm-explain: 声明符号类型（.type）
 _Z8classifyi:
 .LFB0:
@@ -30,7 +30,7 @@ _Z8classifyi:
 	.cfi_endproc                    # asm-explain: 调用帧/调试信息指令（CFI），不影响程序逻辑
 .LFE0:
 	.size	_Z8classifyi, .-_Z8classifyi  # asm-explain: 声明符号大小（.size）
-	.globl	main                    # asm-explain: 声明全局符号（.globl）
+	.globl	main                    # asm-explain: 导出全局符号 main，链接器据此找入口（.globl）
 	.type	main, @function         # asm-explain: 声明符号类型（.type）
 main:
 .LFB1:
@@ -68,8 +68,8 @@ main:
 .LFE1:
 	.size	main, .-main            # asm-explain: 声明符号大小（.size）
 	.ident	"GCC: (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0"  # asm-explain: 记录编译器版本标识（.ident）
-	.section	.note.GNU-stack,"",@progbits  # asm-explain: 切换到指定段（.section）
-	.section	.note.gnu.property,"a"  # asm-explain: 切换到指定段（.section）
+	.section	.note.GNU-stack,"",@progbits  # asm-explain: 切换到指定段（.note.GNU-stack）
+	.section	.note.gnu.property,"a"  # asm-explain: 切换到指定段（.note.gnu.property）
 	.align 8                        # asm-explain: 对齐到指定字节边界（.align）
 	.long	1f - 0f                 # asm-explain: 定义 32 位整数数据（.long）
 	.long	4f - 1f                 # asm-explain: 定义 32 位整数数据（.long）
