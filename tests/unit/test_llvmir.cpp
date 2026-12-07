@@ -57,6 +57,25 @@ int main() {
         CHECK_EQ(e->id, std::string("llvm.ret"));
         CHECK_EQ(e->args[0].second.value, std::string("%7"));
     }
+    {
+        auto e = p.explain("%9 = fneg float %8");
+        CHECK(e.has_value());
+        CHECK_EQ(e->id, std::string("llvm.fneg"));
+        CHECK_EQ(e->args[0].first, std::string("dst"));
+        CHECK_EQ(e->args[1].second.value, std::string("%8"));
+    }
+    {
+        auto e = p.explain("%5 = freeze i32 %4");
+        CHECK(e.has_value());
+        CHECK_EQ(e->id, std::string("llvm.freeze"));
+        CHECK_EQ(e->args[1].second.value, std::string("%4"));
+    }
+    {
+        auto e = p.explain("%6 = va_arg i8** %5, i32");
+        CHECK(e.has_value());
+        CHECK_EQ(e->id, std::string("llvm.va_arg"));
+        CHECK_EQ(e->args[1].second.value, std::string("%5"));
+    }
 
     CHECK(p.explain("define dso_local i32 @main()").has_value());
     CHECK(!p.explain("entry:").has_value());

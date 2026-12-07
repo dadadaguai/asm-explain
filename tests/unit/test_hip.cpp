@@ -27,6 +27,30 @@ int main() {
         auto e = p.explain("s_waitcnt lgkmcnt(0)");
         CHECK_EQ(e->id, std::string("hip.s_waitcnt"));
     }
+    {
+        auto e = p.explain("v_mfma_f32_32x32x16f16 v[0:31], v[32:39], v[40:47], v[48:79]");
+        CHECK_EQ(e->id, std::string("hip.v_mfma"));
+    }
+    {
+        auto e = p.explain("v_wmma_i32_16x16x16_iu4 v[0:3], v[4:5], v[6:7], v[8:11]");
+        CHECK_EQ(e->id, std::string("hip.v_wmma"));
+    }
+    {
+        auto e = p.explain("buffer_load_format_xyz v[0:2], off, s[4:7], s0");
+        CHECK_EQ(e->id, std::string("hip.buffer_mem"));
+    }
+    {
+        auto e = p.explain("buffer_store_lds_dword s[4:7], s0 lds:0x100");
+        CHECK_EQ(e->id, std::string("hip.buffer_mem"));
+    }
+    {
+        auto e = p.explain("flat_atomic_smax_x2 v[0:1], v[2:3], v[4:5]");
+        CHECK_EQ(e->id, std::string("hip.atomic"));
+    }
+    {
+        auto e = p.explain("flat_atomic_add_f32 v0, v[0:1], v2");
+        CHECK_EQ(e->id, std::string("hip.atomic"));
+    }
 
     CHECK(!p.explain("_Z7vec_addPKfS0_Pfi:").has_value());
     CHECK(!p.explain("").has_value());
