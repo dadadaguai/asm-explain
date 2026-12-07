@@ -5,6 +5,7 @@ hip.s_store = scalar store: write SGPR data to memory
 hip.s_mov = write SGPR (immediate or register)
 hip.s_cselect = SGPR conditional select
 hip.s_arith = SGPR integer arithmetic
+hip.s_nop = SGPR no-op
 hip.s_bitwise = SGPR bitwise operation
 hip.s_shift = SGPR shift
 hip.s_bcnt = SGPR bit count
@@ -34,6 +35,9 @@ hip.v_bitwise = VGPR bitwise operation
 hip.v_cvt = VGPR type conversion
 hip.v_minmax = VGPR min/max
 hip.v_math = VGPR math function
+hip.v_dot = VGPR dot product (DOT)
+hip.v_pk = VGPR packed half-precision operation
+hip.v_mfma = VGPR matrix multiply (MFMA)
 
 hip.global_load = load from global memory
 hip.global_store = store to global memory
@@ -41,5 +45,6 @@ hip.flat_mem = flat address space memory access
 hip.buffer_mem = buffer descriptor memory access
 hip.ds_mem = shared memory (LDS) access
 hip.atomic = atomic operation
+hip.image = image memory operation
 
 hip.directive = HIP directive/metadata {name}

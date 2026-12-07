@@ -5,6 +5,7 @@ hip.s_store = 标量存储：把 SGPR 数据写入内存
 hip.s_mov = 写入 SGPR（立即数或寄存器）
 hip.s_cselect = SGPR 条件选择
 hip.s_arith = SGPR 整数运算
+hip.s_nop = SGPR 空操作
 hip.s_bitwise = SGPR 按位运算
 hip.s_shift = SGPR 移位运算
 hip.s_bcnt = SGPR 位计数
@@ -34,6 +35,9 @@ hip.v_bitwise = VGPR 按位运算
 hip.v_cvt = VGPR 类型转换
 hip.v_minmax = VGPR 取最大/最小值
 hip.v_math = VGPR 数学函数
+hip.v_dot = VGPR 点积（DOT）
+hip.v_pk = VGPR 打包半精度运算
+hip.v_mfma = VGPR 矩阵乘（MFMA）
 
 hip.global_load = 从全局内存加载
 hip.global_store = 写入全局内存
@@ -41,5 +45,6 @@ hip.flat_mem = 扁平地址空间内存访问
 hip.buffer_mem = 缓冲描述符内存访问
 hip.ds_mem = 共享内存（LDS）访问
 hip.atomic = 原子操作
+hip.image = 图像内存操作
 
 hip.directive = HIP 伪指令/元数据 {name}
