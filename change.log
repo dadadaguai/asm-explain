@@ -21,6 +21,14 @@
   test_hip、test_llvmir 通过；新增 fixtures 全部 0 未收录；
   用 gfx946/gfx1100 hipcc 真实汇编验证了新助记符名称（gfx950/gfx12 变体为前瞻性收录）。
 
+- 作者: dadadaguai
+- 分支: dev
+- 变更: 构建兼容性修复
+  - tests/CMakeLists.txt 为 GCC < 9 显式链接 stdc++fs，使容器（g++ 8.5）能跑通
+    test_bulk / test_bulk_llvm / test_bulk_hip。
+- 测试: 容器内完整 CTest 39/42 通过；llvm_as_orig / llvm_as_annotated / llvm_as_cmp
+  3 项因容器缺少 llvm-as 而失败（环境限制，与本次改动无关）。
+
 ## 2026-12-02
 
 - 作者: dadadaguai
