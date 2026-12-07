@@ -2,6 +2,7 @@
 #include "asm_explain/cli.h"
 #include "asm_explain/debug_language.h"
 #include "asm_explain/english_language.h"
+#include "asm_explain/hip/parser.h"
 #include "asm_explain/llvmir/parser.h"
 #include "asm_explain/line_range.h"
 #include "asm_explain/pipeline.h"
@@ -25,7 +26,7 @@ void printHelp() {
         "用法: asm-explain [选项] <源文件> <目标文件>\n"
         "\n"
         "选项:\n"
-        "  -t, --type <方言>   输入形态：att（默认）、intel、ptx、llvm-ir、auto\n"
+        "  -t, --type <方言>   输入形态：att（默认）、intel、ptx、llvm-ir、hip、auto\n"
         "  -l, --lang <语言>   注释语言：chinese（默认）、english、debug\n"
         "  --column <N>        注释起始列（默认 40）\n"
         "  --no-directives     不注释伪指令（如 .text/.globl/.cfi_*）\n"
@@ -93,6 +94,7 @@ int main(int argc, char** argv) {
     asm_explain::x86::registerIntelDialect(registry);
     asm_explain::ptx::registerPtxDialect(registry);
     asm_explain::llvmir::registerLlvmIrDialect(registry);
+    asm_explain::hip::registerHipDialect(registry);
     asm_explain::registerDebugLanguage(registry);
     asm_explain::registerChineseLanguage(registry);
     asm_explain::registerEnglishLanguage(registry);

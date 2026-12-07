@@ -227,9 +227,17 @@ std::optional<Explanation> LlvmIrParser::explain(std::string_view line) {
     }
 
     const std::size_t sp = rest.find_first_of(" \t");
-    const std::string_view mnemonic = rest.substr(0, sp);
-    const std::string_view region =
+    std::string_view mnemonic = rest.substr(0, sp);
+    std::string_view region =
         sp == std::string_view::npos ? std::string_view{} : trim(rest.substr(sp + 1));
+
+    // 处理 tail call / notail call 等调用修饰
+    if ((mnemonic == "tail" || mnemonic == "notail" || mnemonic == "musttail" ||
+         mnemonic == "fast" || mnemonic == "convergent" || mnemonic == "cold") &&
+        region.rfind("call", 0) == 0) {
+        mnemonic = "call";
+        region = trim(region.substr(4));
+    }
 
     if (mnemonic == "type") {
         e.id = "llvm.directive.type";

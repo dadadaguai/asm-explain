@@ -50,11 +50,15 @@ static constexpr InstructionSpec kInstructions[] = {
     E("fpext", "llvm.fpext", "dst,src"),
     E("ptrtoint", "llvm.ptrtoint", "dst,src"),
     E("inttoptr", "llvm.inttoptr", "dst,src"),
+    E("addrspacecast", "llvm.addrspacecast", "dst,src"),
 
     // 其他
     E("getelementptr", "llvm.gep", "dst,src"),
     E("extractvalue", "llvm.extractvalue", "dst,src"),
     E("insertvalue", "llvm.insertvalue", "dst,src"),
+    E("extractelement", "llvm.extractelement", "dst,src"),
+    E("insertelement", "llvm.insertelement", "dst,src"),
+    E("shufflevector", "llvm.shufflevector", "dst,src"),
     E("phi", "llvm.phi", "dst"),
     E("br", "llvm.br", "target"),
     E("ret", "llvm.ret", "value"),
@@ -64,6 +68,9 @@ static constexpr InstructionSpec kInstructions[] = {
     E("landingpad", "llvm.landingpad", "dst"),
     E("switch", "llvm.switch", "cond"),
     E("unreachable", "llvm.unreachable", ""),
+    E("fence", "llvm.fence", ""),
+    E("atomicrmw", "llvm.atomicrmw", "dst,src"),
+    E("cmpxchg", "llvm.cmpxchg", "dst,src"),
 };
 
 #undef E

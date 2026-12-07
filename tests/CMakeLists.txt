@@ -68,6 +68,14 @@ add_executable(test_line_range unit/test_line_range.cpp)
 target_include_directories(test_line_range PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(test_line_range PRIVATE asm_explain_core)
 
+add_executable(test_hip unit/test_hip.cpp)
+target_include_directories(test_hip PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(test_hip PRIVATE asm_explain_core)
+
+add_executable(test_bulk_hip unit/test_bulk_hip.cpp)
+target_include_directories(test_bulk_hip PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(test_bulk_hip PRIVATE asm_explain_core)
+
 add_test(NAME check_self COMMAND test_check)
 add_test(NAME line_scanner COMMAND test_line_scanner)
 add_test(NAME annotator COMMAND test_annotator)
@@ -85,6 +93,8 @@ add_test(NAME bulk COMMAND test_bulk ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/bulk)
 add_test(NAME llvmir COMMAND test_llvmir)
 add_test(NAME bulk_llvm COMMAND test_bulk_llvm ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/bulk-llvm)
 add_test(NAME line_range COMMAND test_line_range)
+add_test(NAME hip COMMAND test_hip)
+add_test(NAME bulk_hip COMMAND test_bulk_hip ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/bulk-hip)
 
 # llvm-as 位码一致性（注释不改变语义）
 add_test(NAME llvm_as_annotate
