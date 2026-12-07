@@ -264,6 +264,8 @@ constexpr DirEntry kDirectives[] = {
     {".local", "x86.directive.local"},
     {".comm", "x86.directive.comm"},
     {".zero", "x86.directive.zero"},
+    {".space", "x86.directive.space"},
+    {".skip", "x86.directive.space"},
     {".file", "x86.directive.file"},
     {".ident", "x86.directive.ident"},
     {".weak", "x86.directive.weak"},

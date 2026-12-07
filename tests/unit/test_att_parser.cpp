@@ -118,6 +118,24 @@ int main() {
         CHECK_EQ(e->args[0].second.value, std::string("_start"));
     }
     {
+        auto e = parser.explain(".section .bss");
+        CHECK(e.has_value());
+        CHECK_EQ(e->id, std::string("x86.directive.section"));
+        CHECK_EQ(e->args[0].second.value, std::string("未初始化数据段（运行时自动清零）"));
+    }
+    {
+        auto e = parser.explain(".space 1");
+        CHECK(e.has_value());
+        CHECK_EQ(e->id, std::string("x86.directive.space"));
+        CHECK_EQ(e->args[0].second.value, std::string("1"));
+    }
+    {
+        auto e = parser.explain(".skip 8");
+        CHECK(e.has_value());
+        CHECK_EQ(e->id, std::string("x86.directive.space"));
+        CHECK_EQ(e->args[0].second.value, std::string("8"));
+    }
+    {
         auto e = parser.explain("syscall");
         CHECK(e.has_value());
         CHECK_EQ(e->id, std::string("x86.syscall"));

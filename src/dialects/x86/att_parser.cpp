@@ -93,7 +93,7 @@ std::string friendlySection(std::string_view section) {
         return "已初始化数据段";
     }
     if (section == ".bss") {
-        return "未初始化数据段";
+        return "未初始化数据段（运行时自动清零）";
     }
     return "指定段（" + std::string(section) + "）";
 }
@@ -121,6 +121,10 @@ std::optional<Explanation> explainDirective(std::string_view code) {
             const std::string_view symbol =
                 operand.substr(0, operand.find_first_of(" \t,"));
             e.args = {{"name", symArg(symbol)}};
+        } else if (id == "x86.directive.space") {
+            const std::string_view count =
+                operand.substr(0, operand.find_first_of(" \t,"));
+            e.args = {{"count", symArg(count)}};
         }
         return e;
     } else {

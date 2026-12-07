@@ -39,6 +39,13 @@
   - 重新生成受影响的 golden 文件。
 - 测试: WSL Ubuntu-22.04（cmake 3.22 / g++ 11.4 / llvm-as 14）ctest 42/42 通过。
 
+- 作者: dadadaguai
+- 分支: dev
+- 变更: 补充 .space/.skip 伪指令注释与 .bss 段说明
+  - .space / .skip 显示预留字节数（“预留 N 字节空间，初始化为 0”）。
+  - .section .bss 与 .bss 显示“运行时自动清零”。
+- 测试: WSL Ubuntu-22.04 ctest 42/42 通过。
+
 ## 2026-12-02
 
 - 作者: dadadaguai
