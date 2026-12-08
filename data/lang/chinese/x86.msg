@@ -2,8 +2,8 @@
 
 # 数据传送
 x86.mov = 把{src} 复制到{dst}（MOV）
-x86.mov_load = 从{src} 读取值，存入{dst}（MOV，加载）
-x86.mov_store = 把{src} 存储到{dst}（MOV，存储）
+x86.mov_load = 从地址 {src} 读取值，存入{dst}（MOV，加载）
+x86.mov_store = 把{src} 存储到地址 {dst}（MOV，存储）
 x86.movzx = 把{src} 零扩展（高位补 0）后复制到{dst}（MOVZX）
 x86.movsx = 把{src} 符号扩展（按符号位填充）后复制到{dst}（MOVSX）
 x86.cltq = 将 EAX 符号扩展到 RAX（CDQE）

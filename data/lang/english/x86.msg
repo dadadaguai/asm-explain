@@ -2,8 +2,8 @@
 
 # Data movement
 x86.mov = copy {src} to {dst} (MOV)
-x86.mov_load = load the value from {src} into {dst} (MOV)
-x86.mov_store = store {src} to {dst} (MOV)
+x86.mov_load = load the value from address {src} into {dst} (MOV)
+x86.mov_store = store {src} to address {dst} (MOV)
 x86.movzx = zero-extend {src} into {dst} (MOVZX)
 x86.movsx = sign-extend {src} into {dst} (MOVSX)
 x86.cltq = sign-extend EAX into RAX (CDQE)

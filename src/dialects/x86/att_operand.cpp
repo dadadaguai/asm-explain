@@ -206,4 +206,8 @@ std::string addressExpression(const Arg& a) {
     return out;
 }
 
+std::string memoryAddress(const Arg& mem) {
+    return "[" + addressExpression(mem) + "]";
+}
+
 }  // namespace asm_explain::x86
