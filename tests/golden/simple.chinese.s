@@ -11,10 +11,10 @@ _Z3addii:
 	.cfi_offset 6, -16              # 调用帧/调试信息指令（CFI），不影响程序逻辑
 	movq	%rsp, %rbp              # 函数序言：建立栈帧（寄存器 rsp（64 位） → 寄存器 rbp（64 位））
 	.cfi_def_cfa_register 6         # 调用帧/调试信息指令（CFI），不影响程序逻辑
-	movl	%edi, -4(%rbp)          # 把寄存器 edi（32 位） 存储到内存 [rbp - 4]（MOV，存储）
-	movl	%esi, -8(%rbp)          # 把寄存器 esi（32 位） 存储到内存 [rbp - 8]（MOV，存储）
-	movl	-4(%rbp), %edx          # 从内存 [rbp - 4] 读取值，存入寄存器 edx（32 位）（MOV，加载）
-	movl	-8(%rbp), %eax          # 从内存 [rbp - 8] 读取值，存入寄存器 eax（32 位）（MOV，加载）
+	movl	%edi, -4(%rbp)          # 把寄存器 edi（32 位） 存储到地址 [rbp - 4]（MOV，存储）
+	movl	%esi, -8(%rbp)          # 把寄存器 esi（32 位） 存储到地址 [rbp - 8]（MOV，存储）
+	movl	-4(%rbp), %edx          # 从地址 [rbp - 4] 读取值，存入寄存器 edx（32 位）（MOV，加载）
+	movl	-8(%rbp), %eax          # 从地址 [rbp - 8] 读取值，存入寄存器 eax（32 位）（MOV，加载）
 	addl	%edx, %eax              # 寄存器 eax（32 位） = 寄存器 eax（32 位） + 寄存器 edx（32 位）（加法）
 	popq	%rbp                    # 从栈顶弹出到寄存器 rbp（64 位）（POP）
 	.cfi_def_cfa 7, 8               # 调用帧/调试信息指令（CFI），不影响程序逻辑
@@ -34,12 +34,12 @@ main:
 	movq	%rsp, %rbp              # 函数序言：建立栈帧（寄存器 rsp（64 位） → 寄存器 rbp（64 位））
 	.cfi_def_cfa_register 6         # 调用帧/调试信息指令（CFI），不影响程序逻辑
 	subq	$16, %rsp               # 寄存器 rsp（64 位） = 寄存器 rsp（64 位） - 立即数 16（减法）
-	movl	$3, -8(%rbp)            # 把立即数 3 存储到内存 [rbp - 8]（MOV，存储）
-	movl	-8(%rbp), %eax          # 从内存 [rbp - 8] 读取值，存入寄存器 eax（32 位）（MOV，加载）
+	movl	$3, -8(%rbp)            # 把立即数 3 存储到地址 [rbp - 8]（MOV，存储）
+	movl	-8(%rbp), %eax          # 从地址 [rbp - 8] 读取值，存入寄存器 eax（32 位）（MOV，加载）
 	addl	$5, %eax                # 寄存器 eax（32 位） = 寄存器 eax（32 位） + 立即数 5（加法）
-	movl	%eax, -4(%rbp)          # 把寄存器 eax（32 位） 存储到内存 [rbp - 4]（MOV，存储）
-	movl	-4(%rbp), %edx          # 从内存 [rbp - 4] 读取值，存入寄存器 edx（32 位）（MOV，加载）
-	movl	-8(%rbp), %eax          # 从内存 [rbp - 8] 读取值，存入寄存器 eax（32 位）（MOV，加载）
+	movl	%eax, -4(%rbp)          # 把寄存器 eax（32 位） 存储到地址 [rbp - 4]（MOV，存储）
+	movl	-4(%rbp), %edx          # 从地址 [rbp - 4] 读取值，存入寄存器 edx（32 位）（MOV，加载）
+	movl	-8(%rbp), %eax          # 从地址 [rbp - 8] 读取值，存入寄存器 eax（32 位）（MOV，加载）
 	movl	%edx, %esi              # 把寄存器 edx（32 位） 复制到寄存器 esi（32 位）（MOV）
 	movl	%eax, %edi              # 把寄存器 eax（32 位） 复制到寄存器 edi（32 位）（MOV）
 	call	_Z3addii                # 调用函数 _Z3addii（CALL）

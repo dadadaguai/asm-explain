@@ -11,10 +11,10 @@ _Z3addii:
 	.cfi_offset 6, -16              # x86.directive.cfi
 	movq	%rsp, %rbp              # x86.prologue dst=rbp src=rsp
 	.cfi_def_cfa_register 6         # x86.directive.cfi
-	movl	%edi, -4(%rbp)          # x86.mov_store dst=-4(%rbp) src=edi
-	movl	%esi, -8(%rbp)          # x86.mov_store dst=-8(%rbp) src=esi
-	movl	-4(%rbp), %edx          # x86.mov_load dst=edx src=-4(%rbp)
-	movl	-8(%rbp), %eax          # x86.mov_load dst=eax src=-8(%rbp)
+	movl	%edi, -4(%rbp)          # x86.mov_store dst=[rbp - 4] src=edi
+	movl	%esi, -8(%rbp)          # x86.mov_store dst=[rbp - 8] src=esi
+	movl	-4(%rbp), %edx          # x86.mov_load dst=edx src=[rbp - 4]
+	movl	-8(%rbp), %eax          # x86.mov_load dst=eax src=[rbp - 8]
 	addl	%edx, %eax              # x86.add dst=eax src=edx
 	popq	%rbp                    # x86.pop dst=rbp
 	.cfi_def_cfa 7, 8               # x86.directive.cfi
@@ -34,12 +34,12 @@ main:
 	movq	%rsp, %rbp              # x86.prologue dst=rbp src=rsp
 	.cfi_def_cfa_register 6         # x86.directive.cfi
 	subq	$16, %rsp               # x86.sub dst=rsp src=16
-	movl	$3, -8(%rbp)            # x86.mov_store dst=-8(%rbp) src=3
-	movl	-8(%rbp), %eax          # x86.mov_load dst=eax src=-8(%rbp)
+	movl	$3, -8(%rbp)            # x86.mov_store dst=[rbp - 8] src=3
+	movl	-8(%rbp), %eax          # x86.mov_load dst=eax src=[rbp - 8]
 	addl	$5, %eax                # x86.add dst=eax src=5
-	movl	%eax, -4(%rbp)          # x86.mov_store dst=-4(%rbp) src=eax
-	movl	-4(%rbp), %edx          # x86.mov_load dst=edx src=-4(%rbp)
-	movl	-8(%rbp), %eax          # x86.mov_load dst=eax src=-8(%rbp)
+	movl	%eax, -4(%rbp)          # x86.mov_store dst=[rbp - 4] src=eax
+	movl	-4(%rbp), %edx          # x86.mov_load dst=edx src=[rbp - 4]
+	movl	-8(%rbp), %eax          # x86.mov_load dst=eax src=[rbp - 8]
 	movl	%edx, %esi              # x86.mov dst=esi src=edx
 	movl	%eax, %edi              # x86.mov dst=edi src=eax
 	call	_Z3addii                # x86.call target=_Z3addii

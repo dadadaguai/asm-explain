@@ -39,7 +39,7 @@ main:
 	subq	$16, %rsp               # 寄存器 rsp（64 位） = 寄存器 rsp（64 位） - 立即数 16（减法）
 	movsd	.LC2(%rip), %xmm0       # 寄存器 xmm0（128 位） = 内存 [rip + .LC2]（MOVSD 双精度浮点传送）
 	movsd	%xmm0, -8(%rbp)         # 内存 [rbp - 8] = 寄存器 xmm0（128 位）（MOVSD 双精度浮点传送）
-	movq	-8(%rbp), %rax          # 从内存 [rbp - 8] 读取值，存入寄存器 rax（64 位）（MOV，加载）
+	movq	-8(%rbp), %rax          # 从地址 [rbp - 8] 读取值，存入寄存器 rax（64 位）（MOV，加载）
 	movq	%rax, %xmm0             # 把寄存器 rax（64 位） 复制到寄存器 xmm0（128 位）（MOV）
 	call	_Z5scaled               # 调用函数 _Z5scaled（CALL）
 	cvttsd2sil	%xmm0, %eax     # 寄存器 eax（32 位） = 双精度截断转整数(寄存器 xmm0（128 位）)（CVTTSD2SI）
