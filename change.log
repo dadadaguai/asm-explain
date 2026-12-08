@@ -70,6 +70,14 @@
   - 仅寄存器 / 立即数传送仍用“把 src 复制到 dst”。
 - 测试: WSL Ubuntu-22.04 ctest 42/42 通过。
 
+- 作者: dadadaguai
+- 分支: dev
+- 变更: MOV 注释区分“地址”与“值”
+  - 加载：从地址 [addr] 读取值，存入 dst。
+  - 存储：把 src 存储到地址 [addr]。
+  - 内存操作数渲染为带方括号的地址形式，与 LEA 的“计算地址”区分。
+- 测试: WSL Ubuntu-22.04 ctest 42/42 通过。
+
 ## 2026-12-02
 
 - 作者: dadadaguai
