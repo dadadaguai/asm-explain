@@ -305,12 +305,20 @@ std::optional<Explanation> AttParser::explain(std::string_view line) {
             }
         }
     } else if (e.id == "x86.mov" && e.args.size() == 2) {
-        const Arg& dst = e.args[0].second;
-        const Arg& src = e.args[1].second;
+        Arg& dst = e.args[0].second;
+        Arg& src = e.args[1].second;
         if (src.kind == Arg::Kind::Mem && dst.kind == Arg::Kind::Reg) {
             e.id = "x86.mov_load";
+            Arg addr;
+            addr.kind = Arg::Kind::Sym;
+            addr.value = memoryAddress(src);
+            src = std::move(addr);
         } else if (dst.kind == Arg::Kind::Mem && src.kind != Arg::Kind::Mem) {
             e.id = "x86.mov_store";
+            Arg addr;
+            addr.kind = Arg::Kind::Sym;
+            addr.value = memoryAddress(dst);
+            dst = std::move(addr);
         }
     }
     return e;

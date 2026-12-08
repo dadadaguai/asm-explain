@@ -43,9 +43,8 @@ int main() {
         CHECK(e.has_value());
         CHECK_EQ(e->id, std::string("x86.mov_store"));
         CHECK_EQ(e->args[0].first, std::string("dst"));
-        CHECK_EQ(e->args[0].second.kind, Arg::Kind::Mem);
-        CHECK_EQ(e->args[0].second.base, std::string("rbp"));
-        CHECK_EQ(e->args[0].second.disp, std::string("-4"));
+        CHECK_EQ(e->args[0].second.kind, Arg::Kind::Sym);
+        CHECK_EQ(e->args[0].second.value, std::string("[rbp - 4]"));
         CHECK_EQ(e->args[1].second.value, std::string("edi"));
     }
 

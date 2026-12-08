@@ -43,16 +43,15 @@ int main() {
         CHECK_EQ(e->args[1].second.value, std::string("1"));
     }
 
-    // 内存寻址（含括号内逗号）
+    // MOV 加载：内存操作数转成地址表达式
     {
         auto e = parser.explain("movl (%rax,%rbx,4), %ecx");
         CHECK(e.has_value());
+        CHECK_EQ(e->id, std::string("x86.mov_load"));
         CHECK_EQ(e->args[0].first, std::string("dst"));
         CHECK_EQ(e->args[0].second.value, std::string("ecx"));
-        CHECK_EQ(e->args[1].second.kind, Arg::Kind::Mem);
-        CHECK_EQ(e->args[1].second.base, std::string("rax"));
-        CHECK_EQ(e->args[1].second.index, std::string("rbx"));
-        CHECK_EQ(e->args[1].second.scale, 4);
+        CHECK_EQ(e->args[1].second.kind, Arg::Kind::Sym);
+        CHECK_EQ(e->args[1].second.value, std::string("[rax + rbx*4]"));
     }
 
     // MOV 加载 / 存储的语义 ID
@@ -60,9 +59,11 @@ int main() {
         auto load = parser.explain("movq 16(%r13), %rdi");
         CHECK(load.has_value());
         CHECK_EQ(load->id, std::string("x86.mov_load"));
+        CHECK_EQ(load->args[1].second.value, std::string("[r13 + 16]"));
         auto store = parser.explain("movq %rax, 16(%r13)");
         CHECK(store.has_value());
         CHECK_EQ(store->id, std::string("x86.mov_store"));
+        CHECK_EQ(store->args[0].second.value, std::string("[r13 + 16]"));
     }
 
     // LEA：源操作数是地址表达式，不是内存访问
